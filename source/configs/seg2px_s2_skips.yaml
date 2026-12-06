@@ -1,0 +1,58 @@
+# Matched Encoder-Skip Pixel Baseline: Seg2px-S2-Skips (feat_s4/s2 skips + refine_at_s2=True, 3-ep x 3,000 steps).
+_base_: unigeonet.yaml
+name: seg2px_s2_skips
+tags:
+  paper: Seg2px-S2-Skips (Encoder-Skip Matched Pixel Baseline)
+
+model:
+  heads:
+    lane:
+      type: UpConvSegHead
+      params:
+        in_stage: s8_seg
+        skip_s4: feat_s4
+        skip_s2: feat_s2
+        stage_channels: [32, 16]
+        num_classes: 2
+        refine_at_s2: true
+
+loss:
+  task_weights:
+    det: 1.0
+    drivable: 0.3
+    lane: 0.3
+  tasks:
+    lane:
+      type: CombinedSegLoss
+      params:
+        components:
+          - name: focal
+            type: MulticlassFocalLoss
+            weight: 1.0
+            alpha: 0.25
+            gamma: 2.0
+            crop_tb: [12, 12]
+          - name: tversky
+            type: MulticlassTverskyLoss
+            weight: 1.0
+            alpha: 0.9
+            beta: 0.1
+            gamma: 1.0
+            crop_tb: [12, 12]
+
+dataset:
+  batch_size: 8
+
+train:
+  epochs: 3
+  max_steps_per_epoch: 3000
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0001
+      weight_decay: 0.0001
+  warmup_iters: 0
+  min_lr_ratio: 0.1
+  ema_decay: null
+  best_metric: val/lane/iou_2px
+  output_dir: ../runs/seg2px_s2_skips

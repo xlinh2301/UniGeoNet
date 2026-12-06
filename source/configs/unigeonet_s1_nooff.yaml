@@ -1,0 +1,9 @@
+# S1 Head Ablation: UniGeoNet (1T-S1, No-Off) -- zero sub-pixel offset supervision.
+_base_: unigeonet_s1.yaml
+name: unigeonet_s1_nooff
+loss:
+  tasks:
+    lane:
+      params: {offset_weight: 0.0}
+train:
+  output_dir: ../runs/unigeonet_s1_nooff

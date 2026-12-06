@@ -1,0 +1,264 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+
+% Unified Q1/Q2 semantic branch color convention:
+% - Shared Encoder / Neck Context: Cool Slate Gray
+% - Branch 1 (Lane Geometry, Ours): Warm Peach
+% - Branch 2 (Drivable Area): Soft Blue
+% - Branch 3 (Vehicle Detection): Soft Sage Mint
+\definecolor{encFill}{RGB}{236,240,245}
+\definecolor{encEdge}{RGB}{72,84,100}
+\definecolor{laneFill}{RGB}{253,225,204}
+\definecolor{laneEdge}{RGB}{184,88,36}
+\definecolor{daFill}{RGB}{219,233,249}
+\definecolor{daEdge}{RGB}{52,98,158}
+\definecolor{detFill}{RGB}{220,241,227}
+\definecolor{detEdge}{RGB}{44,126,80}
+\definecolor{inkCol}{RGB}{30,34,42}
+\definecolor{bandMint}{RGB}{216,240,224}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    flow/.style={-{Stealth[length=5.4pt,width=3.8pt]}, line width=0.98pt, draw=inkCol},
+    skipflow/.style={-{Stealth[length=5.2pt,width=3.6pt]}, line width=1.00pt, draw=laneEdge, densely dashed},
+    imgflow/.style={-{Stealth[length=4.8pt,width=3.4pt]}, line width=0.90pt, draw=daEdge, dotted},
+    encnode/.style={rounded corners=4pt, draw=encEdge, line width=0.88pt, fill=encFill, align=center, inner sep=4.5pt, minimum height=0.92cm},
+    lanenode/.style={rounded corners=4pt, draw=laneEdge, line width=0.96pt, fill=laneFill, align=center, inner sep=4.5pt, minimum height=0.88cm},
+    danode/.style={rounded corners=4pt, draw=daEdge, line width=0.88pt, fill=daFill, align=center, inner sep=4.5pt, minimum height=0.86cm},
+    detnode/.style={rounded corners=4pt, draw=detEdge, line width=0.88pt, fill=detFill, align=center, inner sep=4.5pt, minimum height=0.86cm},
+    wnode/.style={rounded corners=4pt, draw=inkCol!70, line width=0.82pt, fill=white, align=center, inner sep=4.0pt, minimum height=0.68cm},
+    lbl/.style={font=\footnotesize, text=inkCol, align=center},
+    sublbl/.style={font=\scriptsize, text=inkCol!88, align=center},
+    panellbl/.style={font=\normalsize\bfseries, text=inkCol, anchor=west}
+]
+
+% Clean section dividers on spacious 24.4 x 12.2 cm layout
+\draw[draw=inkCol!45, line width=0.72pt] (0.0, 5.58) -- (24.40, 5.58);
+\draw[draw=inkCol!45, line width=0.72pt] (12.42, 0.0) -- (12.42, 5.58);
+
+% =========================================================================
+% PANEL (a): OVERALL MULTI-TASK ARCHITECTURE (y = 5.78 to 12.35)
+% =========================================================================
+\node[panellbl] at (0.0, 12.12) {(a) Overall Multi-Task Architecture ($2.37\text{M}$ learnable params, $16.42\text{ GFLOPs}$ @ $384{\times}640$)};
+
+% Unified Legend Bar (top-right, completely isolated)
+\draw[rounded corners=3pt, draw=inkCol!30, line width=0.55pt, fill=white] (13.10, 11.40) rectangle (24.35, 11.88);
+\filldraw[fill=encFill, draw=encEdge, line width=0.6pt] (13.28, 11.54) rectangle ++(0.30, 0.20);
+\node[sublbl, anchor=west] at (13.64, 11.64) {Encoder / Neck};
+\filldraw[fill=laneFill, draw=laneEdge, line width=0.6pt] (15.52, 11.54) rectangle ++(0.30, 0.20);
+\node[sublbl, anchor=west] at (15.88, 11.64) {Lane Branch (Ours)};
+\filldraw[fill=daFill, draw=daEdge, line width=0.6pt] (18.15, 11.54) rectangle ++(0.30, 0.20);
+\node[sublbl, anchor=west] at (18.51, 11.64) {Drivable Branch};
+\filldraw[fill=detFill, draw=detEdge, line width=0.6pt] (20.42, 11.54) rectangle ++(0.30, 0.20);
+\node[sublbl, anchor=west] at (20.78, 11.64) {Detection Branch};
+\draw[skipflow] (22.78, 11.64) -- (23.32, 11.64);
+\node[sublbl, anchor=west] at (23.38, 11.64) {Skips};
+
+% --- LEFT: INPUT + LINEAR HIERARCHICAL SHARED ENCODER (y=8.55) ---
+\node[lbl] at (1.00, 9.48) {\textbf{Input Image} $I$};
+\node[inner sep=0pt, draw=inkCol!75, line width=0.75pt] (inimg) at (1.00, 8.55)
+    {\includegraphics[width=1.88cm,height=1.06cm]{assets/bdd_sample.jpg}};
+\node[sublbl] at (1.00, 7.80) {$3{\times}H{\times}W$ ($384{\times}640$)};
+
+% Encoder Hierarchy Box (extra room between stages; title anchored bottom-left so top stays 100% clear for skip risers!)
+\draw[rounded corners=5pt, draw=encEdge!65, line width=0.65pt, densely dotted, fill=encFill!28]
+    (2.42, 7.36) rectangle (9.28, 9.65);
+\node[lbl, anchor=west] at (2.56, 9.38) {\textbf{Shared Encoder} ($277.3\text{k}$)};
+
+\node[encnode, minimum width=1.82cm] (stem) at (3.48, 8.50)
+    {\footnotesize\textbf{Stem} ($s{=}2$)\\[-1pt]\scriptsize $16\text{ch},\;H/2{\times}W/2$};
+\node[encnode, minimum width=1.96cm] (stg1) at (5.82, 8.50)
+    {\footnotesize\textbf{Stage 1} ($s{=}4$)\\[-1pt]\scriptsize $64\text{ch},\;H/4{\times}W/4$};
+\node[encnode, minimum width=1.96cm] (stg2) at (8.16, 8.50)
+    {\footnotesize\textbf{Stage 2} ($s{=}8$)\\[-1pt]\scriptsize $256\text{ch},\;H/8{\times}W/8$};
+
+\draw[flow] (inimg.east) -- (stem.west);
+\draw[flow] (stem.east) -- (stg1.west);
+\draw[flow] (stg1.east) -- (stg2.west);
+
+% Clean stage tensor names cleanly beneath Stage boxes
+\node[sublbl, fill=white, inner sep=1.2pt] at (3.48, 7.62) {$\texttt{feat\_s2}$ ($16\text{ch}$)};
+\node[sublbl, fill=white, inner sep=1.2pt] at (5.82, 7.62) {$\texttt{feat\_s4}$ ($64\text{ch}$)};
+\node[sublbl, fill=white, inner sep=1.2pt] at (8.16, 7.62) {$\texttt{s8}$ ($256\text{ch}$)};
+
+% AvgPool pyramid cleanly feeding Stage 1 & Stage 2
+\node[wnode, minimum width=1.86cm, minimum height=0.66cm] (avgp) at (1.00, 6.40)
+    {\footnotesize\textbf{AvgPool} ($s{=}2,4$)\\[-1pt]\scriptsize $\texttt{img\_s2},\,\texttt{img\_s4}$};
+\draw[flow] (1.00, 7.58) -- (avgp.north);
+\draw[imgflow] (avgp.east) -- (5.82, 6.40) -- (5.82, 7.36);
+\draw[imgflow] (5.82, 6.40) -- (8.16, 6.40) -- (8.16, 7.36);
+
+% Split point out of Stage 2 (s8)
+\coordinate (s8split) at (9.68, 8.50);
+\draw[line width=0.98pt, draw=inkCol] (stg2.east) -- (s8split);
+\filldraw[inkCol] (s8split) circle (1.8pt);
+
+% Semantic Neck bridging Stage 2 -> Lane & Drivable Branches
+\node[encnode, minimum width=2.40cm] (caam) at (11.12, 9.38)
+    {\footnotesize\textbf{CAAM Neck} ($411.3\text{k}$)\\[-1pt]\scriptsize $256{\to}64\text{ch},\;H/8{\times}W/8$};
+\draw[flow] (s8split) |- (caam.west);
+\coordinate (segout) at (13.48, 9.38);
+\draw[line width=0.98pt, draw=inkCol] (caam.east) -- (segout);
+\filldraw[inkCol] (segout) circle (1.8pt);
+\node[sublbl, fill=white, inner sep=1pt] at (13.02, 9.66) {$\texttt{s8\_seg}$};
+
+% --- BRANCH 1 (TOP, y=10.45): LANE GEOMETRY BRANCH (OURS) ---
+\node[lanenode, minimum width=3.55cm] (lanehead) at (15.85, 10.45)
+    {\footnotesize\textbf{Geometric Lane Head} ($56.9\text{k}$)\\[-1pt]\scriptsize Skip Fusion $\to \{C,\mathbf{O},\mathbf{T}\}$ ($5\text{ch}, H/2$)};
+\node[lanenode, minimum width=2.85cm] (nmsbox) at (19.95, 10.45)
+    {\footnotesize\textbf{Normal-direction NMS}\\[-1pt]\scriptsize \& Width Rendering ($M_w$)};
+\node[inner sep=0pt, draw=laneEdge, line width=0.80pt] (laneimg) at (23.20, 10.45)
+    {\includegraphics[width=1.82cm,height=1.00cm]{assets/bdd_lane_wsplit.png}};
+\node[sublbl] at (23.20, 9.76) {\textbf{Lanes} ($w{=}2.5 \mid 6.0\text{ px}$)};
+
+\draw[flow] (segout) |- ([yshift=-6pt]lanehead.west);
+\draw[flow] (lanehead.east) -- (nmsbox.west);
+\draw[flow] (nmsbox.east) -- (laneimg.west);
+
+% Skip Bridge along top corridor: exits Stem (3.48) & Stage 1 (5.82) completely clear of Shared Encoder text!
+\draw[skipflow] (3.48, 8.96) -- (3.48, 9.85) -- (4.95, 9.85) -- (4.95, 10.86) -- (13.55, 10.86) |- ([yshift=8pt]lanehead.west);
+\draw[skipflow] (5.82, 8.96) -- (5.82, 10.30) -- (13.55, 10.30) -- ([yshift=1pt]lanehead.west);
+\node[sublbl, fill=white, inner sep=1.5pt, text=laneEdge] at (9.10, 10.86)
+    {\textbf{Encoder Skip Connections:} $\texttt{feat\_s2}\,(16\text{ch}),\;\texttt{feat\_s4}\,(64\text{ch})$};
+
+% --- BRANCH 2 (MIDDLE, y=8.42): DRIVABLE AREA BRANCH ---
+\node[danode, minimum width=3.55cm] (dahead) at (15.85, 8.42)
+    {\footnotesize\textbf{Drivable Decoder} ($35.1\text{k}$)\\[-1pt]\scriptsize $\text{UpConv}\,(H/8{\to}H/4{\to}H/2{\to}H)$};
+\node[wnode, minimum width=2.80cm, minimum height=0.54cm, draw=daEdge] (da_sc) at (15.85, 7.34)
+    {\scriptsize Shortcuts: $\texttt{img\_s4},\,\texttt{img\_s2}$};
+\draw[imgflow] (da_sc.north) -- (dahead.south);
+\node[inner sep=0pt, draw=daEdge, line width=0.80pt] (daimg) at (23.20, 8.42)
+    {\includegraphics[width=1.82cm,height=1.00cm]{assets/bdd_da_out.png}};
+\node[sublbl] at (23.20, 7.72) {\textbf{Drivable Area} ($2{\times}H{\times}W$)};
+
+\draw[flow] (segout) |- (dahead.west);
+\draw[flow] (dahead.east) -- (daimg.west);
+
+% --- BRANCH 3 (BOTTOM, y=6.55): VEHICLE DETECTION BRANCH ---
+\node[detnode, minimum width=3.10cm] (detneck) at (11.75, 6.55)
+    {\footnotesize\textbf{SPPPAN Neck} ($1.58\text{M}$)\\[-1pt]\scriptsize $\text{SPP} + \text{FPN--PAN}\,(H/8{\text{--}}H/32)$};
+\node[detnode, minimum width=3.15cm] (dethead) at (16.10, 6.55)
+    {\footnotesize\textbf{YOLO Det Head} ($7.0\text{k}$)\\[-1pt]\scriptsize $3\text{-Scale Anchors}\;(128{\to}18\text{ch})$};
+\node[inner sep=0pt, draw=detEdge, line width=0.80pt] (detimg) at (23.20, 6.55)
+    {\includegraphics[width=1.82cm,height=1.00cm]{assets/bdd_det_out.png}};
+\node[sublbl] at (23.20, 5.86) {\textbf{Vehicle Boxes} (NMS)};
+
+\draw[flow] (s8split) |- (detneck.west);
+\draw[flow] (detneck.east) -- (dethead.west);
+\draw[flow] (dethead.east) -- (detimg.west);
+
+% =========================================================================
+% PANEL (b): GEOMETRIC LANE HEAD (LEFT -> RIGHT FLOW) (x = 0 to 12.25, y = 0 to 5.48)
+% =========================================================================
+\node[panellbl] at (0.0, 5.26) {(b) Geometric Lane Head (\texttt{UniGeoHead}, $56.9\text{k}$ params)};
+
+\node[encnode, minimum width=1.42cm] (b_s8) at (0.78, 2.86)
+    {\footnotesize $\texttt{s8\_seg}$\\[-1pt]\scriptsize $64{\times}\tfrac{H}{8}{\times}\tfrac{W}{8}$};
+
+\node[lanenode, minimum width=2.45cm, minimum height=1.22cm] (b_up1) at (3.28, 2.86)
+    {\footnotesize\textbf{Upsample Block 1}\\[-1pt]\scriptsize $\text{Deconv }2{\times}2\;(64{\to}32)$\\[-1pt]\scriptsize $\oplus\text{Cat} \to 2{\times}\text{Conv}3{\times}3$\\[-1pt]\scriptsize Out: $32{\times}\tfrac{H}{4}{\times}\tfrac{W}{4}$};
+
+\node[lanenode, minimum width=2.55cm, minimum height=1.22cm] (b_up2) at (6.52, 2.86)
+    {\footnotesize\textbf{Upsample Block 2}\\[-1pt]\scriptsize $\text{Deconv }2{\times}2\;(32{\to}16)$\\[-1pt]\scriptsize $\oplus\text{Cat} \to 2{\times}\text{Conv}3{\times}3\text{+Ref.}$\\[-1pt]\scriptsize Out: $16{\times}\tfrac{H}{2}{\times}\tfrac{W}{2}$};
+
+% Top skip inputs (generous horizontal separation, identical top-down flow)
+\node[encnode, minimum width=2.35cm, minimum height=0.60cm] (b_s4) at (3.28, 4.48)
+    {\scriptsize\textbf{Skip:} $\texttt{feat\_s4}$ ($64{\times}\tfrac{H}{4}{\times}\tfrac{W}{4}$)};
+\node[encnode, minimum width=2.35cm, minimum height=0.60cm] (b_s2) at (6.52, 4.48)
+    {\scriptsize\textbf{Skip:} $\texttt{feat\_s2}$ ($16{\times}\tfrac{H}{2}{\times}\tfrac{W}{2}$)};
+
+\draw[flow] (b_s8.east) -- (b_up1.west);
+\draw[flow] (b_up1.east) -- (b_up2.west);
+\draw[skipflow] (b_s4.south) -- (b_up1.north);
+\draw[skipflow] (b_s2.south) -- (b_up2.north);
+
+% Three crisp parallel output heads on right (x=10.62, clear of both b_up2 and b_s2!)
+\node[lanenode, minimum width=2.85cm, minimum height=0.90cm, fill=detFill, draw=detEdge] (b_hc) at (10.62, 4.34)
+    {\footnotesize\textbf{Confidence $C$}\; ($1{\times}\tfrac{H}{2}{\times}\tfrac{W}{2}$)\\[-1pt]\scriptsize $1{\times}1\;\text{Conv},\;\sigma$ (Peak confidence)};
+
+\node[lanenode, minimum width=2.85cm, minimum height=0.90cm] (b_ho) at (10.62, 2.86)
+    {\footnotesize\textbf{Offset $\mathbf{O}$}\; ($2{\times}\tfrac{H}{2}{\times}\tfrac{W}{2}$)\\[-1pt]\scriptsize $1{\times}1\;\text{Conv},\;2.5\tanh$ (Sub-pixel shift)};
+
+\node[lanenode, minimum width=2.85cm, minimum height=0.90cm] (b_ht) at (10.62, 1.38)
+    {\footnotesize\textbf{Tangent $\mathbf{T}$}\; ($2{\times}\tfrac{H}{2}{\times}\tfrac{W}{2}$)\\[-1pt]\scriptsize $1{\times}1\;\text{Conv},\;\tanh$ (Local direction)};
+
+\coordinate (hsplit) at (8.55, 2.86);
+\draw[line width=0.98pt, draw=inkCol] (b_up2.east) -- (hsplit);
+\filldraw[inkCol] (hsplit) circle (1.8pt);
+\draw[flow] (hsplit) |- (b_hc.west);
+\draw[flow] (hsplit) -- (b_ho.west);
+\draw[flow] (hsplit) |- (b_ht.west);
+
+% Clean bottom activation & scaling note inside Panel (b) width (x <= 12.1)
+\node[sublbl, anchor=west] at (0.05, 0.38)
+    {$\sigma{\in}(0,1)$: ridge peak prob.\;\;|\;\; $2.5\tanh$: span $\pm 2.5$ cells ($>{r}_{\text{reg}}{=}2.0$)\;\;|\;\; $\tanh$: $(\cos 2\theta,\sin 2\theta)$.};
+
+% =========================================================================
+% PANEL (c): NORMAL-DIRECTION NMS & WIDTH RENDERING (x = 12.60 to 24.40, y = 0 to 5.55)
+% =========================================================================
+\node[panellbl] at (12.62, 5.32) {(c) Normal-direction NMS \& Width Rendering (parameter-free)};
+
+% Left Flow: Concise step names + 1 core formula
+\node[lanenode, minimum width=4.65cm, minimum height=0.76cm] (c_peak) at (15.42, 4.34)
+    {\footnotesize\textbf{1. Peak Detection}\\[-1pt]\scriptsize Filter candidates $\hat{C}(\mathbf{c}_g) \ge \tau$};
+
+\node[lanenode, minimum width=4.65cm, minimum height=0.82cm] (c_nms) at (15.42, 3.12)
+    {\footnotesize\textbf{2. Normal-direction NMS}\\[-1pt]\small Keep iff $\hat{C}(\mathbf{c}_g) \ge \hat{C}(\mathbf{c}_g \pm \mathbf{n})$};
+
+\node[danode, minimum width=4.65cm, minimum height=0.76cm] (c_lift) at (15.42, 1.92)
+    {\footnotesize\textbf{3. Sub-pixel Localization}\\[-1pt]\scriptsize Lift grid center via $\hat{\mathbf{O}}(\mathbf{c}_g)$ and stride $s{=}2$};
+
+\node[lanenode, minimum width=2.45cm, minimum height=0.76cm, fill=detFill, draw=detEdge] (c_mw) at (13.98, 0.72)
+    {\footnotesize\textbf{Mask Rendering}\\[-1pt]\scriptsize $w{\in}\{2.5, 6.0\}\text{ px}$ ($M_w$)};
+
+\node[wnode, minimum width=2.45cm, minimum height=0.76cm] (c_poly) at (16.86, 0.72)
+    {\footnotesize\textbf{Polyline Rendering}\\[-1pt]\scriptsize Tangent ridge trace};
+
+\draw[flow] (c_peak.south) -- (c_nms.north);
+\draw[flow] (c_nms.south) -- (c_lift.north);
+\draw[flow] (c_lift.south) -- (15.42, 1.30) -| (c_mw.north);
+\draw[flow] (15.42, 1.30) -| (c_poly.north);
+
+% Right Schematic: Uncluttered 5-element Normal-NMS Geometry (well separated!)
+\node[lbl] at (21.35, 4.70) {\textbf{Normal-direction NMS Geometry}};
+
+\begin{scope}[shift={(19.55, 1.12)}, scale=0.88]
+    % Width band (w)
+    \fill[bandMint!90] (0.50, 0.08) .. controls (1.42, 1.48) and (2.25, 2.75) .. (3.25, 3.92)
+        -- (3.92, 3.55) .. controls (2.82, 2.35) and (1.98, 1.05) .. (1.05, 0.00) -- cycle;
+    \draw[step=1.0, draw=inkCol!38, line width=0.55pt] (0,0) grid (4,4);
+
+    % 1. Ridge centerline
+    \draw[daEdge, line width=1.8pt] (0.76, 0.04) .. controls (1.62, 1.32) and (2.52, 2.58) .. (3.60, 3.82);
+
+    % 2. Tangent vector t (cleanly placed on upper-right side of arrow, away from Suppressed!)
+    \draw[detEdge, line width=1.6pt, -{Stealth[length=4.8pt,width=3.2pt]}] (2.05, 2.02) -- (2.92, 3.04);
+    \node[font=\footnotesize\bfseries, text=detEdge, anchor=west] at (2.82, 2.66) {Tangent $\hat{\mathbf{t}}$};
+
+    % 3. Orthogonal Normal direction (+/- n)
+    \draw[inkCol, line width=1.1pt, <->] (0.76, 2.98) -- (2.54, 1.88);
+    \node[font=\footnotesize\bfseries, text=inkCol, anchor=south west] at (0.86, 2.72) {Normal $\mathbf{n}$};
+
+    % 4. Suppressed side points & 5. Kept Peak point
+    \filldraw[daEdge] (0.76, 2.98) circle (2.8pt);
+    \filldraw[daEdge] (2.54, 1.88) circle (2.8pt);
+    \filldraw[laneEdge] (1.65, 2.43) circle (3.2pt);
+
+    \node[font=\scriptsize, text=laneEdge, anchor=north east] at (1.58, 2.38) {\textbf{Peak}};
+    \node[font=\scriptsize, text=daEdge, anchor=south] at (0.68, 3.08) {Suppressed};
+    \node[font=\scriptsize, text=daEdge, anchor=north] at (2.75, 1.80) {Suppressed};
+\end{scope}
+
+% Compact clear legend for geometry diagram
+\node[sublbl] at (21.35, 0.62)
+    {\textcolor{laneEdge}{$\bullet$} Kept peak \quad \textcolor{daEdge}{$\bullet$} Side suppressed \quad \textcolor{daEdge}{\rule[2pt]{10pt}{1.5pt}} Ridge centerline};
+\node[sublbl] at (21.35, 0.28)
+    {Shaded band: rendered width $w$ (network px)};
+
+\end{tikzpicture}
+\end{document}

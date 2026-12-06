@@ -1,0 +1,96 @@
+_base_: twinmixing_base.yaml
+name: twinmixing_bdd100k_base
+deterministic: false
+tags:
+  paper: TwinMixing (2025/2026, base)
+  dataset: BDD100K_100K_locked
+  tasks: [drivable, lane]
+
+dataset:
+  batch_size: 16
+  num_workers: 4
+  pin_memory: true
+  train:
+    type: BDD100KDrivingDataset
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      split: train
+      tasks: [drivable, lane]
+      image_size: [384, 640]
+      resize_mode: stretch
+      pad_tb: [12, 12]
+      bgr_order: false
+      imagenet_norm: false
+      drivable_binary: true
+      lane_thickness: 2
+      flip_prob: 0.5
+      seed: 42
+  val:
+    type: BDD100KDrivingDataset
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      split: val
+      tasks: [drivable, lane]
+      image_size: [384, 640]
+      resize_mode: stretch
+      pad_tb: [12, 12]
+      bgr_order: false
+      imagenet_norm: false
+      drivable_binary: true
+      lane_thickness: 2
+      flip_prob: 0.0
+      seed: 42
+  test:
+    type: BDD100KDrivingDataset
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      split: test
+      tasks: [drivable, lane]
+      image_size: [384, 640]
+      resize_mode: stretch
+      pad_tb: [12, 12]
+      bgr_order: false
+      imagenet_norm: false
+      drivable_binary: true
+      lane_thickness: 2
+      flip_prob: 0.0
+      seed: 42
+
+eval:
+  tasks: [drivable, lane]
+  batch_size: 16
+  evaluators:
+    drivable:
+      type: BinarySegEvaluator
+      params:
+        crop_tb: [12, 12]
+    lane:
+      type: BinarySegEvaluator
+      params:
+        crop_tb: [12, 12]
+
+train:
+  epochs: 100
+  max_steps_per_epoch: null
+  amp: true
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0005
+      weight_decay: 0.0001
+  lr_scheduler: cosine
+  warmup_epochs: 5
+  min_lr_ratio: 0.01
+  ema_decay: 0.9999
+  grad_clip_norm: 1.0
+  log_interval: 500
+  best_metric: val/lane/iou
+  best_mode: max
+  output_dir: ../runs/twinmixing_bdd100k_base
+  results_csv: ../runs/results_summary.csv

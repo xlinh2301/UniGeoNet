@@ -1,0 +1,20 @@
+_base_: twinlitenet_plus_bdd100k_large.yaml
+name: twinlitenet_plus_bdd100k_medium
+tags:
+  paper: TwinLiteNet+ (2025, medium)
+model:
+  backbone:
+    params:
+      variant: medium
+  neck:
+    params:
+      out_channels: 32
+  heads:
+    drivable:
+      params:
+        stage_channels: [16, 8]
+    lane:
+      params:
+        stage_channels: [16, 8]
+train:
+  output_dir: ../runs/twinlitenet_plus_bdd100k_medium

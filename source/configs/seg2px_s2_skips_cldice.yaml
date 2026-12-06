@@ -1,0 +1,37 @@
+# Matched Encoder-Skip Pixel + ClDiceLoss Baseline: Seg2px + ClDice.
+_base_: seg2px_s2_skips.yaml
+name: seg2px_s2_skips_cldice
+tags:
+  paper: Seg2px-S2-Skips + ClDice
+
+loss:
+  task_weights:
+    det: 1.0
+    drivable: 0.3
+    lane: 0.3
+  tasks:
+    lane:
+      type: CombinedSegLoss
+      params:
+        components:
+          - name: focal
+            type: MulticlassFocalLoss
+            weight: 1.0
+            alpha: 0.25
+            gamma: 2.0
+            crop_tb: [12, 12]
+          - name: tversky
+            type: MulticlassTverskyLoss
+            weight: 1.0
+            alpha: 0.9
+            beta: 0.1
+            gamma: 1.0
+            crop_tb: [12, 12]
+          - name: cldice
+            type: ClDiceLoss
+            weight: 0.5
+            iters: 3
+            crop_tb: [12, 12]
+
+train:
+  output_dir: ../runs/seg2px_s2_skips_cldice

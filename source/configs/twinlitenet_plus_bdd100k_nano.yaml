@@ -1,0 +1,20 @@
+_base_: twinlitenet_plus_bdd100k_large.yaml
+name: twinlitenet_plus_bdd100k_nano
+tags:
+  paper: TwinLiteNet+ (2025, nano)
+model:
+  backbone:
+    params:
+      variant: nano
+  neck:
+    params:
+      out_channels: 8
+  heads:
+    drivable:
+      params:
+        stage_channels: [4, 8]
+    lane:
+      params:
+        stage_channels: [4, 8]
+train:
+  output_dir: ../runs/twinlitenet_plus_bdd100k_nano

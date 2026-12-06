@@ -1,0 +1,13 @@
+# S1 Head Ablation: UniGeoNet (1T-S1, No-Dir) -- drops direction branch (3x3 max NMS at raw eval; tuned thr=0.5).
+_base_: unigeonet_s1.yaml
+name: unigeonet_s1_nodir
+model:
+  heads:
+    lane:
+      params: {use_direction: false, decode_widths: [3.0, 6.0], decode_thr: 0.5, decode_nms: normal}
+loss:
+  tasks:
+    lane:
+      params: {dir_weight: 0.0}
+train:
+  output_dir: ../runs/unigeonet_s1_nodir

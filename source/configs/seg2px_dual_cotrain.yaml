@@ -1,0 +1,88 @@
+# Matched Dual-Channel Cross-Dataset Pixel Baseline: Seg2px-Dual-CoTrain (seg_all/seg_ego + 4D embed).
+_base_: unigeonet_dual.yaml
+name: seg2px_dual_cotrain
+tags:
+  paper: Seg2px-Dual-CoTrain (Dual Pixel Cross-Dataset Baseline)
+
+model:
+  heads:
+    lane:
+      type: DualSegLaneHead
+      params:
+        in_stage: s8_seg
+        skip_s4: feat_s4
+        skip_s2: feat_s2
+        stage_channels: [32, 16]
+        embed_dim: 4
+        decode_channel: all
+
+loss:
+  task_weights:
+    det: 1.0
+    drivable: 0.3
+    lane: 0.35
+  tasks:
+    lane:
+      type: DualSegLaneLoss
+      params:
+        seg_weight: 1.0
+        embed_weight: 0.25
+        stride: 2
+        crop_tb: [12, 12]
+
+dataset:
+  train:
+    params:
+      datasets:
+        - type: BDD100KDrivingDataset
+          params:
+            manifest_path: ../manifests/bdd100k_100k_manifest.csv
+            lock_path: ../manifests/bdd100k_100k.lock.json
+            data_root: ../data
+            split: train
+            tasks: [det, drivable, lane]
+            image_size: [384, 640]
+            resize_mode: stretch
+            pad_tb: [12, 12]
+            bgr_order: false
+            imagenet_norm: true
+            drivable_binary: true
+            lane_thickness: 2
+            det_class_mode: vehicle
+            flip_prob: 0.5
+            seed: 42
+            sublane: {stride: 2, sigma_cells: 1.0, reg_radius_cells: 2.0, t0_instances: true}
+        - type: LanePolyDataset
+          params:
+            source: culane
+            data_root: ../data/culane
+            split: train
+            tasks: [det, drivable, lane]
+            image_size: [384, 640]
+            pad_tb: [12, 12]
+            aspect_mode: crop_letterbox
+            crop_top: 130
+            flip_prob: 0.5
+            emit_seg_mask: true
+            encode_ego_in_mask: true
+            stride: 2
+            seed: 43
+        - type: LanePolyDataset
+          params:
+            source: curvelanes
+            data_root: ../data/curvelanes
+            split: train
+            tasks: [det, drivable, lane]
+            image_size: [384, 640]
+            pad_tb: [12, 12]
+            flip_prob: 0.5
+            emit_seg_mask: true
+            encode_ego_in_mask: true
+            stride: 2
+            seed: 44
+
+train:
+  epochs: 5
+  max_steps_per_epoch: 3500
+  init_from: ../runs/seg2px_s2_skips/best.pt
+  output_dir: ../runs/seg2px_dual_cotrain

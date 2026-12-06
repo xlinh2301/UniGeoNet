@@ -1,0 +1,121 @@
+# S1 Single-Task Head Ablation: UniGeoNet (1T-S1, frozen ESPEncoder + CAAMNeck from TriLiteNet-Base, UniGeoHead only).
+_base_: _base.yaml
+name: unigeonet_s1
+deterministic: false
+tags:
+  paper: UniGeoNet (1T-S1, frozen encoder, stride 2)
+  dataset: BDD100K_100K_locked
+  tasks: [lane]
+
+model:
+  type: UnifiedPerceptionNet
+  freeze: [backbone, neck]
+  backbone:
+    type: ESPEncoderBackbone
+    params:
+      family: trilitenet
+      variant: base
+      include_b3: false
+      expose_feats: true
+  neck:
+    - type: CAAMNeck
+      params:
+        in_stage: s8
+        out_stage: s8_seg
+        out_channels: 64
+        bin_size: [2, 4]
+        proj_type: cbr
+  heads:
+    lane:
+      type: UniGeoHead
+      params:
+        in_stage: s8_seg
+        skip_s4: feat_s4
+        skip_s2: feat_s2
+        stage_channels: [32, 16]
+        stride: 2
+        use_direction: true
+        decode_widths: [2.5, 6.0]
+        decode_thr: 0.5
+        decode_nms: normal
+
+dataset:
+  batch_size: 16
+  num_workers: 6
+  pin_memory: true
+  train:
+    type: BDD100KDrivingDataset
+    params: &ds
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      split: train
+      tasks: [lane]
+      image_size: [384, 640]
+      resize_mode: stretch
+      pad_tb: [12, 12]
+      bgr_order: false
+      imagenet_norm: true
+      drivable_binary: true
+      lane_thickness: 2
+      flip_prob: 0.5
+      seed: 42
+      sublane: {stride: 2, sigma_cells: 1.0, reg_radius_cells: 2.0}
+  val:
+    type: BDD100KDrivingDataset
+    params:
+      <<: *ds
+      split: val
+      flip_prob: 0.0
+      max_samples: 2000
+      lane_mask8: true
+      sublane: {stride: 2}
+  test:
+    type: BDD100KDrivingDataset
+    params:
+      <<: *ds
+      split: test
+      flip_prob: 0.0
+      lane_mask8: true
+      sublane: {stride: 2}
+
+eval:
+  tasks: [lane]
+  batch_size: 16
+  evaluators:
+    lane:
+      type: LaneMultiWidthEvaluator
+      params:
+        crop_tb: [12, 12]
+        pairs:
+          - {name: 2px, pred: logits, gt: mask}
+          - {name: 8px, pred: logits_w6, gt: mask8}
+
+loss:
+  type: MultiTaskLossComposer
+  weighting: fixed
+  task_weights: {lane: 1.0}
+  tasks:
+    lane:
+      type: UniGeoLoss
+      params: {heat_weight: 1.0, offset_weight: 1.0, dir_weight: 0.5, stride: 2, crop_tb: [12, 12]}
+
+train:
+  epochs: 4
+  max_steps_per_epoch: 2000
+  amp: true
+  init_from: ../checkpoints/trilitenet/base_native.pt
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.001
+      weight_decay: 0.0001
+  lr_scheduler: cosine
+  warmup_epochs: 0
+  min_lr_ratio: 0.05
+  grad_clip_norm: 5.0
+  log_interval: 500
+  best_metric: val/lane/iou
+  best_mode: max
+  output_dir: ../runs/unigeonet_s1
+  results_csv: ../runs/results.csv

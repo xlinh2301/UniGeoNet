@@ -1,0 +1,35 @@
+_base_: twinmixing_bdd100k_base.yaml
+name: twinmixing_bdd100k_large
+tags:
+  paper: TwinMixing (2025/2026, large)
+model:
+  backbone:
+    params:
+      variant: large
+  neck:
+    params:
+      out_channels: 128
+  heads:
+    drivable:
+      params:
+        stage_channels: [64, 8]
+    lane:
+      params:
+        stage_channels: [64, 8]
+dataset:
+  val:
+    params:
+      pad_tb: null
+  test:
+    params:
+      pad_tb: null
+eval:
+  evaluators:
+    drivable:
+      type: BinarySegEvaluator
+      params: {}
+    lane:
+      type: BinarySegEvaluator
+      params: {}
+train:
+  output_dir: ../runs/twinmixing_bdd100k_large

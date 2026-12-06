@@ -1,0 +1,92 @@
+# Canonical UniGeoNet (2.37M Params, 16.42 GFLOPs): ESPEncoderBackbone + CAAMNeck + SPPPANNeck + UniGeoHead.
+_base_: trilitenet_bdd100k_base.yaml
+name: unigeonet
+
+tags:
+  paper: UniGeoNet (Canonical, 3-task)
+  dataset: BDD100K_100K_locked
+  tasks: [det, drivable, lane]
+
+model:
+  backbone:
+    params:
+      expose_feats: true
+  heads:
+    lane:
+      type: UniGeoHead
+      params:
+        in_stage: s8_seg
+        skip_s4: feat_s4
+        skip_s2: feat_s2
+        stage_channels: [32, 16]
+        stride: 2
+        use_direction: true
+        decode_widths: [2.5, 6.0]
+        decode_thr: 0.5
+        decode_nms: normal
+
+loss:
+  task_weights:
+    lane: 0.5
+  tasks:
+    det:
+      type: YOLOv5DetLoss
+      params: {cls_weight: 0.5, obj_weight: 1.0, box_weight: 0.05}
+    lane:
+      type: UniGeoLoss
+      params: {heat_weight: 1.0, offset_weight: 1.0, dir_weight: 0.5, stride: 2, crop_tb: [12, 12]}
+
+dataset:
+  batch_size: 16
+  num_workers: 4
+  train:
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      lane_thickness: 2
+      sublane: {stride: 2, sigma_cells: 1.0, reg_radius_cells: 2.0}
+  val:
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      max_samples: 2000
+      lane_mask8: true
+      sublane: {stride: 2}
+  test:
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      lane_mask8: true
+      sublane: {stride: 2}
+
+eval:
+  batch_size: 16
+  evaluators:
+    lane:
+      type: LaneMultiWidthEvaluator
+      params:
+        crop_tb: [12, 12]
+        pairs:
+          - {name: 2px, pred: logits, gt: mask}
+          - {name: 8px, pred: logits_w6, gt: mask8}
+
+train:
+  epochs: 8
+  max_steps_per_epoch: 3500
+  init_from: ../checkpoints/trilitenet/base_native.pt
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0002
+      weight_decay: 0.0005
+  lr_scheduler: cosine
+  warmup_epochs: 0
+  warmup_iters: 500
+  min_lr_ratio: 0.05
+  ema_decay: 0.999
+  best_metric: val/lane/iou
+  output_dir: ../runs/unigeonet
+  results_csv: ../runs/results.csv

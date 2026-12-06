@@ -1,0 +1,85 @@
+# Ablation Variant: UniGeoNet + Dual + Mixer (3.60M co-trained reference).
+_base_: unigeonet_mixer.yaml
+name: unigeonet_dual_mixer
+tags:
+  paper: UniGeoNet + Dual + Mixer (3.60M Co-Train)
+
+loss:
+  task_weights:
+    det: 0.35
+    drivable: 0.80
+    lane: 0.55
+  tasks:
+    lane:
+      type: UniGeoLaneLoss
+      params:
+        heat_weight: 1.0
+        offset_weight: 1.0
+        dir_weight: 0.5
+        embed_weight: 0.25
+        ego_neg_weight: 0.35
+        stride: 2
+        crop_tb: [12, 12]
+
+dataset:
+  batch_size: 16
+  num_workers: 4
+  pin_memory: true
+  train_sampler:
+    type: FixedRatioBatchSampler
+    params:
+      ratios: [0.5, 0.25, 0.25]
+      seed: 42
+  train:
+    type: CombinedMultiTaskDataset
+    params:
+      tasks: [det, drivable, lane]
+      datasets:
+        - type: BDD100KDrivingDataset
+          params:
+            manifest_path: ../manifests/bdd100k_100k_manifest.csv
+            lock_path: ../manifests/bdd100k_100k.lock.json
+            data_root: ../data
+            split: train
+            tasks: [det, drivable, lane]
+            image_size: [384, 640]
+            resize_mode: stretch
+            pad_tb: [12, 12]
+            bgr_order: false
+            imagenet_norm: true
+            drivable_binary: true
+            lane_thickness: 2
+            det_class_mode: vehicle
+            flip_prob: 0.5
+            seed: 42
+            sublane: {stride: 2, sigma_cells: 1.0, reg_radius_cells: 2.0}
+        - type: LanePolyDataset
+          params:
+            source: culane
+            data_root: ../data/culane
+            split: train
+            tasks: [det, drivable, lane]
+            image_size: [384, 640]
+            pad_tb: [12, 12]
+            aspect_mode: crop_letterbox
+            crop_top: 130
+            flip_prob: 0.5
+            stride: 2
+            seed: 43
+        - type: LanePolyDataset
+          params:
+            source: curvelanes
+            data_root: ../data/curvelanes
+            split: train
+            tasks: [det, drivable, lane]
+            image_size: [384, 640]
+            pad_tb: [12, 12]
+            flip_prob: 0.5
+            stride: 2
+            seed: 44
+
+train:
+  epochs: 5
+  max_steps_per_epoch: 3500
+  init_from: ../runs/unigeonet_mixer/best.pt
+  output_dir: ../runs/unigeonet_dual_mixer

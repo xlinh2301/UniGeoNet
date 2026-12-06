@@ -1,0 +1,140 @@
+_base_: _base.yaml
+name: trilitenet_base
+tags:
+  paper: TriLiteNet (2025)
+  repo: https://github.com/chequanghuy/TriLiteNet
+  tasks: [det, drivable, lane]
+  input_size: [384, 640]
+
+model:
+  type: UnifiedPerceptionNet
+  backbone:
+    type: ESPEncoderBackbone
+    params:
+      family: trilitenet
+      variant: base
+      include_b3: false
+  neck:
+    - type: CAAMNeck
+      params:
+        in_stage: s8
+        out_stage: s8_seg
+        out_channels: 64
+        bin_size: [2, 4]
+        proj_type: cbr
+    - type: SPPPANNeck
+      params:
+        in_stage: s8
+        out_channels: 128
+        out_stages: [det_s8, det_s16, det_s32]
+  heads:
+    det:
+      type: YOLODetectHead
+      params:
+        in_stages: [det_s8, det_s16, det_s32]
+        num_classes: 1
+    drivable:
+      type: UpConvSegHead
+      params:
+        in_stage: s8_seg
+        stage_channels: [32, 16]
+        num_classes: 2
+        final_block: simple
+    lane:
+      type: UpConvSegHead
+      params:
+        in_stage: s8_seg
+        stage_channels: [32, 16]
+        num_classes: 2
+        final_block: simple
+
+loss:
+  type: MultiTaskLossComposer
+  weighting: fixed
+  task_weights:
+    det: 1.0
+    drivable: 0.3
+    lane: 0.3
+  tasks:
+    det:
+      type: YOLODetLoss
+      params:
+        cls_weight: 0.5
+        obj_weight: 1.0
+        box_weight: 0.05
+    drivable:
+      type: CombinedSegLoss
+      params:
+        components:
+          - name: focal
+            type: MulticlassFocalLoss
+            weight: 1.0
+            alpha: 0.25
+            gamma: 2.0
+            crop_tb: [12, 12]
+          - name: tversky
+            type: MulticlassTverskyLoss
+            weight: 1.0
+            alpha: 0.7
+            beta: 0.3
+            gamma: 1.0
+            crop_tb: [12, 12]
+    lane:
+      type: CombinedSegLoss
+      params:
+        components:
+          - name: focal
+            type: MulticlassFocalLoss
+            weight: 1.0
+            alpha: 0.25
+            gamma: 2.0
+            crop_tb: [12, 12]
+          - name: tversky
+            type: MulticlassTverskyLoss
+            weight: 1.0
+            alpha: 0.9
+            beta: 0.1
+            gamma: 1.0
+            crop_tb: [12, 12]
+
+dataset:
+  batch_size: 2
+  num_workers: 0
+  train:
+    type: SyntheticDrivingDataset
+    params:
+      length: 4
+      image_size: [96, 160]
+      tasks: [det, drivable, lane]
+      num_det_classes: 1
+      num_drivable_classes: 2
+      seed: 42
+  val:
+    type: SyntheticDrivingDataset
+    params:
+      length: 2
+      image_size: [96, 160]
+      tasks: [det, drivable, lane]
+      num_det_classes: 1
+      num_drivable_classes: 2
+      seed: 43
+
+eval:
+  tasks: [drivable, lane]
+  evaluators:
+    drivable:
+      type: MultiClassSegEvaluator
+      params:
+        num_classes: 2
+        crop_tb: [12, 12]
+    lane:
+      type: BinarySegEvaluator
+      params:
+        crop_tb: [12, 12]
+
+train:
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.001
+  output_dir: runs/trilitenet_base

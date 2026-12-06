@@ -1,0 +1,82 @@
+# Controlled Cross-Dataset Baseline: TriLiteNet-2px-CoTrain (5 epochs x 3,500 steps on BDD+CULane+CurveLanes).
+_base_: trilitenet_2px.yaml
+name: trilitenet_2px_cotrain
+tags:
+  paper: TriLiteNet-2px-CoTrain (Cross-Dataset Baseline)
+
+dataset:
+  batch_size: 16
+  num_workers: 4
+  pin_memory: true
+  train_sampler:
+    type: FixedRatioBatchSampler
+    params:
+      ratios: [0.5, 0.25, 0.25]
+      seed: 42
+  train:
+    type: CombinedMultiTaskDataset
+    params:
+      tasks: [det, drivable, lane]
+      datasets:
+        - type: BDD100KDrivingDataset
+          params:
+            manifest_path: ../manifests/bdd100k_100k_manifest.csv
+            lock_path: ../manifests/bdd100k_100k.lock.json
+            data_root: ../data
+            split: train
+            tasks: [det, drivable, lane]
+            image_size: [384, 640]
+            resize_mode: stretch
+            pad_tb: [12, 12]
+            bgr_order: false
+            imagenet_norm: true
+            drivable_binary: true
+            lane_thickness: 2
+            lane_mask8: true
+            det_class_mode: vehicle
+            flip_prob: 0.5
+            seed: 42
+        - type: LanePolyDataset
+          params:
+            source: culane
+            data_root: ../data/culane
+            split: train
+            tasks: [det, drivable, lane]
+            image_size: [384, 640]
+            pad_tb: [12, 12]
+            aspect_mode: crop_letterbox
+            crop_top: 130
+            emit_seg_mask: true
+            flip_prob: 0.5
+            stride: 2
+            seed: 43
+        - type: LanePolyDataset
+          params:
+            source: curvelanes
+            data_root: ../data/curvelanes
+            split: train
+            tasks: [det, drivable, lane]
+            image_size: [384, 640]
+            pad_tb: [12, 12]
+            emit_seg_mask: true
+            flip_prob: 0.5
+            stride: 2
+            seed: 44
+
+train:
+  epochs: 5
+  max_steps_per_epoch: 3500
+  init_from: ../runs/trilitenet_2px/best.pt
+  save_every_epoch: true
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0001
+      weight_decay: 0.0005
+  lr_scheduler: cosine
+  warmup_epochs: 0
+  warmup_iters: 300
+  min_lr_ratio: 0.05
+  ema_decay: null
+  best_metric: val/lane/iou
+  output_dir: ../runs/trilitenet_2px_cotrain

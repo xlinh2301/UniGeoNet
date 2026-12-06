@@ -1,0 +1,99 @@
+_base_: hscm_lane.yaml
+name: hscm_lane_bdd100k
+deterministic: false
+tags:
+  paper: HSCM-Lane (2025/2026)
+  dataset: BDD100K_100K_locked
+  tasks: [lane]
+
+model:
+  backbone:
+    type: ResNetBackbone
+    params:
+      arch: resnet18
+      pretrained: false
+      pretrained_path: ../checkpoints/backbones/resnet18_imagenet1k.pth
+      out_stages: [s2, s4, s8, s16]
+
+dataset:
+  batch_size: 16
+  num_workers: 4
+  pin_memory: true
+  train:
+    type: BDD100KDrivingDataset
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      split: train
+      tasks: [lane]
+      image_size: [384, 640]
+      resize_mode: stretch
+      pad_tb: [12, 12]
+      bgr_order: false
+      imagenet_norm: false
+      lane_thickness: 2
+      flip_prob: 0.5
+      seed: 42
+  val:
+    type: BDD100KDrivingDataset
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      split: val
+      tasks: [lane]
+      image_size: [384, 640]
+      resize_mode: stretch
+      pad_tb: [12, 12]
+      bgr_order: false
+      imagenet_norm: false
+      lane_thickness: 2
+      flip_prob: 0.0
+      seed: 42
+  test:
+    type: BDD100KDrivingDataset
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      split: test
+      tasks: [lane]
+      image_size: [384, 640]
+      resize_mode: stretch
+      pad_tb: [12, 12]
+      bgr_order: false
+      imagenet_norm: false
+      lane_thickness: 2
+      flip_prob: 0.0
+      seed: 42
+
+eval:
+  tasks: [lane]
+  batch_size: 16
+  evaluators:
+    lane:
+      type: BinarySegEvaluator
+      params:
+        crop_tb: [12, 12]
+
+train:
+  epochs: 80
+  max_steps_per_epoch: null
+  amp: true
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0005
+      weight_decay: 0.0001
+  lr_scheduler: poly
+  warmup_epochs: 5
+  poly_power: 1.5
+  min_lr_ratio: 0.01
+  ema_decay: 0.9999
+  grad_clip_norm: 1.0
+  log_interval: 500
+  best_metric: val/lane/iou
+  best_mode: max
+  output_dir: ../runs/hscm_lane_bdd100k
+  results_csv: ../runs/results_summary.csv

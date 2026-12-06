@@ -1,0 +1,60 @@
+# Controlled Baseline: TriLiteNet-2px (TriLiteNet-Base fine-tuned on GT-2px with img_s4/s2 skips).
+_base_: trilitenet_bdd100k_base.yaml
+name: trilitenet_2px
+tags:
+  paper: TriLiteNet-2px (Controlled Baseline)
+model:
+  backbone:
+    params:
+      expose_feats: true
+dataset:
+  batch_size: 8
+  num_workers: 6
+  train:
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      lane_thickness: 2
+  val:
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      max_samples: 2000
+      lane_mask8: true
+  test:
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      lane_mask8: true
+eval:
+  batch_size: 16
+  evaluators:
+    lane:
+      type: LaneMultiWidthEvaluator
+      params:
+        crop_tb: [12, 12]
+        pairs:
+          - {name: 2px, pred: logits, gt: mask}
+loss:
+  tasks:
+    det:
+      type: YOLOv5DetLoss
+      params: {cls_weight: 0.5, obj_weight: 1.0, box_weight: 0.05}
+train:
+  epochs: 6
+  max_steps_per_epoch: 5000
+  init_from: ../checkpoints/trilitenet/base_native.pt
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0001
+      weight_decay: 0.0001
+  warmup_epochs: 0
+  min_lr_ratio: 0.1
+  ema_decay: null
+  best_metric: val/lane/iou
+  output_dir: ../runs/trilitenet_2px
+  results_csv: ../runs/results.csv

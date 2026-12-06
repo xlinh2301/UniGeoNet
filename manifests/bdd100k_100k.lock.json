@@ -1,0 +1,27 @@
+{
+  "dataset": "bdd100k_100k",
+  "created_at_utc": "2026-11-29T17:56:06.103232+00:00",
+  "lane_thickness_px": 2,
+  "near_dup_hamming": 2,
+  "manifest_file": "bdd100k_100k_manifest.csv",
+  "manifest_sha256": "1b2bed02231962ffdc3148bd8ab8b32fd847c05e229ee0f39e533fde7ab0defb",
+  "counts": {
+    "excluded": 29,
+    "test": 19997,
+    "train": 69978,
+    "val": 9996
+  },
+  "train_overlaps_10k_eval_clips": 1466,
+  "unique_clips_per_split": {
+    "test": 12041,
+    "train": 42162,
+    "val": 5931
+  },
+  "split_hashes": {
+    "train": "b62499130e018d3b121f76342e3e5f70d38d4b1c140ad72d95103ffb65407b69",
+    "val": "4aff682ff40e114b1f66cbc1a6524f8d3d7d76b916347a304d9231da7f9f6bbb",
+    "test": "85efd5121b5813d777b375d01b8dec12248cf805e78360990498ccb7a7eb9860",
+    "excluded": "f2eede5caeaa98ff60f6a69aed10d37dde7a19ba8ddc7f39c652154bf12ce81a"
+  },
+  "anti_leakage_verified": true
+}

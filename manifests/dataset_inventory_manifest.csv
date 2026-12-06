@@ -1,0 +1,8 @@
+dataset,tasks,status,train_files,val_or_test_files,labels_ready
+bdd100k_10k_ins_seg,"det,ins_seg",READY,7000,1000,"YES (bitmasks train=7000, val=1000)"
+coco_val2017,"det,ins_seg",READY_EVAL_ONLY,0,5000,YES (instances_val2017.json)
+tusimple,lane,PARTIAL_500_OF_6408_TORRENT_ACTIVE,200,300,PARTIAL (500/6408 paired; 5908 missing while TuSimple.zip torrent downloads)
+coco_train2017,"det,ins_seg",READY_LOCKED,113503,9729,YES (instances_train2017+val2017; 14 exact + 41 near-dup excluded)
+bdd100k_100k,"det,lane,drivable",READY_LOCKED,69978,29993,YES (packed drivable_012+lane_2px PNG + 100K JSON; 29 dups/leaks excluded)
+culane,lane,DOWNLOADING,0,0,NO (list only; image tars downloading)
+curvelanes,lane,DOWNLOADING,0,0,NO (downloading)

@@ -1,0 +1,23 @@
+# S1 Head Ablation: UniGeoNet (1T-S1, Stride 4) -- stride-4 continuous field.
+_base_: unigeonet_s1.yaml
+name: unigeonet_s1_stride4
+model:
+  heads:
+    lane:
+      params: {stride: 4}
+dataset:
+  train:
+    params:
+      sublane: {stride: 4, sigma_cells: 1.0, reg_radius_cells: 2.0}
+  val:
+    params:
+      sublane: {stride: 4}
+  test:
+    params:
+      sublane: {stride: 4}
+loss:
+  tasks:
+    lane:
+      params: {stride: 4}
+train:
+  output_dir: ../runs/unigeonet_s1_stride4

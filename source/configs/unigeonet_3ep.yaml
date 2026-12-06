@@ -1,0 +1,19 @@
+# Ablation: UniGeoNet 3-epoch schedule (3 ep x 3,000 steps, bs=8) matched with 3-ep pixel/affinity baselines.
+_base_: unigeonet.yaml
+name: unigeonet_3ep
+tags:
+  paper: UniGeoNet (3-ep ablation)
+dataset:
+  batch_size: 8
+train:
+  epochs: 3
+  max_steps_per_epoch: 3000
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0001
+      weight_decay: 0.0001
+  warmup_iters: 0
+  min_lr_ratio: 0.1
+  ema_decay: null
+  output_dir: ../runs/unigeonet_3ep

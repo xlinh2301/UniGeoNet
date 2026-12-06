@@ -1,0 +1,30 @@
+_base_: trilitenet_bdd100k_base.yaml
+name: trilitenet_bdd100k_small
+tags:
+  paper: TriLiteNet (2025, small)
+model:
+  backbone:
+    params:
+      variant: small
+  neck:
+    - type: CAAMNeck
+      params:
+        in_stage: s8
+        out_stage: s8_seg
+        out_channels: 32
+        bin_size: [2, 4]
+        proj_type: cbr
+    - type: SPPPANNeck
+      params:
+        in_stage: s8
+        out_channels: 64
+        out_stages: [det_s8, det_s16, det_s32]
+  heads:
+    drivable:
+      params:
+        stage_channels: [16, 8]
+    lane:
+      params:
+        stage_channels: [16, 8]
+train:
+  output_dir: ../runs/trilitenet_bdd100k_small

@@ -1,0 +1,17 @@
+# Ablation Variant: UniGeoNet + PAN-C2 (2.45M, Anchor-Free PAN-C2 det head + DW backbone, no Linear Global Mixer).
+_base_: unigeonet_mixer.yaml
+name: unigeonet_pan_c2
+tags:
+  paper: UniGeoNet + PAN-C2 (2.45M)
+model:
+  backbone:
+    type: UniGeoDWBackbone
+    params:
+      stem_variant: base
+      s16_channels: 192
+      s32_channels: 256
+      s16_blocks: 1
+      s32_blocks: 1
+      mlp_ratio: 1.5
+train:
+  output_dir: ../runs/unigeonet_pan_c2

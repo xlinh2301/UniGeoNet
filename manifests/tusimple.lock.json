@@ -1,0 +1,21 @@
+{
+  "dataset": "tusimple_lane",
+  "created_at_utc": "2026-11-29T17:00:45.787460+00:00",
+  "seed": 42,
+  "val_ratio": 0.1,
+  "manifest_file": "tusimple_manifest.csv",
+  "manifest_sha256": "092c77862610a382d2b8b0fd76644fe671efd297d85143137d3dbdb51532afa0",
+  "counts": {
+    "excluded": 57,
+    "test": 232,
+    "train": 190,
+    "val": 21
+  },
+  "split_hashes": {
+    "train": "49689d8a88d7f385ceed6ddc044c0e6fb85059e8146799062abe1fe2fe41adec",
+    "val": "f132ac30d9d3cc6f7b13c661cf7ed761ea03e184e2b2746c118c8f5221fca87c",
+    "test": "ac9e52ce9b51505ecbca01173781970b23c9eafc1e46738cde94246a0bc94e6d",
+    "excluded": "2f24d4f6dc064b10467cfef4cd69916458da135d3197e5079c8110cecdaaa8fa"
+  },
+  "anti_leakage_verified": true
+}

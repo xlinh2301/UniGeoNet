@@ -1,0 +1,114 @@
+# Ablation Variant: UniGeoNet + Mixer (3.60M, UniGeoMixerBackbone with Linear Global Mixer + UniGeoPANNeck).
+_base_: unigeo_base.yaml
+name: unigeonet_mixer
+tags:
+  paper: UniGeoNet + Mixer (3.60M)
+  tasks: [det, drivable, lane]
+  input_size: [384, 640]
+
+model:
+  type: UnifiedPerceptionNet
+  backbone:
+    type: UniGeoMixerBackbone
+    params:
+      stem_variant: base
+      s16_channels: 192
+      s32_channels: 256
+      s16_blocks: 2
+      s32_blocks: 2
+      num_heads: 8
+      mlp_ratio: 1.5
+  neck:
+    - type: CAAMNeck
+      params:
+        in_stage: s8
+        out_stage: s8_seg
+        out_channels: 64
+        bin_size: [2, 4]
+        proj_type: cbr
+    - type: UniGeoPANNeck
+      params:
+        in_stages: [s8, s16, s32]
+        c2_stage: feat_s4
+        out_channels: 128
+        out_stages: [det_s8, det_s16, det_s32]
+        seg_stage: s8_seg
+  heads:
+    det:
+      type: AnchorFreeDetHead
+      params:
+        in_stages: [det_s8, det_s16, det_s32]
+        num_classes: 1
+        reg_max: 16
+        stem_channels: 80
+        nms_iou_thr: 0.5
+        score_thr: 0.05
+    drivable:
+      type: UpConvSegHead
+      params:
+        in_stage: s8_seg
+        stage_channels: [32, 16]
+        num_classes: 2
+        final_block: simple
+    lane:
+      type: UniGeoLaneHead
+      params:
+        in_stage: s8_seg
+        skip_s4: feat_s4
+        skip_s2: feat_s2
+        stage_channels: [32, 16]
+        stride: 2
+        embed_dim: 4
+        decode_widths: [2.5, 6.0]
+        decode_thr: 0.5
+        decode_nms: normal
+        decode_polylines: false
+
+loss:
+  task_weights:
+    det: 0.25
+    drivable: 0.5
+    lane: 0.5
+  tasks:
+    det:
+      type: AnchorFreeDetLoss
+      params: {cls_weight: 0.5, box_weight: 7.5, dfl_weight: 1.5}
+    lane:
+      type: UniGeoLaneLoss
+      params: {heat_weight: 1.0, offset_weight: 1.0, dir_weight: 0.5, embed_weight: 0.0, ego_neg_weight: 1.0, stride: 2, crop_tb: [12, 12]}
+
+dataset:
+  batch_size: 16
+  num_workers: 4
+  pin_memory: true
+  train:
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      sublane: {stride: 2, sigma_cells: 1.0, reg_radius_cells: 2.0}
+  val:
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      max_samples: 2000
+      lane_mask8: true
+      sublane: {stride: 2}
+  test:
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      max_samples: 5000
+      lane_mask8: true
+      sublane: {stride: 2}
+
+train:
+  epochs: 8
+  max_steps_per_epoch: 3500
+  init_from: ../checkpoints/trilitenet/base_native.pt
+  amp: true
+  log_interval: 200
+  grad_clip_norm: 5.0
+  output_dir: ../runs/unigeonet_mixer

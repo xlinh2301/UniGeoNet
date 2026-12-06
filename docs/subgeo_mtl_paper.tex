@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{pifont}
+\usepackage{placeins}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% Generic single-column engineering journal typography
+\raggedbottom
+\linespread{1.06}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus 1pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape\bfseries}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{4pt plus 1pt}
+\titlespacing*{\subsubsection}{0pt}{7pt plus 1pt minus 1pt}{3pt plus 1pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{UniGeoNet: Continuous Geometric Lane Representation for Lightweight Multi-Task Driving Perception}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\ModelName}{UniGeoNet}
+\newcommand{\HeadName}{Geometric Lane Head}
+\newcommand{\cmark}{\ding{51}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries \ModelName: Continuous Geometric Lane Representation for Lightweight Multi-Task Driving Perception \par}
+\vspace{8pt}
+{\normalsize Xuan Linh Nguyen, Tuong Le$^{*}$ \par}
+\vspace{3pt}
+{\small Faculty of Information Technology, HUTECH University, Ho Chi Minh City, Vietnam \par}
+{\small \texttt{nxlinh2301@gmail.com}, \texttt{lc.tuong@hutech.edu.vn} \par}
+\vspace{2pt}
+{\small $^{*}$Corresponding author: Tuong Le. Email: \texttt{lc.tuong@hutech.edu.vn}. \par}
+\vspace{10pt}
+\end{center}
+
+\noindent\rule{\textwidth}{0.6pt}\par
+\vspace{4pt}
+\begingroup\small
+\noindent\textbf{Abstract}\par\vspace{3pt}
+\noindent Lightweight multi-task driving networks predict lanes as binary masks, which ties localization to the stroke width used in training, so released checkpoints cannot be compared consistently across $2\text{ px}$ and $8\text{ px}$ protocols. We present \ModelName{}, a $2.37\text{M}$-parameter three-task network whose lane head regresses a continuous field (centerline confidence, sub-pixel offset, and an orientation-invariant tangent) directly from vector annotations, and renders lanes at any width from one checkpoint via normal-direction suppression. Evaluated on deduplicated BDD100K full validation ($9{,}996$ frames with scalar threshold calibration on $2{,}000$ frames), \ModelName{} raises centerline Chamfer F-score from $40.3\%$ to $64.9\%$ and calibrated $8\text{ px}$ lane IoU from $49.3\%$ to $59.4\%$ over the best released lightweight models, and separates close double lines $4.3{\times}$ more often than $8\text{ px}$ segmentation on the $1{,}000$-frame topology audit. A controlled decomposition shows that $2\text{ px}$ overlap gains come mainly from $2\text{ px}$ supervision and encoder skips, whereas the geometric field adds width-flexibility and centerline continuity at equal budget. Under co-training it reaches $69.6\%$ test F1 on CULane.\par
+
+\vspace{5pt}
+\noindent\textbf{Keywords:} Multi-task perception; lane detection; continuous geometric field; sub-pixel reconstruction; lightweight networks.\par
+\endgroup
+\vspace{2pt}
+\noindent\rule{\textwidth}{0.6pt}\par
+\vspace{8pt}
+\thispagestyle{plain}
+
+\begin{figure}[!b]
+    \centering
+    \includegraphics[width=0.96\linewidth]{figures/fig_teaser.pdf}
+    \caption{\textbf{One checkpoint, any width.} On a BDD100K scene with parallel double markings, released $8\text{ px}$ segmentation (TriLiteNet-Base) merges double stripes into one band, and $2\text{ px}$ pixel segmentation (TriLiteNet-2px) fragments them. From a single trained checkpoint ($2.37\text{M}$ parameters), \ModelName{} separates crisp double lines at $w{=}2.5\text{ px}$ (left) and covers $8\text{ px}$ masks at $w{=}6.0\text{ px}$ (right).}
+    \label{fig:teaser}
+\end{figure}
+
+\input{section1_2_intro_related.tex}
+\input{section3_method.tex}
+\input{section4_experiments.tex}
+\input{section5_discussion.tex}
+\input{section6_appendix.tex}
+
+\FloatBarrier
+\vspace{6pt}
+\begin{thebibliography}{99}
+\bibitem{wu2022yolop}
+D.~Wu, M.-W. Liao, W.-T. Zhang, X.-G. Wang, X.~Bai, W.-Q. Cheng, and W.-Y. Liu, ``YOLOP: You Only Look Once for Panoptic Driving Perception,'' \emph{Machine Intelligence Research}, vol.~19, pp.~550--562, 2022.
+
+\bibitem{han2022yolopv2}
+C.~Han, Q.~Zhao, S.~Zhang, Y.~Chen, Z.~Zhang, and J.~Yuan, ``YOLOPv2: Better, Faster, Stronger for Panoptic Driving Perception,'' \emph{arXiv preprint arXiv:2208.11434}, 2022.
+
+\bibitem{vu2022hybridnets}
+D.~Vu, B.~Ngo, and H.~Phan, ``HybridNets: End-to-End Perception Network,'' \emph{arXiv preprint arXiv:2203.09035}, 2022.
+
+\bibitem{zhan2024yolopx}
+J.~Zhan, Y.~Luo, C.~Guo, Y.~Wu, J.~Meng, and J.~Liu, ``YOLOPX: Anchor-Free Multi-Task Learning Network for Panoptic Driving Perception,'' \emph{Pattern Recognition}, vol.~148, p.~110152, 2024.
+
+\bibitem{che2023twinlitenet}
+Q.-H. Che, D.-P. Nguyen, M.-Q. Pham, and D.-K. Lam, ``TwinLiteNet: An Efficient and Lightweight Model for Driveable Area and Lane Segmentation in Self-Driving Cars,'' in \emph{MAPR}, pp.~1--6, 2023.
+
+\bibitem{che2024twinlitenetplus}
+Q.-H. Che, D.-T. Le, M.-Q. Pham, V.-T. Nguyen, and D.-K. Lam, ``TwinLiteNet+: A Stronger Model for Real-Time Drivable Area and Lane Segmentation,'' \emph{Computers and Electrical Engineering}, vol.~128, p.~110694, 2025.
+
+\bibitem{do2026twinmixing}
+M.-K. Do, Q.-H. Che, D.-D. Phan, D.-K. Lam, and D.-L. Vu, ``TwinMixing: A Shuffle-Aware Feature Interaction Model for Multi-Task Segmentation,'' \emph{Results in Engineering}, vol.~30, p.~109982, 2026, doi: 10.1016/j.rineng.2026.109982.
+
+\bibitem{ton2026hscmlane}
+Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``HSCM-Lane: A ResNet-Based Encoder-Decoder Architecture with Multi-Level Shifted-Window Context Modeling for Pixel-Wise Lane Segmentation,'' \emph{PLOS ONE}, 2026.
+
+\bibitem{ton2026unipercepnet}
+Q.-T. Ton, K.-G. Luu, T.-H. Vu, T.~Le, and T.-N. Vu, ``UniPercepNet-S: A Lightweight Dual-Task Framework with Attention Mechanisms for Real-Time Object Detection and Instance Segmentation,'' \emph{Data Technologies and Applications}, vol.~60, no.~2, pp.~367--391, 2026.
+
+\bibitem{ton2027roadgraphformer}
+Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``RoadGraphFormer: Lane-Specific Local Graph Refinement for Joint Drivable-Area and Lane-Line Segmentation,'' \emph{Applied Soft Computing}, vol.~204, Part~B, p.~116499, 2027.
+
+\bibitem{xu2022rclane}
+S.~Xu, X.~Cai, B.~Zhao, L.~Zhang, H.~Xu, Y.~Fu, and X.~Xue, ``RCLane: Relay Chain Prediction for Lane Detection,'' in \emph{ECCV}, pp.~461--477, 2022.
+
+\bibitem{che2025trilitenet}
+Q.-H. Che and D.-K. Lam, ``TriLiteNet: Lightweight Model for Multi-Task Visual Perception,'' \emph{IEEE Access}, vol.~13, pp.~50152--50166, 2025, doi: 10.1109/ACCESS.2025.3552088.
+
+\bibitem{yu2020bdd100k}
+F.~Yu, H.~Chen, X.~Wang, W.~Xian, Y.~Chen, F.~Liu, V.~Madhavan, and T.~Darrell, ``BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning,'' in \emph{CVPR}, pp.~2636--2645, 2020.
+
+\bibitem{pan2018scnn}
+X.~Pan, J.~Shi, P.~Luo, X.~Wang, and X.~Tang, ``Spatial As Deep: Spatial CNN for Traffic Scene Understanding,'' in \emph{AAAI}, pp.~7276--7283, 2018.
+
+\bibitem{hou2019sad}
+Y.~Hou, Z.~Ma, C.~Liu, and C.~C. Loy, ``Learning Lightweight Lane Detection CNNs by Self Attention Distillation,'' in \emph{ICCV}, pp.~1013--1021, 2019.
+
+\bibitem{neven2018lanenet}
+D.~Neven, B.~De~Brabandere, S.~Georgoulis, M.~Proesmans, and L.~Van~Gool, ``Towards End-to-End Lane Detection: An Instance Segmentation Approach,'' in \emph{IEEE IV}, pp.~286--291, 2018.
+
+\bibitem{zheng2021resa}
+T.~Zheng, H.~Fang, Y.~Zhang, W.~Tang, Z.~Yang, H.~Liu, and D.~Cai, ``RESA: Recurrent Feature-Shift Aggregator for Lane Detection,'' in \emph{AAAI}, vol.~35, pp.~3547--3554, 2021.
+
+\bibitem{shit2021cldice}
+S.~Shit, J.~C. Paetzold, A.~Sekuboyina, I.~Ezhov, A.~Unger, A.~Zhylka, J.~P.~W. Pluim, U.~Bauer, and B.~H. Menze, ``clDice: A Novel Topology-Preserving Loss Function for Tubular Structure Segmentation,'' in \emph{CVPR}, pp.~16560--16569, 2021.
+
+\bibitem{ko2021pinet}
+Y.~Ko, Y.~Lee, S.~Azam, F.~Munir, M.~Jeon, and W.~Pedrycz, ``Key Points Estimation and Point Instance Segmentation Approach for Lane Detection,'' \emph{IEEE Trans. Intell. Transp. Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
+
+\bibitem{qu2021fololane}
+Z.~Qu, H.~Jin, Y.~Zhou, Z.~Yang, and W.~Zhang, ``Focus on Local: Detecting Lane Marker from Bottom Up via Key Point,'' in \emph{CVPR}, pp.~14122--14130, 2021.
+
+\bibitem{abualsaud2021laneaf}
+H.~Abualsaud, S.~Liu, D.~B. Lu, K.~Situ, A.~Rangesh, and M.~M. Trivedi, ``LaneAF: Robust Multi-Lane Detection With Affinity Fields,'' \emph{IEEE Robot. Autom. Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
+
+\bibitem{wang2022ganet}
+J.~Wang, Y.~Ma, S.~Huang, T.~Hui, F.~Wang, C.~Qian, and T.~Zhang, ``A Keypoint-Based Global Association Network for Lane Detection,'' in \emph{CVPR}, pp.~1392--1401, 2022.
+
+\bibitem{zhou2019centernet}
+X.~Zhou, D.~Wang, and P.~Kr\"ahenb\"uhl, ``Objects as Points,'' \emph{arXiv preprint arXiv:1904.07850}, 2019.
+
+\bibitem{law2018cornernet}
+H.~Law and J.~Deng, ``CornerNet: Detecting Objects as Paired Keypoints,'' in \emph{ECCV}, pp.~734--750, 2018.
+
+\bibitem{qin2020ufld}
+Z.~Qin, H.~Wang, and X.~Li, ``Ultra Fast Structure-Aware Deep Lane Detection,'' in \emph{ECCV}, pp.~276--291, 2020.
+
+\bibitem{qin2022ufldv2}
+Z.~Qin, P.~Zhang, and X.~Li, ``Ultra Fast Deep Lane Detection With Hybrid Anchor Driven Ordinal Classification,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
+
+\bibitem{tabelini2021polylanenet}
+L.~Tabelini, R.~Berriel, T.~M. Paix\~ao, C.~Badue, A.~F. De~Souza, and T.~Oliveira-Santos, ``PolyLaneNet: Lane Estimation via Deep Polynomial Regression,'' in \emph{ICPR}, pp.~6150--6156, 2020.
+
+\bibitem{liu2021lstr}
+R.~Liu, Z.~Yuan, T.~Liu, and Z.~Xiong, ``End-to-End Lane Shape Prediction With Transformers,'' in \emph{WACV}, pp.~3694--3702, 2021.
+
+\bibitem{tabelini2021laneatt}
+L.~Tabelini, R.~Berriel, T.~M. Paix\~ao, C.~Badue, A.~F. De~Souza, and T.~Oliveira-Santos, ``Keep Your Eyes on the Lane: Real-Time Attention-Guided Lane Detection,'' in \emph{CVPR}, pp.~294--302, 2021.
+
+\bibitem{zheng2022clrnet}
+T.~Zheng, Y.~Huang, Y.~Liu, W.~Tang, Z.~Yang, D.~Cai, and X.~He, ``CLRNet: Cross Layer Refinement Network for Lane Detection,'' in \emph{CVPR}, pp.~888--897, 2022.
+
+\bibitem{liu2021condlanenet}
+L.~Liu, X.~Chen, S.~Zhu, and P.~Tan, ``CondLaneNet: A Top-to-Down Lane Detection Framework Based on Conditional Convolution,'' in \emph{ICCV}, pp.~3773--3782, 2021.
+
+\bibitem{feng2022bezierlanenet}
+Z.~Feng, S.~Guo, X.~Tan, K.~Xu, M.~Wang, and L.~Ma, ``Rethinking Efficient Lane Detection via Curve Modeling,'' in \emph{CVPR}, pp.~17041--17049, 2022.
+
+\bibitem{steger1998unbiased}
+C.~Steger, ``An Unbiased Detector of Curvilinear Structures,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
+
+\bibitem{canny1986edge}
+J.~Canny, ``A Computational Approach to Edge Detection,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
+
+\bibitem{xu2020curvelanes}
+H.~Xu, S.~Wang, X.~Cai, W.~Zhang, X.~Liang, and Z.~Li, ``CurveLane-NAS: Unifying Lane-Sensitive Architecture Search and Adaptive Point Blending,'' in \emph{ECCV}, pp.~689--704, 2020.
+
+\bibitem{tusimple2017}
+TuSimple, ``TuSimple Lane Detection Benchmark Challenge,'' 2017.
+
+\bibitem{mehta2018espnet}
+S.~Mehta, M.~Rastegari, A.~Caspi, L.~Shapiro, and H.~Hajishirzi, ``ESPNet: Efficient Spatial Pyramid of Dilated Convolutions for Semantic Segmentation,'' in \emph{ECCV}, pp.~552--568, 2018.
+
+\bibitem{mehta2019espnetv2}
+S.~Mehta, M.~Rastegari, L.~Shapiro, and H.~Hajishirzi, ``ESPNetv2: A Light-Weight, Power Efficient, and General Purpose Convolutional Neural Network,'' in \emph{CVPR}, pp.~9190--9200, 2019.
+
+\bibitem{liu2018panet}
+S.~Liu, L.~Qi, H.~Qin, J.~Shi, and J.~Jia, ``Path Aggregation Network for Instance Segmentation,'' in \emph{CVPR}, pp.~8759--8768, 2018.
+
+\bibitem{caruana1997multitask}
+R.~Caruana, ``Multitask Learning,'' \emph{Machine Learning}, vol.~28, no.~1, pp.~41--75, 1997.
+
+\bibitem{kendall2018uncertainty}
+A.~Kendall, Y.~Gal, and R.~Cipolla, ``Multi-Task Learning Using Uncertainty to Weigh Losses for Scene Geometry and Semantics,'' in \emph{CVPR}, pp.~7482--7491, 2018.
+
+\bibitem{yu2020pcgrad}
+T.~Yu, S.~Kumar, A.~Gupta, S.~Levine, K.~Hausman, and C.~Finn, ``Gradient Surgery for Multi-Task Learning,'' in \emph{NeurIPS}, vol.~33, pp.~5824--5836, 2020.
+
+\bibitem{lin2017focal}
+T.-Y. Lin, P.~Goyal, R.~Girshick, K.~He, and P.~Doll\'ar, ``Focal Loss for Dense Object Detection,'' in \emph{ICCV}, pp.~2980--2988, 2017.
+
+\bibitem{salehi2017tversky}
+S.~S.~M. Salehi, D.~Erdogmus, and A.~Gholipour, ``Tversky Loss Function for Image Segmentation Using 3D Fully Convolutional Deep Networks,'' in \emph{MLMI}, pp.~379--387, 2017.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,131 @@
+# Single-Task CULane Specialist Ablation: UniGeoNet (1T), 0.756M params (ESPEncoder + CAAMNeck + UniGeoHead).
+_base_: _base.yaml
+name: unigeonet_1t
+deterministic: false
+tags:
+  paper: UniGeoNet (1T) CULane Specialist (0.756M)
+  dataset: CULane
+  tasks: [lane]
+
+model:
+  type: UnifiedPerceptionNet
+  backbone:
+    type: ESPEncoderBackbone
+    params:
+      family: trilitenet
+      variant: base
+      include_b3: false
+      expose_feats: true
+  neck:
+    - type: CAAMNeck
+      params:
+        in_stage: s8
+        out_stage: s8_seg
+        out_channels: 64
+        bin_size: [2, 4]
+        proj_type: cbr
+  heads:
+    lane:
+      type: UniGeoLaneHead
+      params:
+        in_stage: s8_seg
+        skip_s4: feat_s4
+        skip_s2: feat_s2
+        stage_channels: [32, 16]
+        stride: 2
+        embed_dim: 4
+        decode_widths: [2.5, 6.0]
+        decode_thr: 0.45
+        decode_nms: normal
+        decode_polylines: false
+
+dataset:
+  batch_size: 8
+  num_workers: 4
+  pin_memory: true
+  train:
+    type: LanePolyDataset
+    params:
+      source: culane
+      data_root: ../data/culane
+      split: train
+      tasks: [lane]
+      image_size: [384, 640]
+      pad_tb: [12, 12]
+      imagenet_norm: true
+      flip_prob: 0.5
+      stride: 2
+      sigma_cells: 1.0
+      reg_radius_cells: 2.0
+      aspect_mode: crop_letterbox
+      crop_top: 130
+      emit_seg_mask: false
+      seed: 42
+  val:
+    type: LanePolyDataset
+    params:
+      source: culane
+      data_root: ../data/culane
+      split: val
+      tasks: [lane]
+      image_size: [384, 640]
+      pad_tb: [12, 12]
+      imagenet_norm: true
+      flip_prob: 0.0
+      stride: 2
+      aspect_mode: crop_letterbox
+      crop_top: 130
+      emit_seg_mask: true
+      max_samples: 2000
+      seed: 42
+
+eval:
+  tasks: [lane]
+  batch_size: 16
+  evaluators:
+    lane:
+      type: LaneMultiWidthEvaluator
+      params:
+        crop_tb: [12, 12]
+        pairs:
+          - {name: 2px, pred: logits, gt: mask}
+
+loss:
+  type: MultiTaskLossComposer
+  weighting: fixed
+  task_weights:
+    lane: 1.0
+  tasks:
+    lane:
+      type: UniGeoLaneLoss
+      params:
+        heat_weight: 1.0
+        offset_weight: 1.0
+        dir_weight: 0.5
+        embed_weight: 0.25
+        ego_neg_weight: 0.35
+        stride: 2
+        crop_tb: [12, 12]
+
+train:
+  epochs: 6
+  max_steps_per_epoch: 5000
+  amp: true
+  init_from: ../runs/unigeonet/best.pt
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0002
+      weight_decay: 0.0003
+  lr_scheduler: cosine
+  warmup_epochs: 0
+  warmup_iters: 300
+  min_lr_ratio: 0.05
+  grad_clip_norm: 5.0
+  ema_decay: 0.999
+  log_interval: 500
+  save_every_epoch: true
+  best_metric: val/lane/iou
+  best_mode: max
+  output_dir: ../runs/unigeonet_1t
+  results_csv: ../runs/results.csv

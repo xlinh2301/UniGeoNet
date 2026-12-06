@@ -1,0 +1,45 @@
+# Ablation Variant: UniGeoNet + Mixer (HiRes 448x768 fine-tune).
+_base_: unigeonet_mixer.yaml
+name: unigeonet_mixer_hires
+tags:
+  paper: UniGeoNet + Mixer (HiRes 448x768)
+  tasks: [det, drivable, lane]
+  input_size: [448, 768]
+loss:
+  tasks:
+    lane:
+      type: UniGeoLaneLoss
+      params: {heat_weight: 1.0, offset_weight: 1.0, dir_weight: 0.5, embed_weight: 0.0, ego_neg_weight: 1.0, stride: 2, crop_tb: [8, 8]}
+dataset:
+  batch_size: 8
+  train:
+    params:
+      image_size: [448, 768]
+      pad_tb: [8, 8]
+  val:
+    params:
+      image_size: [448, 768]
+      pad_tb: [8, 8]
+  test:
+    params:
+      image_size: [448, 768]
+      pad_tb: [8, 8]
+eval:
+  evaluators:
+    drivable:
+      params:
+        crop_tb: [8, 8]
+    lane:
+      params:
+        crop_tb: [8, 8]
+train:
+  epochs: 4
+  max_steps_per_epoch: 3500
+  init_from: ../runs/unigeonet_mixer/best.pt
+  warmup_iters: 300
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0001
+      weight_decay: 0.0005
+  output_dir: ../runs/unigeonet_mixer_hires

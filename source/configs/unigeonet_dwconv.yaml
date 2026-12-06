@@ -1,0 +1,17 @@
+# Ablation Variant: UniGeoNet + DWConv (3.83M, 4+4 depthwise residual blocks replacing Linear Global Mixer).
+_base_: unigeonet_mixer.yaml
+name: unigeonet_dwconv
+tags:
+  paper: UniGeoNet + DWConv (3.83M)
+model:
+  backbone:
+    type: UniGeoDWBackbone
+    params:
+      stem_variant: base
+      s16_channels: 192
+      s32_channels: 256
+      s16_blocks: 4
+      s32_blocks: 4
+      mlp_ratio: 2.0
+train:
+  output_dir: ../runs/unigeonet_dwconv
