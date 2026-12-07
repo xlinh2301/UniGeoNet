@@ -143,7 +143,7 @@ def main() -> None:
         axes[2].scatter([px0 + step_n * nx, px0 - step_n * nx], [py0 + step_n * ny, py0 - step_n * ny],
                         s=32, c="#D55E00", edgecolors="white", linewidths=0.5, zorder=5)
     axes[2].set_title("(c) Normal-NMS", fontsize=10.4, fontweight="bold", pad=5)
-    axes[2].text(0.5, -0.08, "Keep C(c) >= C(c +- n)", transform=axes[2].transAxes, ha="center", va="top", fontsize=9.6, color="#333333")
+    axes[2].text(0.5, -0.08, r"Keep $\hat{C}(\mathbf{c}_g) \geq \hat{C}(\mathbf{c}_g \pm \mathbf{n})$", transform=axes[2].transAxes, ha="center", va="top", fontsize=9.6, color="#333333")
     axes[2].axis("off")
 
     # (d) Multi-Width Split Render (single checkpoint: w=2.5 left | w=6.0 right)
@@ -157,9 +157,9 @@ def main() -> None:
     vis_split[:, mid_x:][vis_right] = (0, 114, 178)
     axes[3].imshow(vis_split)
     axes[3].axvline(mid_x, color="white", ls="--", lw=1.5)
-    axes[3].text(0.03, 0.86, "w=2.5", transform=axes[3].transAxes, color="white", fontsize=9.6, fontweight="bold",
+    axes[3].text(0.03, 0.86, "w=2.5 px", transform=axes[3].transAxes, color="white", fontsize=9.3, fontweight="bold",
                  bbox=dict(boxstyle="round,pad=0.18", fc="#009E73", alpha=0.92))
-    axes[3].text(0.97, 0.86, "w=6.0", transform=axes[3].transAxes, ha="right", color="white", fontsize=9.6, fontweight="bold",
+    axes[3].text(0.97, 0.86, "w=6.0 px", transform=axes[3].transAxes, ha="right", color="white", fontsize=9.3, fontweight="bold",
                  bbox=dict(boxstyle="round,pad=0.18", fc="#0072B2", alpha=0.92))
     axes[3].set_title("(d) Multi-Width Output", fontsize=10.4, fontweight="bold", pad=5)
     axes[3].text(0.5, -0.08, "One ckpt, any width", transform=axes[3].transAxes, ha="center", va="top", fontsize=9.6, color="#333333")

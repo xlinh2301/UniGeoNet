@@ -6,12 +6,14 @@
 
 \definecolor{laneFront}{RGB}{254,230,212}
 \definecolor{laneEdge}{RGB}{178,80,32}
-\definecolor{daFront}{RGB}{224,237,252}
-\definecolor{daEdge}{RGB}{48,96,158}
-\definecolor{detFront}{RGB}{223,243,230}
-\definecolor{detEdge}{RGB}{42,122,78}
+\definecolor{confFront}{RGB}{253,240,204}
+\definecolor{confEdge}{RGB}{152,108,22}
+\definecolor{encFront}{RGB}{236,241,247}
+\definecolor{encEdge}{RGB}{72,84,102}
 \definecolor{inkCol}{RGB}{26,30,38}
 \definecolor{bandMint}{RGB}{216,240,224}
+\definecolor{detEdge}{RGB}{42,122,78}
+\definecolor{daEdge}{RGB}{48,96,158}
 
 \begin{document}
 \begin{tikzpicture}[
@@ -19,8 +21,8 @@
     >=Stealth,
     flow/.style={-{Stealth[length=5.2pt,width=3.6pt]}, line width=1.00pt, draw=inkCol},
     laneop/.style={rounded corners=4pt, draw=laneEdge, line width=0.88pt, fill=laneFront!85, align=center, inner sep=4.2pt},
-    daop/.style={rounded corners=4pt, draw=daEdge, line width=0.84pt, fill=daFront!85, align=center, inner sep=4.2pt},
-    detop/.style={rounded corners=4pt, draw=detEdge, line width=0.84pt, fill=detFront!85, align=center, inner sep=4.2pt},
+    confop/.style={rounded corners=4pt, draw=confEdge, line width=0.84pt, fill=confFront!88, align=center, inner sep=4.2pt},
+    encop/.style={rounded corners=4pt, draw=encEdge, line width=0.84pt, fill=encFront!88, align=center, inner sep=4.2pt},
     opbox/.style={rounded corners=4pt, draw=inkCol!72, line width=0.82pt, fill=white, align=center, inner sep=4.2pt},
     lbl/.style={font=\small, text=inkCol, align=center},
     sublbl/.style={font=\footnotesize, text=inkCol!92, align=center},
@@ -28,45 +30,46 @@
 ]
 
 % Top Band: Real BDD100K Predictions (labeled (a)-(d) inside fig_unigeonet_field.pdf)
-\node[inner sep=2pt, draw=inkCol!30, line width=0.6pt, rounded corners=3pt, fill=white] (realstrip) at (9.40, 7.25)
+\node[inner sep=2pt, draw=inkCol!30, line width=0.6pt, rounded corners=3pt, fill=white] (realstrip) at (9.40, 7.35)
     {\includegraphics[width=18.6cm]{fig_unigeonet_field.pdf}};
 
 % Crisp horizontal & vertical dividers
-\draw[draw=inkCol!38, line width=0.65pt] (0.0, 5.38) -- (18.80, 5.38);
-\draw[draw=inkCol!38, line width=0.65pt] (9.90, 0.0) -- (9.90, 5.38);
+\draw[draw=inkCol!38, line width=0.65pt] (0.0, 5.46) -- (18.80, 5.46);
+\draw[draw=inkCol!38, line width=0.65pt] (10.10, 0.0) -- (10.10, 5.46);
 
 % =========================================================================
-% PANEL (e): PARAMETER-FREE DECODING PIPELINE (x = 0.0 .. 9.75, y = 0.0 .. 5.25)
+% PANEL (e): PARAMETER-FREE DECODING PIPELINE (x = 0.0 .. 9.95, y = 0.0 .. 5.35)
+% Consistent Lane Peach colors + exact delta_r only on Mask Rendering branch!
 % =========================================================================
-\node[panellbl] at (0.0, 5.05) {(e) Parameter-free Geometric Decoding Flow};
+\node[panellbl] at (0.0, 5.14) {(e) Parameter-free Geometric Decoding Flow};
 
-\node[laneop, minimum width=6.80cm, minimum height=0.76cm] (e_peak) at (4.85, 4.18)
+\node[laneop, minimum width=6.80cm, minimum height=0.76cm] (e_peak) at (4.95, 4.28)
     {\small\textbf{1. Confidence Gating \& Normal Recovery}\\[-1pt]\footnotesize Keep grid cells $\hat{C}(\mathbf{c}_g) \ge \tau$;\; recover $\hat{\mathbf{t}},\,\mathbf{n}$ from $\hat{\mathbf{T}}$};
 
-\node[laneop, minimum width=6.80cm, minimum height=0.76cm] (e_nms) at (4.85, 3.04)
+\node[laneop, minimum width=6.80cm, minimum height=0.76cm] (e_nms) at (4.95, 3.14)
     {\small\textbf{2. Normal-direction NMS} (\texttt{grid\_sample})\\[-1pt]\footnotesize Retain peak iff $\hat{C}(\mathbf{c}_g) \ge \hat{C}(\mathbf{c}_g \pm \mathbf{n})$};
 
-\node[daop, minimum width=6.80cm, minimum height=0.76cm] (e_lift) at (4.85, 1.90)
-    {\small\textbf{3. Sub-pixel Lifting}\\[-1pt]\footnotesize $\hat{\mathbf{c}} = (\mathbf{c}_g + \hat{\mathbf{O}}(\mathbf{c}_g))\cdot s + \boldsymbol{\delta}_r$ ($s{=}2$)};
+\node[confop, minimum width=6.80cm, minimum height=0.76cm] (e_lift) at (4.95, 2.00)
+    {\small\textbf{3. Sub-pixel Lifting}\\[-1pt]\footnotesize Lift coordinates $\hat{\mathbf{c}} = (\mathbf{c}_g + \hat{\mathbf{O}}(\mathbf{c}_g))\cdot s$ ($s{=}2$)};
 
-% Generous >1.2cm horizontal gap between Mask Rendering and Polyline Tracking!
-\node[detop, minimum width=3.40cm, minimum height=0.76cm] (e_mw) at (2.75, 0.56)
+\node[encop, minimum width=3.45cm, minimum height=0.76cm] (e_mw) at (2.82, 0.56)
     {\small\textbf{Mask Rendering} ($M_w$)\\[-1pt]\footnotesize $w \in \{2.5, 6.0\}\text{ px}$};
 
-\node[opbox, minimum width=3.40cm, minimum height=0.76cm] (e_poly) at (6.95, 0.56)
+\node[opbox, minimum width=3.45cm, minimum height=0.76cm] (e_poly) at (7.08, 0.56)
     {\small\textbf{Polyline Tracking}\\[-1pt]\footnotesize Link along tangent $\hat{\mathbf{t}}$};
 
 \draw[flow] (e_peak.south) -- (e_nms.north);
 \draw[flow] (e_nms.south) -- (e_lift.north);
-\draw[flow] (e_lift.south) -- (4.85, 1.24) -| (e_mw.north);
-\draw[flow] (4.85, 1.24) -| (e_poly.north);
+\draw[flow] (e_lift.south) -- (4.95, 1.32) -| (e_mw.north);
+\draw[flow] (4.95, 1.32) -| (e_poly.north);
+\node[font=\scriptsize, fill=white, inner sep=1pt, text=inkCol] at (3.72, 1.32) {$+\,\boldsymbol{\delta}_r$};
 
 % =========================================================================
-% PANEL (f): NORMAL-DIRECTION NMS GEOMETRY (x = 10.10 .. 18.80, y = 0.0 .. 5.25)
+% PANEL (f): NORMAL-DIRECTION NMS GEOMETRY (x = 10.30 .. 18.80, y = 0.0 .. 5.35)
 % =========================================================================
-\node[panellbl] at (10.15, 5.05) {(f) Normal-direction NMS Geometry};
+\node[panellbl] at (10.32, 5.14) {(f) Normal-direction NMS Geometry};
 
-\begin{scope}[shift={(12.55, 1.00)}, scale=0.88]
+\begin{scope}[shift={(12.65, 1.04)}, scale=0.88]
     \fill[bandMint!92] (0.50, 0.08) .. controls (1.42, 1.48) and (2.25, 2.75) .. (3.25, 3.92)
         -- (3.92, 3.55) .. controls (2.82, 2.35) and (1.98, 1.05) .. (1.05, 0.00) -- cycle;
     \draw[step=1.0, draw=inkCol!36, line width=0.55pt] (0,0) grid (4,4);
@@ -88,9 +91,9 @@
     \node[font=\footnotesize, text=daEdge, anchor=north] at (2.82, 1.76) {Suppressed};
 \end{scope}
 
-\node[sublbl] at (14.40, 0.52)
+\node[sublbl] at (14.48, 0.54)
     {\textcolor{laneEdge}{$\bullet$} Kept peak \quad \textcolor{daEdge}{$\bullet$} Side suppressed \quad \textcolor{daEdge}{\rule[2pt]{10pt}{1.5pt}} Ridge centerline};
-\node[sublbl] at (14.40, 0.16)
+\node[sublbl] at (14.48, 0.16)
     {Shaded band: rendered network width $w$ (one checkpoint for all $w$)};
 
 \end{tikzpicture}
