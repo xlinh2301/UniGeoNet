@@ -1,19 +1,18 @@
-\documentclass[tikz,border=6pt]{standalone}
+\documentclass[tikz,border=5pt]{standalone}
 \usepackage{mathptmx}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usetikzlibrary{arrows.meta,positioning,calc}
 
-% Unified Q1/Q2 semantic branch color convention:
-% - Shared Encoder / Neck: Cool Slate Gray
-% - Branch 1 (Lane Geometry, Ours): Warm Peach
-% - Branch 2 (Drivable Area): Soft Blue
-% - Branch 3 (Vehicle Detection): Soft Sage Mint
+% Unified Q1/Q2 semantic branch color palette
 \definecolor{encFront}{RGB}{236,241,247}
 \definecolor{encTop}{RGB}{210,219,231}
 \definecolor{encSide}{RGB}{172,185,204}
 \definecolor{encBand}{RGB}{138,154,176}
 \definecolor{encEdge}{RGB}{72,84,102}
+
+\definecolor{projFill}{RGB}{228,214,238}
+\definecolor{projEdge}{RGB}{126,96,152}
 
 \definecolor{laneFront}{RGB}{254,230,212}
 \definecolor{laneTop}{RGB}{248,204,173}
@@ -33,55 +32,45 @@
 \definecolor{detBand}{RGB}{98,168,125}
 \definecolor{detEdge}{RGB}{42,122,78}
 
-\definecolor{inkCol}{RGB}{28,32,40}
-\definecolor{bandMint}{RGB}{216,240,224}
+\definecolor{inkCol}{RGB}{26,30,38}
 
-% =========================================================================
-% PlotNeuralNet-style 3D Volumetric Feature Tensor Cuboid Macro
-% Args: #1=name, #2=cx, #3=cy, #4=width(ch), #5=height(H/s), #6=depth(W/s), #7=scheme
-% Sets anchors: (#1-W), (#1-E), (#1-N), (#1-S)
-% =========================================================================
+% 3D Volumetric Feature Tensor Cuboid
 \newcommand{\tensorblock}[7]{%
     \pgfmathsetmacro{\tbW}{#4}%
     \pgfmathsetmacro{\tbH}{#5}%
     \pgfmathsetmacro{\tbZ}{#6}%
-    \pgfmathsetmacro{\tbOx}{0.56*\tbZ}%
-    \pgfmathsetmacro{\tbOy}{0.40*\tbZ}%
-    \pgfmathsetmacro{\tbXz}{#2 - 0.5*\tbW - 0.28*\tbOx}%
+    \pgfmathsetmacro{\tbOx}{0.50*\tbZ}%
+    \pgfmathsetmacro{\tbOy}{0.35*\tbZ}%
+    \pgfmathsetmacro{\tbXz}{#2 - 0.5*\tbW - 0.25*\tbOx}%
     \pgfmathsetmacro{\tbXo}{\tbXz + \tbW}%
     \pgfmathsetmacro{\tbYz}{#3 - 0.5*\tbH}%
     \pgfmathsetmacro{\tbYo}{#3 + 0.5*\tbH}%
-    \pgfmathsetmacro{\tbBand}{min(0.085, 0.28*\tbW)}%
-    \filldraw[fill=#7Top, draw=#7Edge, line width=0.72pt, line join=round]
+    \pgfmathsetmacro{\tbBand}{min(0.075, 0.28*\tbW)}%
+    \filldraw[fill=#7Top, draw=#7Edge, line width=0.68pt, line join=round]
         (\tbXz, \tbYo) -- (\tbXo, \tbYo) -- (\tbXo+\tbOx, \tbYo+\tbOy) -- (\tbXz+\tbOx, \tbYo+\tbOy) -- cycle;
-    \filldraw[fill=#7Side, draw=#7Edge, line width=0.72pt, line join=round]
+    \filldraw[fill=#7Side, draw=#7Edge, line width=0.68pt, line join=round]
         (\tbXo, \tbYz) -- (\tbXo+\tbOx, \tbYz+\tbOy) -- (\tbXo+\tbOx, \tbYo+\tbOy) -- (\tbXo, \tbYo) -- cycle;
     \fill[fill=#7Front] (\tbXz, \tbYz) rectangle (\tbXo, \tbYo);
     \fill[fill=#7Band] (\tbXo-\tbBand, \tbYz) rectangle (\tbXo, \tbYo);
-    \draw[draw=#7Edge, line width=0.78pt, line join=round] (\tbXz, \tbYz) rectangle (\tbXo, \tbYo);
+    \draw[draw=#7Edge, line width=0.72pt, line join=round] (\tbXz, \tbYz) rectangle (\tbXo, \tbYo);
     \coordinate (#1-W) at (\tbXz, #3);%
     \coordinate (#1-E) at (\tbXo+\tbOx, #3);%
     \coordinate (#1-N) at (\tbXz + 0.5*\tbW + 0.5*\tbOx, \tbYo + \tbOy);%
     \coordinate (#1-S) at (\tbXz + 0.5*\tbW, \tbYz);%
 }
 
-% =========================================================================
-% NOVA-style Stacked Tilted 2D Feature Slices Macro
-% Args: #1=name, #2=cx, #3=cy, #4=slice_w, #5=slice_h, #6=count, #7=scheme
-% =========================================================================
+% Stacked Feature Slices
 \newcommand{\featstack}[7]{%
     \pgfmathsetmacro{\fsW}{#4}%
     \pgfmathsetmacro{\fsH}{#5}%
-    \pgfmathsetmacro{\fsStep}{0.095}%
+    \pgfmathsetmacro{\fsStep}{0.075}%
     \pgfmathsetmacro{\fsCnt}{#6}%
     \pgfmathsetmacro{\fsHalf}{0.5*(\fsCnt-1)*\fsStep}%
     \foreach \i in {1,...,\fsCnt} {%
         \pgfmathsetmacro{\dx}{(\i-1)*\fsStep - \fsHalf}%
-        \pgfmathsetmacro{\dy}{(\i-1)*0.042 - 0.5*(\fsCnt-1)*0.042}%
-        \filldraw[fill=#7Front, draw=#7Edge, line width=0.68pt, rounded corners=0.8pt]
+        \pgfmathsetmacro{\dy}{(\i-1)*0.032 - 0.5*(\fsCnt-1)*0.032}%
+        \filldraw[fill=#7Front, draw=#7Edge, line width=0.62pt, rounded corners=0.7pt]
             ({#2+\dx-0.5*\fsW}, {#3+\dy-0.5*\fsH}) rectangle ({#2+\dx+0.5*\fsW}, {#3+\dy+0.5*\fsH});
-        \draw[draw=#7Side, line width=0.40pt]
-            ({#2+\dx-0.5*\fsW+0.02}, {#3+\dy}) -- ({#2+\dx+0.5*\fsW-0.02}, {#3+\dy});
     }%
     \coordinate (#1-W) at ({#2 - \fsHalf - 0.5*\fsW}, #3);%
     \coordinate (#1-E) at ({#2 + \fsHalf + 0.5*\fsW}, #3);%
@@ -89,319 +78,224 @@
     \coordinate (#1-S) at (#2, {#3 - 0.5*\fsH - 0.08});%
 }
 
+% Projection / Resampling Trapezoids (wide enough for zero text clipping!)
+\newcommand{\trapshape}[9]{%
+    \pgfmathsetmacro{\trXl}{#2 - 0.5*#4}%
+    \pgfmathsetmacro{\trXr}{#2 + 0.5*#4}%
+    \filldraw[fill=#7, draw=#8, line width=0.76pt, line join=round]
+        (\trXl, {#3 - 0.5*#5}) -- (\trXr, {#3 - 0.5*#6}) -- (\trXr, {#3 + 0.5*#6}) -- (\trXl, {#3 + 0.5*#5}) -- cycle;
+    \node[text=inkCol, align=center] at (#2, #3) {#9};%
+    \coordinate (#1-W) at (\trXl, #3);%
+    \coordinate (#1-E) at (\trXr, #3);%
+}
+
 \begin{document}
 \begin{tikzpicture}[
     font=\small,
     >=Stealth,
-    flow/.style={-{Stealth[length=5.6pt,width=4.0pt]}, line width=1.05pt, draw=inkCol},
-    skipflow/.style={-{Stealth[length=5.2pt,width=3.6pt]}, line width=1.02pt, draw=laneEdge, densely dashed},
-    imgflow/.style={-{Stealth[length=4.8pt,width=3.4pt]}, line width=0.92pt, draw=daEdge, dotted},
-    opbox/.style={rounded corners=4pt, draw=inkCol!75, line width=0.88pt, fill=white, align=center, inner sep=4.5pt},
-    laneop/.style={rounded corners=4pt, draw=laneEdge, line width=0.95pt, fill=laneFront!75, align=center, inner sep=4.5pt},
-    daop/.style={rounded corners=4pt, draw=daEdge, line width=0.88pt, fill=daFront!75, align=center, inner sep=4.5pt},
-    detop/.style={rounded corners=4pt, draw=detEdge, line width=0.88pt, fill=detFront!75, align=center, inner sep=4.5pt},
+    flow/.style={-{Stealth[length=4.8pt,width=3.3pt]}, line width=0.95pt, draw=inkCol},
+    skipflow/.style={-{Stealth[length=4.6pt,width=3.2pt]}, line width=0.95pt, draw=laneEdge, densely dashed},
+    imgflow/.style={-{Stealth[length=4.3pt,width=3.0pt]}, line width=0.88pt, draw=daEdge, dotted},
+    opbox/.style={rounded corners=3.5pt, draw=inkCol!70, line width=0.78pt, fill=white, align=center, inner sep=3.4pt},
+    encop/.style={rounded corners=3.5pt, draw=encEdge, line width=0.78pt, fill=encFront!94, align=center, inner sep=3.4pt},
+    laneop/.style={rounded corners=3.5pt, draw=laneEdge, line width=0.84pt, fill=laneFront!94, align=center, inner sep=3.4pt},
+    daop/.style={rounded corners=3.5pt, draw=daEdge, line width=0.80pt, fill=daFront!94, align=center, inner sep=3.4pt},
+    detop/.style={rounded corners=3.5pt, draw=detEdge, line width=0.80pt, fill=detFront!94, align=center, inner sep=3.4pt},
+    catnode/.style={circle, draw=inkCol!85, fill=white, line width=0.80pt, inner sep=0.9pt, font=\scriptsize\bfseries},
     lbl/.style={font=\small, text=inkCol, align=center},
-    sublbl/.style={font=\footnotesize, text=inkCol!90, align=center},
-    panellbl/.style={font=\normalsize\bfseries, text=inkCol, anchor=west}
+    sublbl/.style={font=\footnotesize, text=inkCol!92, align=center}
 ]
 
-% Clean section dividers (26.0 x 14.3 cm spacious layout)
-\draw[draw=inkCol!45, line width=0.75pt] (0.0, 5.95) -- (26.00, 5.95);
-\draw[draw=inkCol!45, line width=0.75pt] (13.10, 0.0) -- (13.10, 5.95);
+% Canvas: 23.2 x 7.10 cm — balanced block spacing, collinear midlines, 100% visible straight arrows!
+\node[font=\normalsize\bfseries, text=inkCol, anchor=west] at (0.0, 6.82)
+    {UniGeoNet Overview ($2.37\text{M}$ params, $16.42\text{ GFLOPs}$)};
 
-% =========================================================================
-% PANEL (a): OVERALL MULTI-TASK ARCHITECTURE (y = 6.15 to 14.25)
-% =========================================================================
-\node[panellbl] at (0.0, 14.00) {(a) Overall Multi-Task Architecture ($2.37\text{M}$ learnable params, $16.42\text{ GFLOPs}$ @ $384{\times}640$)};
+\draw[rounded corners=2.5pt, draw=inkCol!32, line width=0.55pt, fill=white] (13.35, 6.60) rectangle (23.15, 7.04);
+\filldraw[fill=encSide, draw=encEdge, line width=0.6pt] (13.50, 6.72) rectangle ++(0.24, 0.19);
+\node[font=\scriptsize, anchor=west] at (13.80, 6.82) {Encoder/Neck};
+\filldraw[fill=laneSide, draw=laneEdge, line width=0.6pt] (15.42, 6.72) rectangle ++(0.24, 0.19);
+\node[font=\scriptsize, anchor=west] at (15.72, 6.82) {Lane (Ours)};
+\filldraw[fill=daSide, draw=daEdge, line width=0.6pt] (17.26, 6.72) rectangle ++(0.24, 0.19);
+\node[font=\scriptsize, anchor=west] at (17.56, 6.82) {Drivable};
+\filldraw[fill=detSide, draw=detEdge, line width=0.6pt] (18.82, 6.72) rectangle ++(0.24, 0.19);
+\node[font=\scriptsize, anchor=west] at (19.12, 6.82) {Detection};
+\filldraw[fill=projFill, draw=projEdge, line width=0.6pt] (20.55, 6.72) rectangle ++(0.24, 0.19);
+\node[font=\scriptsize, anchor=west] at (20.85, 6.82) {Proj/Up};
+\draw[skipflow] (22.02, 6.82) -- (22.46, 6.82);
+\node[font=\scriptsize, anchor=west] at (22.50, 6.82) {Skips};
 
-% Unified Legend Bar (top-right, completely isolated & wide spacing)
-\draw[rounded corners=3pt, draw=inkCol!32, line width=0.58pt, fill=white] (13.35, 13.30) rectangle (25.95, 13.80);
-\filldraw[fill=encSide, draw=encEdge, line width=0.65pt] (13.52, 13.44) rectangle ++(0.30, 0.22);
-\node[sublbl, anchor=west] at (13.88, 13.55) {Encoder / Neck};
-\filldraw[fill=laneSide, draw=laneEdge, line width=0.65pt] (16.02, 13.44) rectangle ++(0.30, 0.22);
-\node[sublbl, anchor=west] at (16.38, 13.55) {Lane Branch (Ours)};
-\filldraw[fill=daSide, draw=daEdge, line width=0.65pt] (19.00, 13.44) rectangle ++(0.30, 0.22);
-\node[sublbl, anchor=west] at (19.36, 13.55) {Drivable Branch};
-\filldraw[fill=detSide, draw=detEdge, line width=0.65pt] (21.56, 13.44) rectangle ++(0.30, 0.22);
-\node[sublbl, anchor=west] at (21.92, 13.55) {Detection Branch};
-\draw[skipflow] (24.48, 13.55) -- (25.02, 13.55);
-\node[sublbl, anchor=west] at (25.08, 13.55) {Skips};
+% --- INPUT & SHARED ENCODER (collinear midline y = 3.12 with CAAM & Drivable!) ---
+\node[sublbl] at (0.86, 3.92) {\textbf{Input} $I$};
+\node[inner sep=0pt, draw=inkCol!78, line width=0.75pt] (inimg) at (0.86, 3.12)
+    {\includegraphics[width=1.60cm,height=0.90cm]{assets/bdd_sample.jpg}};
+\node[font=\scriptsize] at (0.86, 2.48) {$3{\times}H{\times}W$};
 
-% --- INPUT IMAGE & SHARED ENCODER (3D Volumetric Feature Blocks) ---
-\node[lbl] at (1.05, 10.60) {\textbf{Input} $I$};
-\node[inner sep=0pt, draw=inkCol!78, line width=0.80pt] (inimg) at (1.05, 9.68)
-    {\includegraphics[width=1.88cm,height=1.06cm]{assets/bdd_sample.jpg}};
-\node[sublbl] at (1.05, 8.92) {$3{\times}H{\times}W$ ($384{\times}640$)};
+\node[opbox, minimum width=1.32cm, minimum height=0.46cm] (avgp) at (0.86, 0.90)
+    {\scriptsize\textbf{AvgPool} ($s{=}2,4$)};
+\draw[flow] (0.86, 2.32) -- (avgp.north);
 
-% Dotted container for Shared Encoder (generous bottom space for 2-line captions!)
-\draw[rounded corners=6pt, draw=encEdge!65, line width=0.68pt, densely dotted, fill=encFront!22]
-    (2.60, 7.82) rectangle (10.25, 11.35);
-\node[lbl, anchor=west] at (2.78, 11.04) {\textbf{Shared Encoder} (DepthwiseESP, $277.3\text{k}$)};
+% Shared Encoder Container (x = 1.98 .. 9.02 -> spacious inner gaps >= 0.30 cm!)
+\draw[rounded corners=5pt, draw=encEdge!75, line width=0.75pt, fill=encFront!32]
+    (1.98, 1.56) rectangle (9.02, 4.66);
+\node[sublbl, anchor=west] at (2.14, 4.42) {\textbf{Shared Encoder} (DepthwiseESP, $277.3\text{k}$)};
 
-% Shrinking H/s, thickening C cuboids with stacked 2-line captions cleanly below
-\tensorblock{stem}{3.72}{9.68}{0.28}{1.16}{0.50}{enc}
-\node[sublbl] at (3.72, 8.58) {\textbf{Stem}};
-\node[sublbl] at (3.72, 8.20) {$16{\times}\tfrac{H}{2}{\times}\tfrac{W}{2}$};
+\node[encop, minimum width=0.92cm, minimum height=0.74cm] (e_stem) at (2.60, 3.12)
+    {\scriptsize Conv\,$3{\times}3$\\[-1pt]\scriptsize $s{=}2$};
+\tensorblock{s2f}{3.56}{3.12}{0.20}{0.94}{0.32}{enc}
+\node[font=\scriptsize] at (3.56, 2.24) {$\texttt{feat\_s2}$};
+\node[font=\scriptsize] at (3.56, 1.96) {$16,\tfrac{H}{2}$};
 
-\tensorblock{stg1}{6.32}{9.68}{0.44}{0.88}{0.38}{enc}
-\node[sublbl] at (6.32, 8.58) {\textbf{Stage 1}};
-\node[sublbl] at (6.32, 8.20) {$64{\times}\tfrac{H}{4}{\times}\tfrac{W}{4}$};
+\node[catnode] (e_c1) at (4.24, 3.12) {C};
+\trapshape{e_st1}{5.00}{3.12}{0.68}{0.92}{0.66}{projFill}{projEdge}{\scriptsize St.\\[-2pt]\scriptsize $s{=}2$}
+\node[encop, minimum width=0.92cm, minimum height=0.74cm] (e_dw1) at (6.02, 3.12)
+    {\scriptsize DW-ESP\\[-1pt]\scriptsize $\times 3$};
+\tensorblock{s4f}{6.98}{3.12}{0.26}{0.74}{0.24}{enc}
+\node[font=\scriptsize] at (6.98, 2.24) {$\texttt{feat\_s4}$};
+\node[font=\scriptsize] at (6.98, 1.96) {$64,\tfrac{H}{4}$};
 
-\tensorblock{stg2}{8.92}{9.68}{0.66}{0.64}{0.28}{enc}
-\node[sublbl] at (8.92, 8.58) {\textbf{Stage 2}};
-\node[sublbl] at (8.92, 8.20) {$256{\times}\tfrac{H}{8}{\times}\tfrac{W}{8}$};
+\node[encop, minimum width=0.96cm, minimum height=0.74cm] (e_dw2) at (7.92, 3.12)
+    {\scriptsize St.\,$s{=}2$\\[-1pt]\scriptsize +DW\,$\times 5$};
+\tensorblock{s8f}{8.68}{3.12}{0.32}{0.56}{0.20}{enc}
+\node[font=\scriptsize] at (8.68, 2.24) {$\texttt{s8}$};
+\node[font=\scriptsize] at (8.68, 1.96) {$256,\tfrac{H}{8}$};
 
-\draw[flow] (inimg.east) -- (stem-W);
-\draw[flow] (stem-E) -- (stg1-W);
-\draw[flow] (stg1-E) -- (stg2-W);
+\draw[flow] (inimg.east) -- (e_stem.west);
+\draw[flow] (e_stem.east) -- (s2f-W);
+\draw[flow] (s2f-E) -- (e_c1.west);
+\draw[flow] (e_c1.east) -- (e_st1-W);
+\draw[flow] (e_st1-E) -- (e_dw1.west);
+\draw[flow] (e_dw1.east) -- (s4f-W);
+\draw[flow] (s4f-E) -- (e_dw2.west);
+\draw[flow] (e_dw2.east) -- (s8f-W);
 
-% AvgPool pyramid feeding Stage 1 & Stage 2
-\tensorblock{avgp}{1.05}{7.22}{0.22}{0.70}{0.32}{enc}
-\node[sublbl, anchor=west] at (1.38, 7.34) {\textbf{AvgPool}};
-\node[sublbl, anchor=west] at (1.38, 6.98) {$\texttt{img\_s2,s4}$};
-\draw[flow] (1.05, 8.68) -- (avgp-N);
-\draw[imgflow] (1.05, 6.80) -- (1.05, 6.48) -- (6.32, 6.48) -- (6.32, 7.82);
-\draw[imgflow] (6.32, 6.48) -- (8.92, 6.48) -- (8.92, 7.82);
+\draw[imgflow] (avgp.east) -| (e_c1.south);
+\draw[imgflow] (4.24, 0.90) -| (7.64, 2.75);
 
-% Split point after Stage 2 (s8)
-\coordinate (s8split) at (10.68, 9.68);
-\draw[line width=1.05pt, draw=inkCol] (stg2-E) -- (s8split);
-\filldraw[inkCol] (s8split) circle (1.9pt);
+% Split right of s8 — straight line into CAAM on exact y=3.12!
+\coordinate (s8split) at (9.32, 3.12);
+\draw[line width=0.95pt, draw=inkCol] (s8f-E) -- (s8split);
+\filldraw[inkCol] (s8split) circle (1.7pt);
 
-% --- CAAM NECK (3D cuboid at y=10.62) ---
-\tensorblock{caam}{12.08}{10.62}{0.46}{0.64}{0.28}{enc}
-\node[sublbl] at (12.08, 9.96) {\textbf{CAAM} ($411.3\text{k}$)};
-\node[sublbl] at (12.08, 9.62) {$64{\times}\tfrac{H}{8}{\times}\tfrac{W}{8}$};
-\draw[flow] (s8split) |- (caam-W);
+% --- CAAM NECK (collinear at y=3.12! Every internal arrow >= 0.30 cm!) ---
+\draw[rounded corners=4.5pt, draw=encEdge!75, line width=0.72pt, fill=encFront!32]
+    (9.58, 2.28) rectangle (12.66, 4.18);
+\node[font=\scriptsize\bfseries, text=inkCol] at (11.12, 3.96) {CAAM Neck ($411.3\text{k}$)};
+\node[encop, minimum width=0.84cm, minimum height=0.68cm] (caam_op) at (10.18, 3.12)
+    {\scriptsize CAAM\\[-1pt]\scriptsize Attn};
+\trapshape{caam_p}{11.24}{3.12}{0.74}{0.78}{0.54}{projFill}{projEdge}{\scriptsize $256$\\[-2pt]\scriptsize $\to 64$}
+\tensorblock{s8seg}{12.18}{3.12}{0.26}{0.52}{0.20}{enc}
+\node[font=\scriptsize] at (12.18, 2.54) {$\texttt{s8\_seg}$};
 
-\coordinate (segout) at (13.30, 10.62);
-\draw[line width=1.05pt, draw=inkCol] (caam-E) -- (segout);
-\filldraw[inkCol] (segout) circle (1.9pt);
-\node[sublbl, fill=white, inner sep=1pt] at (12.88, 10.94) {$\texttt{s8\_seg}$};
+\draw[flow] (s8split) -- (caam_op.west);
+\draw[flow] (caam_op.east) -- (caam_p-W);
+\draw[flow] (caam_p-E) -- (s8seg-W);
 
-% --- BRANCH 1 (TOP, y=11.90): LANE GEOMETRY BRANCH (OURS) ---
-\draw[rounded corners=5pt, draw=laneEdge!70, line width=0.68pt, densely dashed, fill=laneFront!20]
-    (14.08, 10.72) rectangle (19.95, 12.74);
-\node[sublbl, text=laneEdge, anchor=west, align=left] at (17.28, 12.46)
-    {\textbf{Geometric Lane}\\[-1pt]\textbf{Head} ($56.9\text{k}$)};
+\coordinate (segout) at (12.96, 3.12);
+\draw[line width=0.95pt, draw=inkCol] (s8seg-E) -- (segout);
+\filldraw[inkCol] (segout) circle (1.7pt);
 
-\tensorblock{lh_u1}{14.95}{11.72}{0.34}{0.74}{0.30}{lane}
-\node[sublbl] at (14.95, 10.98) {$\text{Up}_1\;(32,\tfrac{H}{4})$};
+% --- BRANCH 1 (TOP, y = 5.10): LANE GEOMETRY BRANCH (OURS) ---
+\draw[rounded corners=4.5pt, draw=laneEdge, line width=0.82pt, fill=laneFront!32]
+    (13.28, 4.32) rectangle (18.92, 6.18);
+\node[font=\scriptsize\bfseries, text=laneEdge, anchor=east, align=right] at (18.80, 5.90)
+    {Geometric Lane Head\\[-2pt]($56.9\text{k}$, see Fig.~4)};
 
-\tensorblock{lh_u2}{16.82}{11.72}{0.26}{0.94}{0.36}{lane}
-\node[sublbl] at (16.82, 10.98) {$\text{Up}_2\;(16,\tfrac{H}{2})$};
-
-\featstack{lh_fld}{18.80}{11.72}{0.30}{0.86}{5}{lane}
-\node[sublbl] at (18.80, 10.98) {$\{C,\mathbf{O},\mathbf{T}\}\;(5\text{ch})$};
+\trapshape{lh_u1}{13.94}{5.10}{0.66}{0.54}{0.78}{projFill}{projEdge}{\scriptsize Up$_1$\\[-2pt]\tiny $32$}
+\node[catnode] (lh_c1) at (14.68, 5.10) {C};
+\trapshape{lh_u2}{15.42}{5.10}{0.66}{0.70}{0.92}{projFill}{projEdge}{\scriptsize Up$_2$\\[-2pt]\tiny $16$}
+\node[catnode] (lh_c2) at (16.16, 5.10) {C};
+\node[laneop, minimum width=0.94cm, minimum height=0.68cm] (lh_ref) at (17.08, 5.10)
+    {\scriptsize Conv\,$3{\times}3$\\[-1pt]\scriptsize Refine};
+\featstack{lh_fld}{18.24}{5.10}{0.24}{0.74}{5}{lane}
+\node[font=\scriptsize] at (18.24, 4.52) {$\{C,\mathbf{O},\mathbf{T}\}$};
 
 \draw[flow] (segout) |- (lh_u1-W);
-\draw[flow] (lh_u1-E) -- (lh_u2-W);
-\draw[flow] (lh_u2-E) -- (lh_fld-W);
+\draw[flow] (lh_u1-E) -- (lh_c1.west);
+\draw[flow] (lh_c1.east) -- (lh_u2-W);
+\draw[flow] (lh_u2-E) -- (lh_c2.west);
+\draw[flow] (lh_c2.east) -- (lh_ref.west);
+\draw[flow] (lh_ref.east) -- (lh_fld-W);
 
-% Skip routing cleanly ABOVE Shared Encoder & ZERO intersection with titles!
-\draw[skipflow] (stem-N) -- (3.72, 12.96) -- (16.82, 12.96) -- (lh_u2-N);
-\draw[skipflow] (stg1-N) -- (6.32, 12.16) -- (13.62, 12.16) |- ([yshift=6pt]lh_u1-W);
-\node[sublbl, fill=white, inner sep=1.4pt, text=laneEdge] at (9.45, 12.96)
+% Encoder skip wires cleanly routed along top corridor
+\draw[skipflow] (s2f-N) -- (3.56, 6.38) -- (16.16, 6.38) -- (lh_c2.north);
+\draw[skipflow] (s4f-N) -- (6.98, 5.58) -- (12.96, 5.58) -- (12.96, 6.24) -- (14.68, 6.24) -- (lh_c1.north);
+\node[font=\scriptsize, fill=white, inner sep=1.2pt, text=laneEdge] at (9.65, 6.38)
     {\textbf{Encoder Skips:} $\texttt{feat\_s2}\,(16\text{ch}),\;\texttt{feat\_s4}\,(64\text{ch})$};
 
-% Normal-direction NMS & Width Rendering -> Output Image
-\node[laneop, minimum width=2.45cm, minimum height=0.88cm] (nmsbox) at (21.58, 11.72)
-    {\footnotesize\textbf{Normal-dir. NMS}\\[-1pt]\scriptsize \& Width Render ($M_w$)};
-\node[inner sep=0pt, draw=laneEdge, line width=0.82pt] (laneimg) at (24.62, 11.72)
-    {\includegraphics[width=1.84cm,height=1.02cm]{assets/bdd_lane_wsplit.png}};
-\node[sublbl] at (24.62, 10.98) {\textbf{Lanes} ($w{=}2.5 \mid 6.0\text{ px}$)};
-
-\draw[flow] (lh_fld-E) -- (nmsbox.west);
+\node[laneop, minimum width=1.90cm, minimum height=0.72cm] (nmsbox) at (20.16, 5.10)
+    {\footnotesize\textbf{Normal NMS}\\[-1pt]\scriptsize Render $M_w$};
+\node[inner sep=0pt, draw=laneEdge, line width=0.78pt] (laneimg) at (22.34, 5.10)
+    {\includegraphics[width=1.60cm,height=0.90cm]{assets/bdd_lane_wsplit.png}};
+\node[font=\scriptsize] at (22.34, 4.46) {\textbf{Lanes} ($w{=}2.5 \mid 6.0$)};
+\draw[flow] (18.92, 5.10) -- (nmsbox.west);
 \draw[flow] (nmsbox.east) -- (laneimg.west);
 
-% --- BRANCH 2 (MIDDLE, y=9.15): DRIVABLE AREA BRANCH (3D expanding cuboids) ---
-\draw[rounded corners=5pt, draw=daEdge!65, line width=0.68pt, densely dashed, fill=daFront!20]
-    (14.08, 8.15) rectangle (20.15, 10.22);
-\node[sublbl, text=daEdge, anchor=west] at (14.22, 9.98) {\textbf{Drivable Decoder} ($35.1\text{k}$)};
+% --- BRANCH 2 (MIDDLE, collinear y = 3.12!): DRIVABLE AREA BRANCH ---
+\draw[rounded corners=4.5pt, draw=daEdge, line width=0.75pt, fill=daFront!32]
+    (13.28, 2.28) rectangle (18.92, 4.08);
+\node[font=\scriptsize\bfseries, text=daEdge, anchor=west] at (13.42, 3.86)
+    {Drivable Decoder ($35.1\text{k}$, UpConv)};
 
-\tensorblock{da_u1}{14.95}{9.15}{0.34}{0.64}{0.26}{da}
-\tensorblock{da_u2}{16.95}{9.15}{0.26}{0.82}{0.32}{da}
-\tensorblock{da_u3}{19.05}{9.15}{0.18}{1.02}{0.38}{da}
+\trapshape{da_u1}{13.94}{3.12}{0.66}{0.52}{0.74}{projFill}{projEdge}{\scriptsize Up$_1$\\[-2pt]\tiny $32$}
+\node[daop, minimum width=0.74cm, minimum height=0.58cm] (da_c1) at (14.92, 3.12) {\scriptsize $+s_4$};
+\trapshape{da_u2}{15.92}{3.12}{0.66}{0.66}{0.88}{projFill}{projEdge}{\scriptsize Up$_2$\\[-2pt]\tiny $16$}
+\node[daop, minimum width=0.74cm, minimum height=0.58cm] (da_c2) at (16.92, 3.12) {\scriptsize $+s_2$};
+\tensorblock{da_out}{18.08}{3.12}{0.20}{0.84}{0.28}{da}
+\node[font=\scriptsize] at (18.08, 2.50) {$2{\times}H{\times}W$};
 
-\node[sublbl] at (14.95, 8.38) {$32,\tfrac{H}{4}$};
-\node[sublbl] at (16.95, 8.38) {$16,\tfrac{H}{2}$};
-\node[sublbl] at (19.05, 8.38) {$2{\times}H{\times}W$};
+\draw[flow] (segout) -- (da_u1-W);
+\draw[flow] (da_u1-E) -- (da_c1.west);
+\draw[flow] (da_c1.east) -- (da_u2-W);
+\draw[flow] (da_u2-E) -- (da_c2.west);
+\draw[flow] (da_c2.east) -- (da_out-W);
 
-\draw[flow] (segout) |- (da_u1-W);
-\draw[flow] (da_u1-E) -- (da_u2-W);
-\draw[flow] (da_u2-E) -- (da_u3-W);
+\node[daop, minimum width=1.90cm, minimum height=0.72cm] (damask) at (20.16, 3.12)
+    {\footnotesize\textbf{Softmax /}\\[-1pt]\scriptsize Mask ($H{\times}W$)};
+\node[inner sep=0pt, draw=daEdge, line width=0.78pt] (daimg) at (22.34, 3.12)
+    {\includegraphics[width=1.60cm,height=0.90cm]{assets/bdd_da_out.png}};
+\node[font=\scriptsize] at (22.34, 2.48) {\textbf{Drivable} ($2{\times}H{\times}W$)};
+\draw[flow] (18.92, 3.12) -- (damask.west);
+\draw[flow] (damask.east) -- (daimg.west);
 
-% Clean AvgPool shortcut callout completely BELOW da_u2/da_u3 labels (y=7.84, 0.54 cm clear!)
-\node[sublbl, text=daEdge, fill=white, draw=daEdge!50, rounded corners=2pt, inner sep=2pt] (da_sc) at (17.95, 7.82)
-    {\scriptsize $+\,\texttt{img\_s4},\,\texttt{img\_s2}$ (AvgPool)};
-\draw[imgflow] (da_sc.north) -- (17.95, 8.15);
+% --- BRANCH 3 (BOTTOM, y = 0.96): VEHICLE DETECTION BRANCH ---
+\draw[rounded corners=4.5pt, draw=detEdge, line width=0.75pt, fill=detFront!32]
+    (9.58, 0.24) rectangle (15.66, 1.92);
+\node[font=\scriptsize\bfseries, text=detEdge, anchor=west] at (9.72, 1.68)
+    {SPPPAN Neck ($1.58\text{M},\,128\text{ch}$)};
+\node[detop, minimum width=1.28cm, minimum height=0.66cm] (spp) at (10.42, 0.96)
+    {\scriptsize $2{\times}\text{CBR}\,(s{\downarrow})$\\[-1pt]\scriptsize + SPP(5,9,13)};
+\node[detop, minimum width=1.08cm, minimum height=0.66cm] (pan) at (12.06, 0.96)
+    {\scriptsize FPN--PAN\\[-1pt]\scriptsize Fusion};
+\tensorblock{dp3}{13.32}{0.96}{0.24}{0.64}{0.22}{det}
+\tensorblock{dp4}{14.12}{0.96}{0.24}{0.48}{0.18}{det}
+\tensorblock{dp5}{14.90}{0.96}{0.24}{0.34}{0.14}{det}
+\node[font=\scriptsize] at (13.32, 0.44) {$\tfrac{H}{8}$};
+\node[font=\scriptsize] at (14.12, 0.44) {$\tfrac{H}{16}$};
+\node[font=\scriptsize] at (14.90, 0.44) {$\tfrac{H}{32}$};
+\draw[flow] (s8split) |- (spp.west);
+\draw[flow] (spp.east) -- (pan.west);
+\draw[flow] (pan.east) -- (dp3-W);
+\draw[flow] (dp3-E) -- (dp4-W);
+\draw[flow] (dp4-E) -- (dp5-W);
 
-\node[inner sep=0pt, draw=daEdge, line width=0.82pt] (daimg) at (24.62, 9.15)
-    {\includegraphics[width=1.84cm,height=1.02cm]{assets/bdd_da_out.png}};
-\node[sublbl] at (24.62, 8.40) {\textbf{Drivable Area} ($2{\times}H{\times}W$)};
-\draw[flow] (da_u3-E) -- (daimg.west);
+\draw[rounded corners=4.5pt, draw=detEdge, line width=0.75pt, fill=detFront!32]
+    (16.02, 0.24) rectangle (18.92, 1.92);
+\node[font=\scriptsize\bfseries, text=detEdge, anchor=west] at (16.14, 1.68)
+    {YOLO Head ($7.0\text{k}$)};
+\node[detop, minimum width=1.00cm, minimum height=0.66cm] (y_c1) at (16.76, 0.96)
+    {\scriptsize $3{\times}1{\times}1$\\[-1pt]\scriptsize $128{\to}18$};
+\featstack{dy1}{18.08}{0.96}{0.22}{0.58}{3}{det}
+\node[font=\scriptsize] at (18.08, 0.44) {$3$-Scale};
+\draw[flow] (15.66, 0.96) -- (y_c1.west);
+\draw[flow] (y_c1.east) -- (dy1-W);
 
-% --- BRANCH 3 (BOTTOM, y=6.88): VEHICLE DETECTION BRANCH (3-Scale FPN-PAN Pyramid) ---
-\draw[rounded corners=5pt, draw=detEdge!65, line width=0.68pt, densely dashed, fill=detFront!20]
-    (11.30, 6.08) rectangle (16.50, 7.66);
-\node[sublbl, text=detEdge, anchor=west] at (11.42, 7.46) {\textbf{SPPPAN Neck} ($1.58\text{M},\,128\text{ch}$)};
-
-\tensorblock{det_p3}{12.20}{6.90}{0.42}{0.68}{0.28}{det}
-\tensorblock{det_p4}{13.90}{6.90}{0.42}{0.50}{0.22}{det}
-\tensorblock{det_p5}{15.52}{6.90}{0.42}{0.34}{0.16}{det}
-\node[sublbl] at (12.20, 6.28) {$H/8$};
-\node[sublbl] at (13.90, 6.28) {$H/16$};
-\node[sublbl] at (15.52, 6.28) {$H/32$};
-
-\draw[flow] (s8split) |- (det_p3-W);
-\draw[flow] (det_p3-E) -- (det_p4-W);
-\draw[flow] (det_p4-E) -- (det_p5-W);
-
-% YOLO Det Head (3-scale compact output slabs)
-\draw[rounded corners=5pt, draw=detEdge!65, line width=0.68pt, densely dashed, fill=detFront!20]
-    (17.45, 6.08) rectangle (22.05, 7.66);
-\node[sublbl, text=detEdge, anchor=west] at (17.56, 7.46) {\textbf{YOLO Det Head} ($7.0\text{k},\,18\text{ch}$)};
-
-\featstack{det_y1}{18.35}{6.90}{0.26}{0.64}{3}{det}
-\featstack{det_y2}{19.75}{6.90}{0.22}{0.48}{3}{det}
-\featstack{det_y3}{21.02}{6.90}{0.18}{0.34}{3}{det}
-\node[sublbl] at (18.35, 6.28) {$H/8$};
-\node[sublbl] at (19.75, 6.28) {$H/16$};
-\node[sublbl] at (21.02, 6.28) {$H/32$};
-
-\draw[flow] (16.50, 6.90) -- (17.45, 6.90);
-
-\node[inner sep=0pt, draw=detEdge, line width=0.82pt] (detimg) at (24.62, 6.90)
-    {\includegraphics[width=1.84cm,height=1.02cm]{assets/bdd_det_out.png}};
-\node[sublbl] at (24.62, 6.14) {\textbf{Vehicle Boxes} (NMS)};
-\draw[flow] (22.05, 6.90) -- (detimg.west);
-
-% =========================================================================
-% PANEL (b): GEOMETRIC LANE HEAD (3D VOLUMETRIC FEATURE FLOW, x = 0..12.85)
-% =========================================================================
-\node[panellbl] at (0.0, 5.62) {(b) Geometric Lane Head (\texttt{UniGeoHead}, $56.9\text{k}$ params)};
-
-% Main decoder midline y = 2.52
-\tensorblock{b_s8}{0.75}{2.52}{0.48}{0.68}{0.30}{enc}
-\node[lbl] at (0.75, 1.78) {$\texttt{s8\_seg}$};
-\node[sublbl] at (0.75, 1.44) {$64{\times}\tfrac{H}{8}{\times}\tfrac{W}{8}$};
-
-% Upsample Block 1 cuboid + top skip cuboid feat_s4 (center x = 3.35)
-\tensorblock{b_s4}{3.35}{4.54}{0.46}{0.66}{0.30}{enc}
-\node[sublbl, anchor=east] at (2.88, 4.66) {\textbf{Skip:} $\texttt{feat\_s4}$};
-\node[sublbl, anchor=east] at (2.88, 4.32) {$64{\times}\tfrac{H}{4}{\times}\tfrac{W}{4}$};
-
-\tensorblock{b_f4}{3.35}{2.52}{0.38}{0.94}{0.38}{lane}
-\node[lbl] at (3.35, 1.54) {\textbf{Up Block 1}};
-\node[sublbl] at (3.35, 1.18) {$32{\times}\tfrac{H}{4}{\times}\tfrac{W}{4}$};
-\node[sublbl] at (3.35, 0.84) {\scriptsize $\text{Deconv}\oplus\text{Cat}\to 2{\times}\text{Conv}3{\times}3$};
-
-% Upsample Block 2 cuboid + top skip cuboid feat_s2 (center x = 6.72 -> 3.37 cm center gap, wide clear air!)
-\tensorblock{b_s2}{6.72}{4.54}{0.26}{0.84}{0.36}{enc}
-\node[sublbl, anchor=east] at (6.28, 4.66) {\textbf{Skip:} $\texttt{feat\_s2}$};
-\node[sublbl, anchor=east] at (6.28, 4.32) {$16{\times}\tfrac{H}{2}{\times}\tfrac{W}{2}$};
-
-\tensorblock{b_f2}{6.72}{2.52}{0.28}{1.24}{0.46}{lane}
-\node[lbl] at (6.72, 1.50) {\textbf{Up Block 2}};
-\node[sublbl] at (6.72, 1.14) {$16{\times}\tfrac{H}{2}{\times}\tfrac{W}{2}$};
-\node[sublbl] at (6.72, 0.80) {\scriptsize $\text{Up}\oplus\text{Cat}\to 2{\times}\text{Conv}3{\times}3\text{+Ref.}$};
-
-\draw[flow] (b_s8-E) -- (b_f4-W);
-\draw[flow] (b_f4-E) -- (b_f2-W);
-\draw[skipflow] (b_s4-S) -- (b_f4-N);
-\draw[skipflow] (b_s2-S) -- (b_f2-N);
-
-% Three separate, well-spaced 3D thin output feature maps (Conf C, Offset O, Tangent T)
-\coordinate (hsplit) at (8.68, 2.52);
-\draw[line width=1.05pt, draw=inkCol] (b_f2-E) -- (hsplit);
-\filldraw[inkCol] (hsplit) circle (1.9pt);
-
-% 1. Confidence C (y=4.26, Soft Sage Mint accent)
-\tensorblock{b_oc}{9.65}{4.26}{0.14}{0.90}{0.34}{det}
-\node[lbl, anchor=west] at (10.08, 4.48) {\textbf{Confidence $C$}};
-\node[sublbl, anchor=west] at (10.08, 4.14) {$1{\times}\tfrac{H}{2}{\times}\tfrac{W}{2},\;\sigma$};
-\node[sublbl, anchor=west, text=detEdge] at (10.08, 3.82) {Ridge peak prob.};
-
-% 2. Offset O (y=2.52, Warm Peach)
-\tensorblock{b_oo}{9.65}{2.52}{0.18}{0.90}{0.34}{lane}
-\node[lbl, anchor=west] at (10.08, 2.74) {\textbf{Offset $\mathbf{O}$}};
-\node[sublbl, anchor=west] at (10.08, 2.40) {$2{\times}\tfrac{H}{2}{\times}\tfrac{W}{2},\;2.5\tanh$};
-\node[sublbl, anchor=west, text=laneEdge] at (10.08, 2.08) {Sub-pixel shift};
-
-% 3. Tangent T (y=0.82, Soft Blue)
-\tensorblock{b_ot}{9.65}{0.82}{0.18}{0.90}{0.34}{da}
-\node[lbl, anchor=west] at (10.08, 1.04) {\textbf{Tangent $\mathbf{T}$}};
-\node[sublbl, anchor=west] at (10.08, 0.70) {$2{\times}\tfrac{H}{2}{\times}\tfrac{W}{2},\;\tanh$};
-\node[sublbl, anchor=west, text=daEdge] at (10.08, 0.38) {Local $(\cos 2\theta,\sin 2\theta)$};
-
-\draw[flow] (hsplit) |- (b_oc-W);
-\draw[flow] (hsplit) -- (b_oo-W);
-\draw[flow] (hsplit) |- (b_ot-W);
-
-% Bottom activation span note cleanly tucked left (x <= 8.5)
-\node[sublbl, anchor=west] at (0.05, 0.25)
-    {$1{\times}1$ Conv heads at $s{=}2$; $2.5\tanh$ spans $\pm 2.5$ cells ($>{r}_{\text{reg}}{=}2.0$).};
-
-% =========================================================================
-% PANEL (c): NORMAL-DIRECTION NMS & WIDTH RENDERING (x = 13.30..26.00)
-% =========================================================================
-\node[panellbl] at (13.30, 5.62) {(c) Normal-direction NMS \& Width Rendering (parameter-free)};
-
-% Left Flow: Spacious concise operator chain
-\node[laneop, minimum width=4.85cm, minimum height=0.80cm] (c_peak) at (16.10, 4.55)
-    {\small\textbf{1. Peak Detection}\\[-1pt]\footnotesize Threshold candidates $\hat{C}(\mathbf{c}_g) \ge \tau$};
-
-\node[laneop, minimum width=4.85cm, minimum height=0.84cm] (c_nms) at (16.10, 3.25)
-    {\small\textbf{2. Normal-direction NMS}\\[-1pt]\footnotesize Keep iff $\hat{C}(\mathbf{c}_g) \ge \hat{C}(\mathbf{c}_g \pm \mathbf{n})$};
-
-\node[daop, minimum width=4.85cm, minimum height=0.80cm] (c_lift) at (16.10, 1.98)
-    {\small\textbf{3. Sub-pixel Localization}\\[-1pt]\footnotesize Lift via $\hat{\mathbf{O}}(\mathbf{c}_g)$ and stride $s{=}2$};
-
-\node[detop, minimum width=2.55cm, minimum height=0.78cm] (c_mw) at (14.62, 0.70)
-    {\small\textbf{Mask Rendering}\\[-1pt]\footnotesize $w{\in}\{2.5, 6.0\}\text{ px}$ ($M_w$)};
-
-\node[opbox, minimum width=2.55cm, minimum height=0.78cm] (c_poly) at (17.58, 0.70)
-    {\small\textbf{Polyline Rendering}\\[-1pt]\footnotesize Tangent ridge trace};
-
-\draw[flow] (c_peak.south) -- (c_nms.north);
-\draw[flow] (c_nms.south) -- (c_lift.north);
-\draw[flow] (c_lift.south) -- (16.10, 1.32) -| (c_mw.north);
-\draw[flow] (16.10, 1.32) -| (c_poly.north);
-
-% Right Schematic: Uncluttered 5-element Normal-NMS Geometry
-\node[lbl] at (22.85, 4.98) {\textbf{Normal-direction NMS Geometry}};
-
-\begin{scope}[shift={(20.95, 1.15)}, scale=0.92]
-    \fill[bandMint!92] (0.50, 0.08) .. controls (1.42, 1.48) and (2.25, 2.75) .. (3.25, 3.92)
-        -- (3.92, 3.55) .. controls (2.82, 2.35) and (1.98, 1.05) .. (1.05, 0.00) -- cycle;
-    \draw[step=1.0, draw=inkCol!36, line width=0.58pt] (0,0) grid (4,4);
-
-    % 1. Ridge centerline
-    \draw[daEdge, line width=1.85pt] (0.76, 0.04) .. controls (1.62, 1.32) and (2.52, 2.58) .. (3.60, 3.82);
-
-    % 2. Tangent vector t
-    \draw[detEdge, line width=1.65pt, -{Stealth[length=5pt,width=3.3pt]}] (2.05, 2.02) -- (2.92, 3.04);
-    \node[font=\footnotesize\bfseries, text=detEdge, anchor=west] at (2.86, 2.66) {Tangent $\hat{\mathbf{t}}$};
-
-    % 3. Orthogonal Normal direction (+/- n)
-    \draw[inkCol, line width=1.15pt, <->] (0.76, 2.98) -- (2.54, 1.88);
-    \node[font=\footnotesize\bfseries, text=inkCol, anchor=south west] at (0.98, 2.76) {Normal $\mathbf{n}$};
-
-    % 4. Suppressed side points & 5. Kept Peak point
-    \filldraw[daEdge] (0.76, 2.98) circle (2.9pt);
-    \filldraw[daEdge] (2.54, 1.88) circle (2.9pt);
-    \filldraw[laneEdge] (1.65, 2.43) circle (3.3pt);
-
-    \node[font=\footnotesize, text=laneEdge, anchor=north east] at (1.56, 2.34) {\textbf{Peak}};
-    \node[font=\footnotesize, text=daEdge, anchor=south east] at (0.64, 3.04) {Suppressed};
-    \node[font=\footnotesize, text=daEdge, anchor=north] at (2.78, 1.76) {Suppressed};
-\end{scope}
-
-% Compact clear legend for geometry diagram
-\node[sublbl] at (22.85, 0.62)
-    {\textcolor{laneEdge}{$\bullet$} Kept peak \quad \textcolor{daEdge}{$\bullet$} Side suppressed \quad \textcolor{daEdge}{\rule[2pt]{10pt}{1.5pt}} Ridge centerline};
-\node[sublbl] at (22.85, 0.25)
-    {Shaded band: rendered width $w$ (network px)};
+\node[detop, minimum width=1.90cm, minimum height=0.72cm] (ynms) at (20.16, 0.96)
+    {\footnotesize\textbf{Box Decode}\\[-1pt]\scriptsize + NMS};
+\node[inner sep=0pt, draw=detEdge, line width=0.78pt] (detimg) at (22.34, 0.96)
+    {\includegraphics[width=1.60cm,height=0.90cm]{assets/bdd_det_out.png}};
+\node[font=\scriptsize] at (22.34, 0.32) {\textbf{Vehicle Boxes} (NMS)};
+\draw[flow] (18.92, 0.96) -- (ynms.west);
+\draw[flow] (ynms.east) -- (detimg.west);
 
 \end{tikzpicture}
 \end{document}
