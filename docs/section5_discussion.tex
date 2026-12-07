@@ -15,5 +15,5 @@ Several limitations scope these findings and prevent over-claiming universal lan
 We presented \ModelName{}, a $2.37\text{M}$-parameter three-task perception network that replaces binary lane mask logits with continuous geometric field regression over centerline confidence, sub-pixel offsets, and double-angle tangents. Decoded via Normal-direction non-maximum suppression, one checkpoint serves $2\text{ px}$ ($31.21\%$) and $8\text{ px}$ ($59.35\%$) protocols, improves centerline Chamfer-F ($64.89\%$) and close double-line separation ($47.65\%$) over released lightweight models, and generalizes across BDD100K, CULane, CurveLanes, and zero-shot TuSimple under multi-task co-training. Source code, configurations, manifests, and checkpoints are available at \url{https://github.com/xlinh2301/UniGeoNet}. Future work will incorporate temporal aggregation across frames, dual-ridge post-filtering to lower duplicate rates, and INT8 deployment on embedded automotive SoCs.
 
 \section*{CRediT authorship contribution statement}
-\noindent\textbf{Xuan Linh Nguyen:} Conceptualization, Methodology, Visualization, Writing -- original draft.\\
+\noindent\textbf{Linh Xuan Nguyen:} Conceptualization, Methodology, Visualization, Writing -- original draft.\\
 \noindent\textbf{Tuong Le:} Supervision, Validation, Writing -- review \& editing.
