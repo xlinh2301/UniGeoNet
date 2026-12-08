@@ -59,8 +59,17 @@ def plot_fig3_public_comparison():
             color="#006B4E" if is_main else col,
         )
 
-    ax.set_xlim(9.5, 37.8)
+    ax.set_xlim(9.5, 38.2)
     ax.set_ylim(31.5, 70.0)
+    ax.annotate(
+        "Tier-A Heavy Ref. (off-scale):\nRoadGraphFormer (30.91M, 189.3 GFLOPs) -> 44.71% Ch-F",
+        xy=(37.9, 44.71),
+        xytext=(20.8, 52.8),
+        fontsize=8.3,
+        color="#444444",
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#F7F7F7", edgecolor="#BBBBBB", linewidth=0.7),
+        arrowprops=dict(arrowstyle="->", color="#666666", lw=1.0, shrinkA=2, shrinkB=2, connectionstyle="arc3,rad=-0.08"),
+    )
     ax.set_xlabel("Compute at 384 x 640 (GFLOPs)")
     ax.set_ylabel("Centerline Chamfer-F@2px (%) — Full Val")
     ax.set_title("Centerline Accuracy vs. Compute Pareto Frontier on BDD100K")

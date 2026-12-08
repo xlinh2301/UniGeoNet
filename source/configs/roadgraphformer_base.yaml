@@ -1,0 +1,108 @@
+_base_: _base.yaml
+name: roadgraphformer_base
+tags:
+  paper: RoadGraphFormer (Applied Soft Computing 2027)
+  tasks: [drivable, lane]
+  input_size: [384, 640]
+
+model:
+  type: UnifiedPerceptionNet
+  backbone:
+    type: MiTBackbone
+    params:
+      variant: mit_b2
+      out_stages: [s4, s8, s16, s32]
+      drop_path_rate: 0.1
+  neck: null
+  heads:
+    drivable:
+      type: SegFormerMLPHead
+      params:
+        in_stages: [s4, s8, s16, s32]
+        embed_dim: 768
+        num_classes: 2
+        dropout: 0.1
+        use_vig_refine: false
+    lane:
+      type: SegFormerMLPHead
+      params:
+        in_stages: [s4, s8, s16, s32]
+        embed_dim: 768
+        num_classes: 2
+        dropout: 0.1
+        use_vig_refine: true
+        vig_stage: s8
+        vig_patch_size: 2
+        vig_num_blocks: 2
+        vig_ffn_ratio: 4.0
+        vig_pos_hidden: 16
+
+loss:
+  type: MultiTaskLossComposer
+  weighting: fixed
+  task_weights:
+    drivable: 1.0
+    lane: 1.0
+  tasks:
+    drivable:
+      type: CombinedSegLoss
+      params:
+        components:
+          - name: focal
+            type: MulticlassFocalLoss
+            weight: 1.0
+            gamma: 2.0
+            mode: softmax
+            crop_tb: [12, 12]
+          - name: tversky
+            type: MulticlassTverskyLoss
+            weight: 2.0
+            alpha: 0.7
+            beta: 0.3
+            gamma: 1.0
+            crop_tb: [12, 12]
+    lane:
+      type: CombinedSegLoss
+      params:
+        components:
+          - name: focal
+            type: MulticlassFocalLoss
+            weight: 1.0
+            gamma: 2.0
+            mode: softmax
+            crop_tb: [12, 12]
+          - name: tversky
+            type: MulticlassTverskyLoss
+            weight: 2.0
+            alpha: 0.9
+            beta: 0.1
+            gamma: 1.0
+            crop_tb: [12, 12]
+
+dataset:
+  batch_size: 2
+  num_workers: 0
+  train:
+    type: SyntheticDrivingDataset
+    params:
+      length: 4
+      image_size: [192, 320]
+      tasks: [drivable, lane]
+      num_drivable_classes: 2
+      seed: 42
+  val:
+    type: SyntheticDrivingDataset
+    params:
+      length: 2
+      image_size: [192, 320]
+      tasks: [drivable, lane]
+      num_drivable_classes: 2
+      seed: 43
+
+train:
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0005
+      weight_decay: 0.01
+  output_dir: runs/roadgraphformer_base

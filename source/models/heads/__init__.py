@@ -9,6 +9,7 @@ from .projected_fusion_head import ProjectedFusionSegHead
 from .prototype_ins_head import PrototypeInsSegHead
 from .cond_kernel_ins_head import CondKernelInsHead
 from .quantlane_head import QuantLaneRowHead
+from .roadgraph_head import SegFormerMLPHead
 from .roi_sam_mask_head import RoISAMMaskHead
 from .sublane_head import SubLaneHead
 from .tood_head import TOODDetHead
@@ -34,5 +35,6 @@ __all__ = [
     "DualBranchSegHead",
     "UMobileViTSegHead",
     "QuantLaneRowHead",
+    "SegFormerMLPHead",
     "SubLaneHead",
 ]

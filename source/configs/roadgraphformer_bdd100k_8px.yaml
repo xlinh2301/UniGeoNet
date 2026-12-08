@@ -1,0 +1,104 @@
+_base_: roadgraphformer_base.yaml
+name: roadgraphformer_bdd100k_8px
+deterministic: false
+tags:
+  paper: RoadGraphFormer (Applied Soft Computing 2027)
+  dataset: BDD100K_100K_locked
+  tasks: [drivable, lane]
+
+model:
+  backbone:
+    params:
+      pretrained_path: ../checkpoints/backbones/mit_b2_imagenet1k.pth
+
+dataset:
+  batch_size: 8
+  num_workers: 4
+  pin_memory: true
+  train:
+    type: BDD100KDrivingDataset
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      split: train
+      tasks: [drivable, lane]
+      image_size: [384, 640]
+      resize_mode: stretch
+      pad_tb: [12, 12]
+      bgr_order: false
+      imagenet_norm: true
+      drivable_binary: true
+      lane_thickness: 8
+      flip_prob: 0.5
+      seed: 42
+  val:
+    type: BDD100KDrivingDataset
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      split: val
+      tasks: [drivable, lane]
+      image_size: [384, 640]
+      resize_mode: stretch
+      pad_tb: [12, 12]
+      bgr_order: false
+      imagenet_norm: true
+      drivable_binary: true
+      lane_thickness: 2
+      max_samples: 2000
+      flip_prob: 0.0
+      seed: 42
+  test:
+    type: BDD100KDrivingDataset
+    params:
+      manifest_path: ../manifests/bdd100k_100k_manifest.csv
+      lock_path: ../manifests/bdd100k_100k.lock.json
+      data_root: ../data
+      split: test
+      tasks: [drivable, lane]
+      image_size: [384, 640]
+      resize_mode: stretch
+      pad_tb: [12, 12]
+      bgr_order: false
+      imagenet_norm: true
+      drivable_binary: true
+      lane_thickness: 2
+      flip_prob: 0.0
+      seed: 42
+
+eval:
+  tasks: [drivable, lane]
+  batch_size: 16
+  evaluators:
+    drivable:
+      type: BinarySegEvaluator
+      params:
+        crop_tb: [12, 12]
+    lane:
+      type: BinarySegEvaluator
+      params:
+        crop_tb: [12, 12]
+
+train:
+  epochs: 8
+  max_steps_per_epoch: 1500
+  grad_accum_steps: 2
+  amp: true
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0005
+      weight_decay: 0.01
+  lr_scheduler: poly
+  warmup_epochs: 1
+  poly_power: 1.5
+  min_lr_ratio: 0.01
+  ema_decay: 0.999
+  grad_clip_norm: 1.0
+  log_interval: 500
+  best_metric: val/lane/iou
+  best_mode: max
+  output_dir: ../runs/roadgraphformer_8px
+  results_csv: ../runs/results_summary.csv

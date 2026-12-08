@@ -50,6 +50,9 @@ source/configs/*
 !source/configs/twinmixing_bdd100k_*.yaml
 !source/configs/hscm_lane_bdd100k.yaml
 !source/configs/umobilevit_bdd100k.yaml
+!source/configs/roadgraphformer_*.yaml
+!source/configs/unipercepnet_s.yaml
+!source/configs/unipercepnet_s_bdd10k.yaml
 
 # Ignore legacy/helper scripts not part of UniGeoNet release
 source/models/backbones/unigeo_v2_backbone.py

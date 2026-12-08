@@ -1,0 +1,87 @@
+_base_: _base.yaml
+name: unipercepnet_s
+tags:
+  paper: UniPercepNet-S
+  repo: https://github.com/UniPercepNet/UniPercepNet-S
+  tasks: [det, ins_seg]
+
+model:
+  type: UnifiedPerceptionNet
+  backbone:
+    type: RegNetBackbone
+    params:
+      arch: regnetx_4.0gf
+      out_stages: [s32]
+      se_on: true
+  neck:
+    type: DilatedEncoderNeck
+    params:
+      in_stage: s32
+      out_channels: 512
+      block_mid_channels: 128
+      block_dilations: [2, 4, 6, 8]
+  heads:
+    det:
+      type: TOODDetHead
+      params:
+        in_stages: [s32]
+        num_classes: 8
+        feat_channels: 256
+        stacked_convs: 6
+        anchor_scales: [1.0, 2.0, 4.0, 8.0, 16.0]
+        anchor_ratios: [1.0]
+    ins_seg:
+      type: RoISAMMaskHead
+      params:
+        in_stages: [s32]
+        num_classes: 8
+        roi_size: 14
+        conv_out_channels: 256
+        num_convs: 4
+        sam_on: true
+        det_task_name: det
+
+loss:
+  type: MultiTaskLossComposer
+  weighting: fixed
+  task_weights:
+    det: 1.0
+    ins_seg: 1.5
+  tasks:
+    det:
+      type: TOODDetLoss
+      params:
+        cls_weight: 1.5
+        box_weight: 1.0
+    ins_seg:
+      type: RoIMaskBCELoss
+      params:
+        mask_size: 28
+
+dataset:
+  batch_size: 2
+  num_workers: 0
+  train:
+    type: SyntheticDrivingDataset
+    params:
+      length: 4
+      image_size: [128, 128]
+      tasks: [det, ins_seg]
+      num_det_classes: 8
+      seed: 42
+  val:
+    type: SyntheticDrivingDataset
+    params:
+      length: 2
+      image_size: [128, 128]
+      tasks: [det, ins_seg]
+      num_det_classes: 8
+      seed: 43
+
+train:
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0001
+      weight_decay: 0.05
+  output_dir: runs/unipercepnet_s

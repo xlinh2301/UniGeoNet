@@ -2,6 +2,7 @@
 
 from .base import BaseBackbone
 from .esp_backbones import ESPEncoderBackbone, TwinMixingBackbone
+from .mit_backbone import MiTBackbone
 from .quantlane_backbone import QuantLaneBackbone
 from .regnet import RegNetBackbone
 from .resnet import ResNetBackbone, TinyConvBackbone
@@ -19,4 +20,5 @@ __all__ = [
     "TwinMixingBackbone",
     "UMobileViTBackbone",
     "QuantLaneBackbone",
+    "MiTBackbone",
 ]

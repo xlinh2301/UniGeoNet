@@ -1,0 +1,92 @@
+_base_: unipercepnet_s.yaml
+name: unipercepnet_s_bdd10k
+deterministic: false
+tags:
+  paper: UniPercepNet-S
+  dataset: BDD100K_10K_ins_seg
+  tasks: [det, ins_seg]
+
+model:
+  backbone:
+    type: RegNetBackbone
+    params:
+      pretrained_path: ../checkpoints/backbones/regnetx_4.0gf_imagenet1k.pth
+  heads:
+    ins_seg:
+      type: RoISAMMaskHead
+      params:
+        max_rois_per_img: 100
+
+dataset:
+  batch_size: 8
+  num_workers: 4
+  pin_memory: true
+  train:
+    type: BDD100KInsSegDataset
+    params:
+      manifest_path: ../manifests/bdd100k_10k_ins_seg_manifest.csv
+      lock_path: ../manifests/bdd100k_10k_ins_seg.lock.json
+      data_root: ../data
+      split: train
+      tasks: [det, ins_seg]
+      image_size: [736, 1280]
+      flip_prob: 0.5
+      bgr_order: true
+      seed: 42
+  val:
+    type: BDD100KInsSegDataset
+    params:
+      manifest_path: ../manifests/bdd100k_10k_ins_seg_manifest.csv
+      lock_path: ../manifests/bdd100k_10k_ins_seg.lock.json
+      data_root: ../data
+      split: val
+      tasks: [det, ins_seg]
+      image_size: [736, 1280]
+      flip_prob: 0.0
+      bgr_order: true
+      seed: 42
+  test:
+    type: BDD100KInsSegDataset
+    params:
+      manifest_path: ../manifests/bdd100k_10k_ins_seg_manifest.csv
+      lock_path: ../manifests/bdd100k_10k_ins_seg.lock.json
+      data_root: ../data
+      split: test
+      tasks: [det, ins_seg]
+      image_size: [736, 1280]
+      flip_prob: 0.0
+      bgr_order: true
+      seed: 42
+
+eval:
+  tasks: [ins_seg]
+  batch_size: 4
+  evaluators:
+    ins_seg:
+      type: COCOEvaluator
+      params:
+        iou_types: [bbox, segm]
+        mask_threshold: 0.5
+        score_thr: 0.05
+        rescale_to_ori: true
+        max_dets: 100
+
+train:
+  epochs: 12
+  max_steps_per_epoch: null
+  grad_accum_steps: 1
+  amp: true
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0001
+      weight_decay: 0.05
+  warmup_iters: 250
+  lr_milestones: [8, 11]
+  lr_gamma: 0.1
+  grad_clip_norm: 10.0
+  log_interval: 100
+  best_metric: val/ins_seg/segm_AP
+  best_mode: max
+  output_dir: ../runs/unipercepnet_s_bdd10k
+  results_csv: ../runs/results_summary.csv
