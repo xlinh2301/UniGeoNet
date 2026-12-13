@@ -6,33 +6,33 @@
 \label{app:math}
 
 \subsection{B\'ezier Curve Sampling and Letterbox Coordinate Transform}
-BDD100K lane annotations store mixed piecewise-linear vertices (\texttt{"L"}) and cubic B\'ezier spline spans (\texttt{"C"}). Each cubic segment $\mathbf{B}(t) = (1-t)^3 \mathbf{p}_0 + 3(1-t)^2 t \mathbf{p}_1 + 3(1-t) t^2 \mathbf{p}_2 + t^3 \mathbf{p}_3$ is evaluated in float64 across $n \in [8, 256]$ samples ($\sim 1\text{ px}$ chord spacing) to avoid integer-vertex polyline quantization. Broken markings (dashes, solid-dash transitions, lane forks) remain separate open polylines so segments never bridge gaps. Polylines are resampled to uniform arc spacing $\Delta s = 0.25\text{ px}$ and merged into one per-frame KD-tree point cloud. Under unaligned bilinear resizing and symmetric $12\text{ px}$ top/bottom letterbox padding ($640{\times}360$ active region inside $640{\times}384$), each source pixel-center $(x, y)$ maps to network coordinates via:
+BDD100K lane annotations store mixed piecewise-linear vertices (\texttt{"L"}) and cubic B\'ezier spline spans (\texttt{"C"}). Each cubic segment $\mathbf{B}(t) = (1-t)^3 \mathbf{p}_0 + 3(1-t)^2 t \mathbf{p}_1 + 3(1-t) t^2 \mathbf{p}_2 + t^3 \mathbf{p}_3$ is evaluated in \texttt{float64} at $n - 1$ interior and endpoint samples ($t \in \{1/(n-1), \dots, 1\}$), where $n = \min(256, \max(8, \lceil L_{\text{ctrl}} / 1\text{ px}\rceil + 1))$ from control-polygon length $L_{\text{ctrl}}$, to avoid integer-vertex polyline quantization. Broken markings (dashes, solid-dash transitions, lane forks) remain separate open polylines so segments never bridge gaps. Polylines are resampled to uniform arc spacing $\Delta s = 0.25\text{ px}$ and merged into one per-frame KD-tree point cloud. Under unaligned bilinear resizing and symmetric $12\text{ px}$ top/bottom letterbox padding ($640{\times}360$ active region inside $640{\times}384$), each source pixel-center $(x, y)$ maps to network coordinates via:
 \begin{equation}
     (x', y') = \big((x + 0.5)s_x,\; (y + 0.5)s_y + t_{\text{pad}}\big).
 \end{equation}
 The $+0.5$ term eliminates the $0.5\text{ px}$ grid-origin quantization offset, and horizontal flips apply $x' \gets W - x'$.
 
 \subsection{Voronoi Continuity, 1D Quantization Floor, and Rasterizer Alignment}
-Following Eqs.~\eqref{eq:target_conf}--\eqref{eq:target_off_tan} in Section~\ref{sec:geo_repr} ($\sigma{=}1.0$, $r_{\text{reg}}{=}2.0$ grid cells), clamping $C{=}1$ over $d{\le}0.5$ creates a step from $1.0$ at $d{=}0.5^-$ to $\exp(-0.125/\sigma^2) = 0.8825$ at $d{=}0.5^+$ (cutoff $0.0111 \to 0$ at $3\sigma$) so grid-straddling lane centers receive unit focal weight. Metric projection $\Pi_{\mathcal{B}}(\mathbf{c}) = \arg\min_{\mathbf{p}\in\mathcal{B}}\|\mathbf{p}-\mathbf{c}\|_2$ is unique outside equidistant Voronoi medial axes $\mathcal{M}$ between distinct splines (Lebesgue measure zero in $\mathbb{R}^2$); near close parallel lines or crossings, tie-breaking adds $+0.052\text{ px}$ of finite-grid softening to $\mathbf{O}$.
+Following Eqs.~\eqref{eq:target_conf}--\eqref{eq:target_off_tan} in Section~\ref{sec:geo_repr} ($\sigma{=}1.0$, $r_{\text{reg}}{=}2.0$ grid cells), clamping $C{=}1$ over $d{\le}0.5$ creates a step from $1.0$ at $d{=}0.5^-$ to $\exp(-0.125/\sigma^2) = 0.8825$ at $d{=}0.5^+$ (cutoff $0.0111 \to 0$ at $3\sigma$) so grid-straddling lane centers receive unit focal weight. Metric projection $\Pi_{\mathcal{B}}(\mathbf{c}) = \arg\min_{\mathbf{p}\in\mathcal{B}}\|\mathbf{p}-\mathbf{c}\|_2$ is unique outside equidistant Voronoi medial axes $\mathcal{M}$ between distinct splines (Lebesgue measure zero in $\mathbb{R}^2$). Across $n{=}1{,}000$ validation frames, predicted 2D offset RMSE rises by $+0.052\text{ px}$ near junctions and close parallel lines relative to isolated lanes ($1.098\text{ px}$ vs.\ $1.046\text{ px}$).
 
-Because lateral centerline error is a 1D displacement along unit normal $\mathbf{n}$, an ideal stride-$s$ binary pixel classifier has a uniform 1D quantization RMSE floor of $s/\sqrt{12} = 0.577\text{ px}$ at $s{=}2$. Auditing $|(\hat{\mathbf{c}}-\mathbf{p}_{\text{near}})\cdot\mathbf{n}|$ over $408{,}627$ predicted ridge peaks on $n{=}1{,}000$ validation images yields $1.037\text{ px}$ 1D RMSE across the $4\text{ px}$ band ($0.838\text{ px}$ within $2\text{ px}$); visual glare and worn markings thus exceed grid quantization noise.
+Because lateral centerline error is a 1D displacement along unit normal $\mathbf{n}$, an ideal stride-$s$ binary pixel classifier has a uniform 1D quantization RMSE floor of $s/\sqrt{12} = 0.577\text{ px}$ at $s{=}2$. Auditing $|(\hat{\mathbf{c}}-\mathbf{p}_{\text{near}})\cdot\mathbf{n}|$ over $408{,}627$ predicted ridge peaks on $n{=}1{,}000$ validation images yields $1.037\text{ px}$ 1D RMSE across the $4\text{ px}$ band ($0.838\text{ px}$ within $2\text{ px}$), nearly double the $0.577\text{ px}$ grid quantization floor.
 
-During GPU decoding (Eqs.~\eqref{eq:subpixel_lift}--\eqref{eq:render_width}; $\ell{=}1.5s{=}3.0\text{ px}$, $0.894\text{ ms}$ on RTX~5000), optional rasterizer compensation shifts lifted coordinates via $\hat{\mathbf{c}} = (\mathbf{c}_g + \hat{\mathbf{O}})\cdot s + \boldsymbol{\delta}_r$, where $\boldsymbol{\delta}_r = (0.25, 0.25)\text{ px}$ aligns predictions to BDD100K's OpenCV rasterizer and nearest-downsampled ground truth (setting $\boldsymbol{\delta}_r{=}(0,0)$ keeps continuous 1D ridge error at $0.796\text{ px}$ while lowering rasterized IoU@2px from $31.23\%$ to $30.55\%$). Under locally bounded curvature ($R_{\text{curv}} \gg \ell$), varying rendering width $w$ expands mask support along local normals around fixed peaks.
+During GPU decoding (Eqs.~\eqref{eq:subpixel_lift}--\eqref{eq:render_width}; $\ell{=}1.5s{=}3.0\text{ px}$, $0.894\text{ ms}$ on RTX~5000), optional rasterizer compensation shifts lifted coordinates via $\hat{\mathbf{c}} = (\mathbf{c}_g + \hat{\mathbf{O}})\cdot s + \boldsymbol{\delta}_r$, where $\boldsymbol{\delta}_r = (0.25, 0.25)\text{ px}$ aligns predictions to BDD100K's OpenCV rasterizer and nearest-downsampled ground truth (setting $\boldsymbol{\delta}_r{=}(0,0)$ gives $0.796\text{ px}$ continuous 1D ridge MAE and lowers rasterized IoU@2px from $31.23\%$ to $30.55\%$). Under locally bounded curvature ($R_{\text{curv}} \gg \ell$), varying rendering width $w$ expands mask support along local normals around fixed peaks.
 
 \subsection{Formal Metric Definitions and Reproducibility}
 \label{app:metrics}
 All width-invariant and topological metrics in Section~\ref{sec:experiments} are computed on unpadded network coordinates ($360{\times}640$, $0.5{\times}$ scale of $720{\times}1280$):
 \begin{itemize}
     \item \textbf{Centerline Chamfer-F@2px:} Predicted and ground-truth $2\text{ px}$ binary masks are skeletonized to $1$-pixel curves ($S_{\text{pred}}, S_{\text{GT}}$). 2D Euclidean distance transforms (\texttt{cv2.DIST\_L2}) on the inverted skeletons yield $d(p, S_{\text{GT}})$ for every $p \in S_{\text{pred}}$ and $d(g, S_{\text{pred}})$ for every $g \in S_{\text{GT}}$ at matching threshold $\tau_{\text{ch}} = 1.0\text{ px}$ on $360{\times}640$ ($\equiv 2.0\text{ px}$ at $720\text{p}$). Corpus precision $P = \sum |\{p : d(p, S_{\text{GT}}) \le \tau_{\text{ch}}\}| / \sum |S_{\text{pred}}|$ and recall $R = \sum |\{g : d(g, S_{\text{pred}}) \le \tau_{\text{ch}}\}| / \sum |S_{\text{GT}}|$ give $\text{Chamfer-F} = 2PR / (P + R)$.
-    \item \textbf{Double-Line Separation:} Distinct ground-truth polylines sampled at $2\text{ px}$ spacing with local Euclidean separation $d \in [2.5, 10.0]\text{ px}$ and $|\cos \Delta\theta| \ge 0.94$ define parallel double-line pairs. At roughly $8$ evenly spaced midpoints $\mathbf{m}$ along each pair, a $21$-point normal ray spanning $\pm(d/2 + 3.5\text{ px})$ checks predicted foreground hits; the ray succeeds if $\ge 2$ distinct $0\to 1$ foreground runs appear along it.
-    \item \textbf{Connectivity and Fragmentation:} Predicted binary masks are decomposed into $8$-connected components $\{C_k\}$. For every ground-truth polyline $\mathcal{P}_m$ with arc length $\ge 30\text{ px}$ (sampled every second vertex inside $360{\times}640$), each sample queries the most frequent component ID within a $7{\times}7$ window ($\pm 3\text{ px}$). Connectivity is the mean fraction of polyline samples covered by its single largest matched component ($\max_k c_k / |\mathcal{P}_m|$); Fragmentation is the percentage of polylines matched by $\ge 2$ distinct components each contributing $\ge 3$ sample hits.
-    \item \textbf{Duplicate Rate:} Outside junction ($r{=}10\text{ px}$ around crossings/forks) and parallel-pair zones, normal rays of length $\pm 5.0\text{ px}$ ($17$ samples) are cast across the predicted $1$-pixel skeleton at isolated lane centers; Duplicate Rate reports the percentage of rays containing $\ge 2$ disjoint skeleton crossings instead of a single curve.
+    \item \textbf{Double-Line Separation:} Distinct ground-truth polylines sampled at $2\text{ px}$ spacing define a parallel double-line pair when $\ge 6$ samples satisfy local Euclidean separation $d \in [2.5, 10.0]\text{ px}$ and $|\cos \Delta\theta| \ge 0.94$. Stepping along the $N$ matched samples with stride $\max(1, \lfloor N/8 \rfloor)$ yields $6$--$15$ rays per pair; at each midpoint $\mathbf{m}$, a $21$-point normal ray spanning $\pm(d/2 + 3.5\text{ px})$ succeeds if $\ge 2$ distinct $0\to 1$ predicted foreground runs appear along it.
+    \item \textbf{Connectivity and Fragmentation:} Predicted binary masks are decomposed into $8$-connected components $\{C_k\}$. For every ground-truth polyline $\mathcal{P}_m$ with arc length $\ge 30\text{ px}$ (sampled every second vertex inside $360{\times}640$), each sample queries the most frequent component ID within a $7{\times}7$ window ($\pm 3\text{ px}$). Connectivity is the mean fraction of polyline samples covered by its single largest matched component ($\max_k c_k / |\mathcal{P}_m|$); Fragmentation is the percentage of polylines matched by $\ge 2$ distinct components each with $\ge 3$ sample hits.
+    \item \textbf{Duplicate Rate:} Outside junction ($r{=}10\text{ px}$ around crossings/forks) and parallel-pair zones, normal rays of length $\pm 5.0\text{ px}$ ($17$ samples) cross the predicted $1$-pixel skeleton at isolated lane centers; Duplicate Rate is the percentage of rays containing $\ge 2$ disjoint skeleton crossings.
 \end{itemize}
 
 \section{Deduplication Manifest, Hyperparameters, and Co-Training Protocol}
 \label{app:setup}
 
-From the raw BDD100K 100k dataset, frames are grouped by 8-hex-digit driving session stem prefix ($\sim 1.66$ clips per session; $42{,}162$ training sessions). Removing all $1{,}466$ sessions overlapping BDD100K 10k and $29$ duplicate or corrupt images via perceptual dhash (Hamming distance $\le 2$) produces locked manifest \texttt{bdd100k\_100k.lock.json} with SHA-256 digest \texttt{\scriptsize 1b2bed02231962ffdc3148bd8ab8b32fd\allowbreak 847c05e229ee0f39e533fde7ab0defb}. Controlled 3-epoch baselines train with $\text{bs}{=}8$ and AdamW ($\text{lr}{=}10^{-4}$) from TriLiteNet-Base weights (\texttt{base\_native.pt}). Pixel cross-dataset baselines in Table~\ref{tab:cross_summary} use 8-connected components (CC) and the Strong decoder (row-wise centroid clustering, directional tracking, gap bridging, and quadratic spline fitting). Table~\ref{tab:cross_protocol} lists dataset co-training proportions, calibration splits, and resize modes.
+From the raw BDD100K 100k dataset, frames are grouped by 8-hex-digit driving session stem prefix ($\sim 1.66$ frames per session; $42{,}162$ training sessions). Removing $29$ frames ($4$ exact SHA-256 duplicates, $21$ perceptual dhash near-duplicates at Hamming distance $\le 2$, and $4$ cross-split session overlaps; $0$ corrupt images) yields locked splits of $69{,}978$ train, $9{,}996$ val, and $19{,}997$ test frames in \texttt{bdd100k\_100k\_manifest.csv}, while $1{,}466$ train frames overlapping BDD100K 10k val/test sessions are flagged (\texttt{bdd100k\_100k.lock.json}, SHA-256 \texttt{\scriptsize 1b2bed02231962ffdc3148bd8ab8b32fd\allowbreak 847c05e229ee0f39e533fde7ab0defb}). Controlled 3-epoch baselines train with $\text{bs}{=}8$ and AdamW ($\text{lr}{=}10^{-4}$) from TriLiteNet-Base weights (\texttt{base\_native.pt}). Pixel cross-dataset baselines in Table~\ref{tab:cross_summary} use 8-connected components (CC) and the Strong decoder (row-wise centroid clustering, directional tracking, gap bridging, and quadratic spline fitting).
 
 \begin{table}[!t]
 \centering
@@ -47,8 +47,8 @@ Dataset & Co-Training & Calibration Split & Evaluation Split \& Metric & Resize 
 \midrule
 BDD100K & Yes ($50\%$) & First $2{,}000$ val frames & $9{,}996$ val (cal IoU@2px, Chamfer-F@2px) & Stretch + $12\text{ px}$ letterbox \\
 CULane & Yes ($25\%$) & \texttt{val\_gt.txt} ($9{,}675$) & \texttt{test.txt} ($34{,}680$, Official F1) & $130\text{ px}$ top crop + letterbox \\
-CurveLanes & Yes ($25\%$) & -- (frozen CULane thr.) & \texttt{valid.txt} ($20{,}000$, F1) & Stretch to $384 \times 640$ \\
-TuSimple & No & No (frozen CULane thr.) & Zero-shot test ($2{,}782$, ClipAcc / FP) & Stretch to $384 \times 640$ \\
+CurveLanes & Yes ($25\%$) & -- (frozen CULane thr.) & \texttt{valid.txt} ($20{,}000$, F1) & Stretch + $12\text{ px}$ letterbox \\
+TuSimple & No & No (frozen CULane thr.) & Zero-shot test ($2{,}782$, ClipAcc / FP) & Stretch + $12\text{ px}$ letterbox \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -56,11 +56,11 @@ TuSimple & No & No (frozen CULane thr.) & Zero-shot test ($2{,}782$, ClipAcc / F
 \section{Extended Ablations, Topology, Bidirectional Error, and Grad-CAM}
 \label{app:ablations}
 
-Table~\ref{tab:app_ext_abl} reports the remaining architecture ablations (\ModelName{}-PAN-$C_2$, \ModelName{}-Mixer, \ModelName{}-DWConv, stride $s{=}4$ vs.\ $s{=}2$, and $448{\times}768$ resolution). Adding $1.23\text{M}$ parameters via Transformer mixers ($3.60\text{M}$ vs.\ canonical $2.37\text{M}$; $+1.15\text{M}$ over $2.45\text{M}$ PAN-$C_2$) adds $+2.27\text{ Det AP}$ over canonical \ModelName{} ($+0.11\text{ Det AP}$ from mixers alone over PAN-$C_2$) without improving Lane@2px ($30.40\%$ vs.\ $30.97\%$). \ModelName{}-PAN-$C_2$ ($2.45\text{M}$, two-seed mean) trades $-0.76$ Lane@2px ($30.21\%$ vs.\ $30.97\%$) for $+2.16\text{ Det AP}$ ($41.43\%$ vs.\ $39.27\%$).
+In the extended architecture ablations (Table~\ref{tab:app_ext_abl}), adding $1.23\text{M}$ parameters via Transformer mixers ($3.60\text{M}$ vs.\ canonical $2.37\text{M}$; $+1.15\text{M}$ over $2.45\text{M}$ PAN-$C_2$) raises Det AP by $+2.27$ over canonical \ModelName{} ($+0.11\text{ Det AP}$ from mixers alone over PAN-$C_2$) without improving Lane@2px ($30.40\%$ vs.\ $30.97\%$). \ModelName{}-PAN-$C_2$ ($2.45\text{M}$, two-seed mean) trades $-0.76$ Lane@2px ($30.21\%$ vs.\ $30.97\%$) for $+2.16\text{ Det AP}$ ($41.43\%$ vs.\ $39.27\%$).
 
 \begin{table}[!t]
 \centering
-\caption{Extended stride, resolution, and neck ablations on BDD100K 2018 \texttt{locked\_test} ($19{,}997$ frames; $^\dagger$$5{,}000$-frame subset).}
+\caption{Extended stride, resolution, and neck ablations on BDD100K 2018 \texttt{locked\_test} ($19{,}997$ frames; $^\dagger$$5{,}000$-frame subset; $^\ddagger$$300$-frame validation oracle at $w{=}1.5\text{ px} / 5.0\text{ px}$).}
 \label{tab:app_ext_abl}
 \footnotesize
 \setlength{\tabcolsep}{7pt}
@@ -70,7 +70,7 @@ Variant & Params & DA mIoU & Det AP & Lane@2px / @8px \\
 \midrule
 \ModelName{}-$S_1$ (Stride $s{=}4$) & 0.743M & -- & -- & 20.75 / 47.66 \\
 \ModelName{}-$S_1$ (Stride $s{=}2$) & 0.745M & -- & -- & 29.75 / 56.58 \\
-Oracle upper bound (Lane@2px: $s{=}4 / s{=}2$) & -- & -- & -- & 83.05 / 85.36 \\
+Oracle upper bound ($s{=}4$--$2$)$^\ddagger$ & -- & -- & -- & 83.05--85.36 / 90.59--91.84 \\
 \midrule
 \ModelName{}-Dual (5-ep Co-Train) & 2.38M & 91.57 & 38.21 & 27.49 / -- \\
 \ModelName{}-PAN-$C_2$ (Anchor-Free, 2-seed)$^\dagger$ & 2.45M & 92.10 & 41.43 & 30.21 / -- \\
@@ -82,7 +82,7 @@ Oracle upper bound (Lane@2px: $s{=}4 / s{=}2$) & -- & -- & -- & 83.05 / 85.36 \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:causal_subpixel} reports bidirectional Chamfer distance ($1280{\times}720$) and 1D normal MAE ($640{\times}360$) across $n{=}1{,}000$ BDD100K validation images. One-way P$\to$G rewards conservative low-recall masks; under symmetric error $\tfrac{1}{2}(\text{P$\to$G}+\text{G$\to$P})$, \ModelName{} reduces error $2.2\times$ relative to TriLiteNet-2px ($10.73\text{ px}$ vs.\ $23.93\text{ px}$).
+One-way P$\to$G Chamfer distance rewards conservative low-recall masks; under symmetric bidirectional error $\tfrac{1}{2}(\text{P$\to$G}+\text{G$\to$P})$ at $1280{\times}720$ across $n{=}1{,}000$ BDD100K validation images (Table~\ref{tab:causal_subpixel}), \ModelName{} reduces error $2.2\times$ relative to TriLiteNet-2px ($10.73\text{ px}$ vs.\ $23.93\text{ px}$).
 
 \begin{table}[!t]
 \centering
@@ -109,7 +109,7 @@ LaneAF-MTL & HAF+VAF linking & 21.12 & 40.05 & 8.39 & 57.39 & 32.89 & -- \\
 \bottomrule
 \end{tabular}}
 \vspace{1pt}
-{\scriptsize $^\star$Evaluated only on sparse $74{,}982$ isolated \texttt{max3} peaks ($17.23\%$ recall vs.\ $382\text{k}$--$408\text{k}$ ridge peaks on Normal-direction NMS).}
+{\scriptsize $^\star$Evaluated only on sparse $74{,}982$ isolated \texttt{max3} peaks ($17.23\%$ recall vs.\ $383\text{k}$--$409\text{k}$ ridge peaks on Normal-direction NMS).}
 \end{table}
 
 \begin{figure}[!t]
@@ -133,7 +133,7 @@ LaneAF-MTL & HAF+VAF linking & 21.12 & 40.05 & 8.39 & 57.39 & 32.89 & -- \\
     \label{fig:cross_qualitative}
 \end{figure}
 
-Table~\ref{tab:app_culane_cat} breaks down CULane Test F1 across all 8 official non-empty categories (the 9th category, \texttt{Cross}, has zero ground-truth lines) and lists literature single-task ego-lane specialists for reference. Over $16$ training batches, raw shared-trunk gradient cosines are all positive ($\cos(\mathbf{g}_{\text{det}}, \mathbf{g}_{\text{da}}) = +0.0187$, $\cos(\mathbf{g}_{\text{det}}, \mathbf{g}_{\text{lane}}) = +0.0032$, $\cos(\mathbf{g}_{\text{da}}, \mathbf{g}_{\text{lane}}) = +0.0371$), so aggregate destructive interference is absent. Scaling $\lambda_{\text{det}}: 1{\to}4$ raises $\text{AP}_{50}$ ($68.79\% \to 69.47\%$) at $-0.42$ Lane@2px ($28.61\% \to 28.19\%$); early encoder layers show mild negative cosines ($\cos(\mathbf{g}_{\text{det}}, \mathbf{g}_{\text{lane}}) = -0.0352$ at \texttt{level1}, $-0.0609$ at \texttt{b1}; $\cos(\mathbf{g}_{\text{det}}, \mathbf{g}_{\text{da}}) = -0.1023$ at \texttt{level1}).
+Across the 8 official non-empty CULane Test categories (Table~\ref{tab:app_culane_cat}; the 9th category, \texttt{Cross}, has zero ground-truth lines), \ModelName{}-Dual trails single-task \ModelName{}-1T by $3.07$ F1 points ($69.64\%$ vs.\ $72.71\%$) while surpassing it on \texttt{Curve} ($65.63\%$ vs.\ $64.33\%$). Over $16$ training batches, mean shared-trunk gradient cosines are slightly positive with high batch-to-batch spread: $\cos(\mathbf{g}_{\text{det}}, \mathbf{g}_{\text{da}}) = +0.0187\pm0.0998$ ($62.5\%$ negative batches), $\cos(\mathbf{g}_{\text{det}}, \mathbf{g}_{\text{lane}}) = +0.0032\pm0.0916$ ($56.2\%$ negative), and $\cos(\mathbf{g}_{\text{da}}, \mathbf{g}_{\text{lane}}) = +0.0371\pm0.1109$ ($43.8\%$ negative). Early encoder layers show negative means ($\cos(\mathbf{g}_{\text{det}}, \mathbf{g}_{\text{lane}}) = -0.0352$ at \texttt{level1}, $-0.0609$ at \texttt{b1}; $\cos(\mathbf{g}_{\text{det}}, \mathbf{g}_{\text{da}}) = -0.1023$ at \texttt{level1}), and scaling $\lambda_{\text{det}}: 1{\to}4$ raises $\text{AP}_{50}$ ($68.79\% \to 69.47\%$) at $-0.42$ Lane@2px ($28.61\% \to 28.19\%$).
 
 \begin{table}[!t]
 \centering
@@ -159,7 +159,7 @@ PixelHead-Dual (Strong+Emb, abl.) & 35.72 & 51.72 & 27.99 & 21.28 & 22.38 & 17.3
 \section{Extended Runtime Breakdown and Per-Image Statistical Testing}
 \label{app:stats}
 
-Table~\ref{tab:app_runtime} lists per-module latency under eager FP32 execution ($14.62\text{ ms}$ total). Eager \texttt{autocast} FP16 introduces tiny-batch dispatch overhead ($20.49\text{ ms}$), whereas static TorchInductor FP16 fuses operations down to $6.289\text{ ms}$. Table~\ref{tab:app_stats} gives paired per-frame comparisons across $n{=}9{,}523$ valid BDD100K validation images, with $2{,}000$-resample bootstrap $95\%$ confidence intervals for mean IoU differences ($\Delta$), standardized paired effect size (Cohen's $d_z$), matched-pairs rank-biserial correlation ($r$), per-frame win percentage (Win~$\%$), and two-sided paired $t$-test / Wilcoxon $p$-values.
+Under eager FP32 execution on an NVIDIA Quadro RTX~5000 ($384{\times}640$, $b{=}1$), the full forward pass averages $14.62\text{ ms}$ while summing isolated per-module means gives $14.63\text{ ms}$ (Table~\ref{tab:app_runtime}). Eager \texttt{autocast} FP16 introduces tiny-batch dispatch overhead ($20.49\text{ ms}$), whereas static TorchInductor FP16 fuses operations to $6.289\text{ ms}$. Paired per-image tests across $n{=}9{,}523$ valid BDD100K validation images (Table~\ref{tab:app_stats}) include $2{,}000$-resample bootstrap $95\%$ confidence intervals for mean IoU differences ($\Delta$), standardized paired effect size (Cohen's $d_z$), matched-pairs rank-biserial correlation ($r$), per-frame win percentage (Win~$\%$), two-sided paired $t$-test $p$-values, and one-sided Wilcoxon signed-rank $p$-values.
 
 \begin{table}[!t]
 \centering
@@ -172,7 +172,8 @@ Table~\ref{tab:app_runtime} lists per-module latency under eager FP32 execution 
 \ModelName{} Stage & Mean (ms) & $P_{50}$ (ms) & $P_{95}$ (ms) & Share \\
 \midrule
 Shared Encoder (DepthwiseESP) & 5.473 & 5.468 & 5.703 & 37.4\% \\
-Semantic Neck + Detection Neck & 2.583 & 2.508 & 2.989 & 17.7\% \\
+CAAM Semantic Neck & 1.280 & 1.228 & 1.516 & 8.8\% \\
+SPP-PAN Detection Neck & 1.303 & 1.280 & 1.473 & 8.9\% \\
 Detection Head + Box NMS & 2.988 & 3.032 & 3.386 & 20.4\% \\
 Drivable Area Head & 1.024 & 0.997 & 1.271 & 7.0\% \\
 Geometric Lane Head Convs ($s{=}2$) & 1.666 & 1.661 & 1.841 & 11.4\% \\
@@ -183,7 +184,7 @@ Geometric Lane Head Convs ($s{=}2$) & 1.666 & 1.661 & 1.841 & 11.4\% \\
 
 \begin{table}[!t]
 \centering
-\caption{Paired per-image statistical significance on BDD100K full validation ($n{=}9{,}523$ valid frames, $2{,}000$ bootstrap resamples).}
+\caption{Paired per-image statistical significance on BDD100K full validation ($n{=}9{,}523$ valid frames, $2{,}000$ bootstrap resamples; two-sided paired $t$-test and one-sided Wilcoxon signed-rank $p$-values).}
 \label{tab:app_stats}
 \footnotesize
 \setlength{\tabcolsep}{6pt}

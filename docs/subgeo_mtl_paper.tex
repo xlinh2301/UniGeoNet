@@ -53,7 +53,7 @@
 \vspace{4pt}
 \begingroup\small
 \noindent\textbf{Abstract}\par\vspace{3pt}
-\noindent Lightweight multi-task driving networks predict lanes as binary masks, tying localization to the training stroke width so released checkpoints cannot be compared consistently across $2\text{ px}$ and $8\text{ px}$ protocols. We present \ModelName{}, a $2.37\text{M}$-parameter three-task network that regresses a continuous lane field (centerline confidence, sub-pixel offset, and orientation-invariant tangent) directly from vector annotations and renders lanes at any width from one checkpoint via normal-direction suppression. On the deduplicated BDD100K validation set ($9{,}996$ frames, with scalar threshold calibration on $2{,}000$ frames), \ModelName{} raises centerline Chamfer F-score from $40.3\%$ to $64.9\%$ and calibrated $8\text{ px}$ lane IoU from $49.3\%$ to $59.4\%$ over the best released lightweight models. It also separates close double lines $4.3{\times}$ more often than $8\text{ px}$ segmentation on the $1{,}000$-frame topology audit. A controlled decomposition shows that $2\text{ px}$ overlap gains come mainly from $2\text{ px}$ supervision and encoder skips, whereas the geometric field adds width flexibility and centerline continuity at equal budget. Under co-training, it reaches $69.6\%$ test F1 on CULane.\par
+\noindent Lightweight multi-task driving networks predict lanes as fixed binary masks, which binds localization to the training stroke width so one checkpoint cannot serve both $2\text{ px}$ and $8\text{ px}$ protocols. We present \ModelName{}, a $2.37\text{M}$-parameter three-task network supervised directly by vector annotations to regress a continuous lane field (centerline confidence, sub-pixel offset, and $180^\circ$-periodic tangent) and render lanes at any width from one checkpoint via normal-direction suppression. On the deduplicated BDD100K validation set ($9{,}996$ frames, with scalar threshold calibration on the first $2{,}000$ validation frames), \ModelName{} raises default-threshold centerline Chamfer F-score from $40.1\%$ to $64.9\%$ ($40.3\%$ to $64.2\%$ calibrated) and calibrated $8\text{ px}$ lane IoU from $49.3\%$ to $59.4\%$ over the best released lightweight models. In the $1{,}000$-frame topology audit, it separates close double lines $4.3{\times}$ more often than $8\text{ px}$ TriLiteNet-Base ($47.7\%$ vs.\ $11.0\%$, and $2.9{\times}$ over TwinLiteNet+-Large). Controlled $3$-epoch ablations at matched $2.37\text{M}$ capacity show that $2\text{ px}$ supervision and encoder skips drive $2\text{ px}$ overlap gains, while the geometric field adds width flexibility and centerline continuity. Under multi-dataset co-training, dual-channel \ModelName{}-Dual ($2.38\text{M}$ parameters) reaches $69.6\%$ test F1 on CULane.\par
 
 \vspace{5pt}
 \noindent\textbf{Keywords:} Multi-task perception; lane detection; continuous geometric field; sub-pixel reconstruction; lightweight networks.\par
@@ -66,7 +66,7 @@
 \begin{figure}[!b]
     \centering
     \includegraphics[width=0.96\linewidth]{figures/fig_teaser.pdf}
-    \caption{On a BDD100K scene with parallel double markings, released $8\text{ px}$ segmentation (TriLiteNet-Base) merges double stripes into one band, and $2\text{ px}$ segmentation (TriLiteNet-2px) fragments them. From one trained checkpoint ($2.37\text{M}$ parameters), \ModelName{} separates double lines at $w{=}2.5\text{ px}$ (left) and covers $8\text{ px}$ masks at $w{=}6.0\text{ px}$ (right).}
+    \caption{On a BDD100K scene with parallel double markings (a), released $8\text{ px}$ segmentation (TriLiteNet-Base, b) merges double stripes into one band, and retrained $2\text{ px}$ segmentation (TriLiteNet-2px, c) fragments them. From one trained checkpoint ($2.37\text{M}$ parameters, d), \ModelName{} separates double lines at $w{=}2.5\text{ px}$ (left) and matches $8\text{ px}$ mask thickness at $w{=}6.0\text{ px}$ (right).}
     \label{fig:teaser}
 \end{figure}
 
@@ -78,7 +78,9 @@
 
 \FloatBarrier
 \vspace{6pt}
+\begingroup\small
 \begin{thebibliography}{99}
+\setlength{\itemsep}{3pt plus 1pt}
 \bibitem{wu2022yolop}
 D.~Wu, M.-W. Liao, W.-T. Zhang, X.-G. Wang, X.~Bai, W.-Q. Cheng, and W.-Y. Liu, ``YOLOP: You Only Look Once for Panoptic Driving Perception,'' \emph{Machine Intelligence Research}, vol.~19, pp.~550--562, 2022.
 
@@ -98,7 +100,7 @@ Q.-H. Che, D.-P. Nguyen, M.-Q. Pham, and D.-K. Lam, ``TwinLiteNet: An Efficient 
 Q.-H. Che, D.-T. Le, M.-Q. Pham, V.-T. Nguyen, and D.-K. Lam, ``TwinLiteNet+: A Stronger Model for Real-Time Drivable Area and Lane Segmentation,'' \emph{Computers and Electrical Engineering}, vol.~128, p.~110694, 2025.
 
 \bibitem{do2026twinmixing}
-M.-K. Do, Q.-H. Che, D.-D. Phan, D.-K. Lam, and D.-L. Vu, ``TwinMixing: A Shuffle-Aware Feature Interaction Model for Multi-Task Segmentation,'' \emph{Results in Engineering}, vol.~30, p.~109982, 2026, doi: 10.1016/j.rineng.2026.109982.
+M.-K. Do, Q.-H. Che, D.-D. Phan, D.-K. Lam, and D.-L. Vu, ``TwinMixing: A Shuffle-Aware Feature Interaction Model for Multi-Task Segmentation,'' \emph{Results in Engineering}, vol.~30, p.~109982, 2026.
 
 \bibitem{ton2026hscmlane}
 Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``HSCM-Lane: A ResNet-Based Encoder-Decoder Architecture with Multi-Level Shifted-Window Context Modeling for Pixel-Wise Lane Segmentation,'' \emph{PLOS ONE}, 2026.
@@ -113,7 +115,7 @@ Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``RoadGraphFormer: Lane-Specific Local
 S.~Xu, X.~Cai, B.~Zhao, L.~Zhang, H.~Xu, Y.~Fu, and X.~Xue, ``RCLane: Relay Chain Prediction for Lane Detection,'' in \emph{ECCV}, pp.~461--477, 2022.
 
 \bibitem{che2025trilitenet}
-Q.-H. Che and D.-K. Lam, ``TriLiteNet: Lightweight Model for Multi-Task Visual Perception,'' \emph{IEEE Access}, vol.~13, pp.~50152--50166, 2025, doi: 10.1109/ACCESS.2025.3552088.
+Q.-H. Che and D.-K. Lam, ``TriLiteNet: Lightweight Model for Multi-Task Visual Perception,'' \emph{IEEE Access}, vol.~13, pp.~50152--50166, 2025.
 
 \bibitem{yu2020bdd100k}
 F.~Yu, H.~Chen, X.~Wang, W.~Xian, Y.~Chen, F.~Liu, V.~Madhavan, and T.~Darrell, ``BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning,'' in \emph{CVPR}, pp.~2636--2645, 2020.
@@ -211,5 +213,6 @@ T.-Y. Lin, P.~Goyal, R.~Girshick, K.~He, and P.~Doll\'ar, ``Focal Loss for Dense
 \bibitem{salehi2017tversky}
 S.~S.~M. Salehi, D.~Erdogmus, and A.~Gholipour, ``Tversky Loss Function for Image Segmentation Using 3D Fully Convolutional Deep Networks,'' in \emph{MLMI}, pp.~379--387, 2017.
 \end{thebibliography}
+\endgroup
 
 \end{document}
