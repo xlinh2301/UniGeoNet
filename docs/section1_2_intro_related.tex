@@ -33,16 +33,17 @@ Prior lane detectors fall into three output families (Table~\ref{tab:repr_taxono
 
 \begin{table}[!t]
 \centering
-\caption{Methodological comparison against representative segmentation, keypoint, affinity, relay, parametric, and classical ridge detectors.}
+\caption{Methodological comparison against pure segmentation, orientation-guided segmentation, keypoint/affinity, relay, classical ridge, and parametric/anchor lane detectors.}
 \label{tab:repr_taxonomy}
 \footnotesize
-\setlength{\tabcolsep}{4.0pt}
+\setlength{\tabcolsep}{3.8pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Method / Representation & Confidence & Offset & Orientation & Direct Vector Sup. & Parallel-Line Sep. & Width-Flexible \\
 \midrule
-Pixel seg.\ \textit{(TriLiteNet~\cite{che2025trilitenet}, Batra~\cite{batra2019orientation})} & Binary / prob.\ mask & -- & None / angle bins & No (fixed raster) & Limited (merges at $8\text{ px}$) & No \\
+Pixel seg.\ \textit{(TriLiteNet~\cite{che2025trilitenet}, SCNN~\cite{pan2018scnn})} & Binary / prob.\ mask & -- & -- & No (fixed raster) & Limited (merges at $8\text{ px}$) & No \\
+Orientation-guided seg.\ \textit{(Batra~\cite{batra2019orientation}, HDMapNet~\cite{li2022hdmapnet})} & Binary / prob.\ mask & -- & Angle bins / vector dir. & No (raster mask + dir.) & Limited (thick mask) & No \\
 PINet~\cite{ko2021pinet} & Keypoint heatmap & Partial (grid quant.) & Instance embedding & No (point radius) & Limited & Limited \\
 LaneAF~\cite{abualsaud2021laneaf} & Foreground heatmap & Partial (HAF/VAF) & Binary affinity & No (mask + AF) & Yes (seq.\ linking) & Limited \\
 RCLane~\cite{xu2022rclane} & Root heatmap & -- & Directional chain & No (chain mask) & Limited & Limited \\

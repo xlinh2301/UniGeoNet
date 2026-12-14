@@ -1,7 +1,8 @@
 subgeo_mtl_paper.tex	35	180	ine confidence, sub-pixel offsets, and $180^\circ$-periodic tangents, ena
-subgeo_mtl_paper.tex	35	6	rozen checkpoint ($159.0\text{ FPS}$ FP16 model+postprocess; $64.3\text
-subgeo_mtl_paper.tex	35	720	el+postprocess; $64.3\text{ FPS}$ full $720\text{p}$ pipeline). Across th
-subgeo_mtl_paper.tex	35	00	$720\text{p}$ pipeline). Across the BDD100K locked test set, \ModelName{
+subgeo_mtl_paper.tex	35	6	rozen checkpoint ($159.0\text{ FPS}$ FP16 model+postprocess and $64.3\t
+subgeo_mtl_paper.tex	35	720	postprocess and $64.3\text{ FPS}$ full $720\text{p}$ pipeline on a deskto
+subgeo_mtl_paper.tex	35	5000	xt{p}$ pipeline on a desktop Quadro RTX~5000). Across the BDD100K locked t
+subgeo_mtl_paper.tex	35	00	esktop Quadro RTX~5000). Across the BDD100K locked test set, \ModelName{
 subgeo_mtl_paper.tex	35	2	reached $63.93\%$ centerline Chamfer-F@2px and $59.09\%$ calibrated $8
 subgeo_mtl_paper.tex	35	8	Chamfer-F@2px and $59.09\%$ calibrated $8\text{ px}$ IoU, separated $43
 subgeo_mtl_paper.tex	35	2	8\%$ of parallel double markings under $2\text{ px}$ skeleton normaliza
@@ -290,15 +291,15 @@ section1_2_intro_related.tex	29	00	g networks shared an encoder across BDD100K~ 
 section1_2_intro_related.tex	29	4.43	uced adaptive feature concatenation at $4.43\text{M}$--$13.61\text{M}$ par
 section1_2_intro_related.tex	29	13.61	ature concatenation at $4.43\text{M}$--$13.61\text{M}$ parameters. Building
 section1_2_intro_related.tex	45	8	No (fixed raster) & Limited (merges at $8\text{ px}$) & No \\
-section1_2_intro_related.tex	51	1	textbf{Yes (Normal NMS)} & \textbf{Yes (1 ckpt)} \\
-section1_2_intro_related.tex	57	180	plies continuous localization, and the $180^\circ$-periodic $(\cos 2\thet
-section1_2_intro_related.tex	57	2	on, and the $180^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent
-section1_2_intro_related.tex	57	2	80^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent map is a sing
-section1_2_intro_related.tex	59	1	sks with a distance-field plateau ($C{=}1$ inside $d{\le}0.5$, exponent
-section1_2_intro_related.tex	59	0.5	ce-field plateau ($C{=}1$ inside $d{\le}0.5$, exponential decay outside),
-section1_2_intro_related.tex	59	180	o the exact nearest curve point, and a $180^\circ$-periodic axial tangent
-section1_2_intro_related.tex	59	2.5	dth, parallel centerlines separated by $2.5$--$4\text{ px}$ remain distin
-section1_2_intro_related.tex	59	4	rallel centerlines separated by $2.5$--$4\text{ px}$ remain distinct ri
+section1_2_intro_related.tex	52	1	textbf{Yes (Normal NMS)} & \textbf{Yes (1 ckpt)} \\
+section1_2_intro_related.tex	58	180	plies continuous localization, and the $180^\circ$-periodic $(\cos 2\thet
+section1_2_intro_related.tex	58	2	on, and the $180^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent
+section1_2_intro_related.tex	58	2	80^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent map is a sing
+section1_2_intro_related.tex	60	1	sks with a distance-field plateau ($C{=}1$ inside $d{\le}0.5$, exponent
+section1_2_intro_related.tex	60	0.5	ce-field plateau ($C{=}1$ inside $d{\le}0.5$, exponential decay outside),
+section1_2_intro_related.tex	60	180	o the exact nearest curve point, and a $180^\circ$-periodic axial tangent
+section1_2_intro_related.tex	60	2.5	dth, parallel centerlines separated by $2.5$--$4\text{ px}$ remain distin
+section1_2_intro_related.tex	60	4	rallel centerlines separated by $2.5$--$4\text{ px}$ remain distinct ri
 section3_method.tex	7	3	n an input RGB frame $I \in \mathbb{R}^{3\times H\times W}$ ($H{\times}
 section3_method.tex	7	2	4, s_8$ denote spatial strides $s \in \{2, 4, 8\}$ ($H/2{\times}W/2$, $H
 section3_method.tex	7	4	s_8$ denote spatial strides $s \in \{2, 4, 8\}$ ($H/2{\times}W/2$, $H/4{
@@ -472,8 +473,11 @@ section4_experiments.tex	62	2	vs.\ $36.87\%$), and $+6.67$ Chamfer-F@2px points 
 section4_experiments.tex	62	3	outperformed the stronger pixel-tuned $3$-epoch control ( : $29.07\%$
 section4_experiments.tex	62	2	ned $3$-epoch control ( : $29.07\%$ IoU@2px, $46.35\%$ IoU@8px, $55.66\
 section4_experiments.tex	62	8	ol ( : $29.07\%$ IoU@2px, $46.35\%$ IoU@8px, $55.66\%$ Chamfer-F@2px),
-section4_experiments.tex	62	2	$46.35\%$ IoU@8px, $55.66\%$ Chamfer-F@2px),   ($26.53\%$ / $46.51\%$
+section4_experiments.tex	62	2	$46.35\%$ IoU@8px, $55.66\%$ Chamfer-F@2px), single-seed   ($26.53\%$
 section4_experiments.tex	62	02	($39.27\%$ single-class AP; $68.42\%\pm.02\%$ $\text{AP}_{50}$) and driv
+section4_experiments.tex	62	-8	$92.15\%$). Note that while \ModelName{}-8ep and   (which shares identic
+section4_experiments.tex	62	3	_4, s_2$ skips) were replicated across $3$ seeds,   reflects a single s
+section4_experiments.tex	62	42	$ seeds,   reflects a single seed ($s{=}42$) under our compute budget. S
 section4_experiments.tex	62	3	confirmed consistent gains over  ,   ($3\text{ ep}$), and   on IoU@2px
 section4_experiments.tex	62	2	over  ,   ($3\text{ ep}$), and   on IoU@2px, IoU@8px, Chamfer-F@2px, an
 section4_experiments.tex	62	8	($3\text{ ep}$), and   on IoU@2px, IoU@8px, Chamfer-F@2px, and double-
@@ -625,7 +629,6 @@ section4_experiments.tex	142	2	4, s_2$ skips ( ) lifted calibrated IoU@2px to $2
 section4_experiments.tex	142	2	adding clDice~  reduced calibrated IoU@2px to $18.21\%$. Under matched
 section4_experiments.tex	142	8	ed IoU@2px to $18.21\%$. Under matched $8$-epoch training, \ModelName{}
 section4_experiments.tex	146	8035	decomposition across full, Night ($n{=}8{,}035$), and Rainy ($n{=}1{,}306$)
-section4_experiments.tex	146	1306	Night ($n{=}8{,}035$), and Rainy ($n{=}1{,}306$) subsets. Steps~0--4 trace s
 section4_experiments.tex	146	0	nd Rainy ($n{=}1{,}306$) subsets. Steps~0--4 trace stroke thickness, en
 section4_experiments.tex	146	-4	Rainy ($n{=}1{,}306$) subsets. Steps~0--4 trace stroke thickness, encod
 section4_experiments.tex	146	8	mathbf{O}, \mathbf{T}\}$ geometry, and $8$-epoch training;   denotes $\
@@ -778,27 +781,100 @@ section4_experiments.tex	261	6	$720\text{p}$ pipeline (Inductor) & FP16 & \textb
 section4_experiments.tex	269	8	undaries and vehicle boxes, whereas   ($8\text{ px}$) merged double mar
 section4_experiments.tex	269	2	t{ px}$) merged double markings and   ($2\text{ px}$) fractured dashed
 section4_experiments.tex	269	2	84.0\%$ of false positives fell within $2\text{ px}$ of ground truth ac
-section4_experiments.tex	271	2	($n{=}9{,}523$) scored below $15\%$ IoU@2px under unlit night glare, we
-section4_experiments.tex	271	2	or faded crosswalk paint, where stride-2 confidence maps still showed
-section4_experiments.tex	276	8	zoomed insets: public TriLiteNet-Base ($8\text{ px}$) merges parallel m
-section4_experiments.tex	276	2	erges parallel markings and PixelHead ($2\text{ px}$ skips) fractures d
-section4_experiments.tex	283	00	n{Representative failure regimes on BDD100K validation ($n{=}9{,}996$):
-section4_experiments.tex	283	2	e}$) and missed detections ($<15\%$ IoU@2px on $11.09\%$ of $n{=}9{,}52
-section4_experiments.tex	283	2	walk paint, alongside underlying stride-2 confidence maps $\hat{C}$.}
-section4_experiments.tex	290	-1	cross-dataset fine-tuning} (\ModelName{}-1T, $0.76\text{M}$, $12.54\text
-section4_experiments.tex	290	00	54\text{ GFLOPs}$), warm-started on BDD100K lane weights and fine-tuned
-section4_experiments.tex	290	3	$2.38\text{M}$, $16.14\text{ GFLOPs}$, $3$ seeds), trained across a $5{
-section4_experiments.tex	290	5	GFLOPs}$, $3$ seeds), trained across a $5{\times}3{,}500$-step mix ($50\
-section4_experiments.tex	290	00	$5{\times}3{,}500$-step mix ($50\%$ BDD100K, $25\%$ CULane, $25\%$ Curve
-section4_experiments.tex	290	00	ed \emph{zero-shot evaluation} from BDD100K directly to CULane, which we
-section4_experiments.tex	292	16	ed \ModelName{}-Dual reached $69.64\pm0.16\%$ Test F1 versus $41.15\%$ (
-section4_experiments.tex	292	42	points ($56.04\% \to 69.74\%$ on seed $42$), whereas toggling the optio
-section4_experiments.tex	292	4	d $42$), whereas toggling the optional $4\text{D}$ embedding altered F1
-section4_experiments.tex	292	-1	et fine-tuning, single-task \ModelName{}-1T reached $72.71\%$ Test F1 ($
-section4_experiments.tex	292	-1	M}$ parameters. Single-task \ModelName{}-1T outperforms three-task \Mode
-section4_experiments.tex	292	00	-area segmentation, and all-marking BDD100K lanes, while heavier anchor-
-section4_experiments.tex	296	42	n{CULane Test ($34{,}680$ frames, seed $42$) decoder and embedding ablat
-section4_experiments.tex	302	4	Model & Decoder & 4D Emb. & Cal.\ $\tau$ & Test P
+section4_experiments.tex	271	8035	me validation set alongside Night ($n{=}8{,}035$) and Rainy ($n{=}1{,}306$) l
+section4_experiments.tex	271	2	}5{,}058$) averaged $32.25\%$ micro IoU@2px ($31.92\%$ median), droppin
+section4_experiments.tex	271	3	n Rain ($n{=}690$); sparse scenes ($\le 3$ lanes, $n{=}1{,}731$) scored
+section4_experiments.tex	271	6	($25.33\%$) than dense corridors ($\ge 6$ lanes, $n{=}6{,}237$, $32.03
+section4_experiments.tex	271	2	($n{=}9{,}523$) scored below $15\%$ IoU@2px under unlit glare, wet refl
+section4_experiments.tex	271	8	\ModelName{} retained $57.31\%$ cal IoU@8px and $61.71\%$ Chamfer-F@2px
+section4_experiments.tex	271	2	\%$ cal IoU@8px and $61.71\%$ Chamfer-F@2px at Night (and $54.04\%$ / $
+section4_experiments.tex	275	00	eather, and lane-density regimes on BDD100K validation ($n{=}9{,}996$ au
+section4_experiments.tex	275	8035	ubsets (Full $n{=}19{,}997$, Night $n{=}8{,}035$, Rainy $n{=}1{,}306$).}
+section4_experiments.tex	282	7	\multicolumn{7}{@{}l}{\textit{Part A: \ModelNa
+section4_experiments.tex	283	2	Regime & Frames ($n$) & Micro IoU@2px (\%) & Median IoU@2px (\%)
+section4_experiments.tex	283	2	($n$) & Micro IoU@2px (\%) & Median IoU@2px (\%) & Mean FP (px/frame) &
+section4_experiments.tex	283	2	\%) & Mean FP (px/frame) & \multicolumn{2}{c}{Notable Failure Share / Not
+section4_experiments.tex	285	2	& 31.32 & 31.38 & 1330.2 & \multicolumn{2}{c}{11.09\% lane frames $<15\%$
+section4_experiments.tex	285	2	n{2}{c}{11.09\% lane frames $<15\%$ IoU@2px} \\
+section4_experiments.tex	286	2	& 32.25 & 31.92 & 1418.9 & \multicolumn{2}{c}{Worn urban crosswalks / mul
+section4_experiments.tex	287	2	& 29.99 & 29.40 & 1367.4 & \multicolumn{2}{c}{Unlit asphalt / headlight b
+section4_experiments.tex	288	2	& 29.02 & 27.29 & 1128.8 & \multicolumn{2}{c}{Specular road / windshield
+section4_experiments.tex	289	3	Sparse ($\le 3$ lanes) & $1{,}731$ & 25.33 &
+section4_experiments.tex	289	2	& 25.33 & 23.18 & 433.0 & \multicolumn{2}{c}{Low-GT denominator sensitiv
+section4_experiments.tex	290	6	Dense ($\ge 6$ lanes) & $6{,}237$ & 32.03 &
+section4_experiments.tex	290	2	& 32.03 & 32.28 & 1778.0 & \multicolumn{2}{c}{Multiple crosswalks \& doub
+section4_experiments.tex	291	0.00	Empty GT & $473$ & 0.00 & -- & 30.1 & \multicolumn{2}
+section4_experiments.tex	291	2	$473$ & 0.00 & -- & 30.1 & \multicolumn{2}{c}{13.53\% frames w/ curb-shad
+section4_experiments.tex	293	7	\multicolumn{7}{@{}l}{\textit{Part B: Locked-T
+section4_experiments.tex	293	2	her Comparison (cal2 / cal8 / Chamfer-F@2px \%)}} \\
+section4_experiments.tex	294	2	Model & \multicolumn{2}{c}{Full Test ($19{,}997$)} & \
+section4_experiments.tex	294	2	{Full Test ($19{,}997$)} & \multicolumn{2}{c}{Night Test ($8{,}035$)} & \
+section4_experiments.tex	294	8035	97$)} & \multicolumn{2}{c}{Night Test ($8{,}035$)} & \multicolumn{2}{c}{Rainy
+section4_experiments.tex	294	2	{Night Test ($8{,}035$)} & \multicolumn{2}{c}{Rainy Test ($1{,}306$)} \\
+section4_experiments.tex	296	8	TriLiteNet-Base (8 px) & \multicolumn{2}{c}{21.8
+section4_experiments.tex	296	2	TriLiteNet-Base (8 px) & \multicolumn{2}{c}{21.87 / 47.43 / 36.36} & \m
+section4_experiments.tex	296	2	}{21.87 / 47.43 / 36.36} & \multicolumn{2}{c}{20.97 / 45.77 / 34.34} & \m
+section4_experiments.tex	296	2	}{20.97 / 45.77 / 34.34} & \multicolumn{2}{c}{19.62 / 41.73 / 32.40} \\
+section4_experiments.tex	297	8	RoadGraphFormer (8 px) & \multicolumn{2}{c}{26.0
+section4_experiments.tex	297	2	RoadGraphFormer (8 px) & \multicolumn{2}{c}{26.04 / 53.49 / 44.14} & \m
+section4_experiments.tex	297	2	}{26.04 / 53.49 / 44.14} & \multicolumn{2}{c}{25.02 / 51.67 / 41.96} & \m
+section4_experiments.tex	297	2	}{25.02 / 51.67 / 41.96} & \multicolumn{2}{c}{23.66 / 47.95 / 39.73} \\
+section4_experiments.tex	298	2	TriLiteNet-2px-8ep (ext) & \multicolumn{2}
+section4_experiments.tex	298	8	TriLiteNet-2px-8ep (ext) & \multicolumn{2}{c}{
+section4_experiments.tex	298	2	TriLiteNet-2px-8ep (ext) & \multicolumn{2}{c}{26.53 / 46.51 / 49.50} & \m
+section4_experiments.tex	298	2	}{26.53 / 46.51 / 49.50} & \multicolumn{2}{c}{25.26 / 43.25 / 46.31} & \m
+section4_experiments.tex	298	2	}{25.26 / 43.25 / 46.31} & \multicolumn{2}{c}{23.80 / 39.44 / 43.95} \\
+section4_experiments.tex	299	3	PixelHead (3 ep) & \multicolumn{2}{c}{29.0
+section4_experiments.tex	299	2	PixelHead (3 ep) & \multicolumn{2}{c}{29.07 / 46.35 / 55.66} & \m
+section4_experiments.tex	299	2	}{29.07 / 46.35 / 55.66} & \multicolumn{2}{c}{27.84 / 44.70 / 53.72} & \m
+section4_experiments.tex	299	2	}{27.84 / 44.70 / 53.72} & \multicolumn{2}{c}{26.04 / 39.85 / 50.54} \\
+section4_experiments.tex	300	8	PixelHead-8ep (3-seed, ext) & \multicolum
+section4_experiments.tex	300	3	PixelHead-8ep (3-seed, ext) & \multicolumn{2}{
+section4_experiments.tex	300	2	elHead-8ep (3-seed, ext) & \multicolumn{2}{c}{27.93$\pm$.19 / 36.87$\pm$.
+section4_experiments.tex	300	19	d, ext) & \multicolumn{2}{c}{27.93$\pm$.19 / 36.87$\pm$.30 / 57.26$\pm$.
+section4_experiments.tex	300	30	column{2}{c}{27.93$\pm$.19 / 36.87$\pm$.30 / 57.26$\pm$.18} & \multicolu
+section4_experiments.tex	300	18	93$\pm$.19 / 36.87$\pm$.30 / 57.26$\pm$.18} & \multicolumn{2}{c}{25.97$\p
+section4_experiments.tex	300	2	\pm$.30 / 57.26$\pm$.18} & \multicolumn{2}{c}{25.97$\pm$.13 / 33.48$\pm$.
+section4_experiments.tex	300	13	pm$.18} & \multicolumn{2}{c}{25.97$\pm$.13 / 33.48$\pm$.06 / 54.04$\pm$.
+section4_experiments.tex	300	06	column{2}{c}{25.97$\pm$.13 / 33.48$\pm$.06 / 54.04$\pm$.14} & \multicolu
+section4_experiments.tex	300	14	97$\pm$.13 / 33.48$\pm$.06 / 54.04$\pm$.14} & \multicolumn{2}{c}{23.86$\p
+section4_experiments.tex	300	2	\pm$.06 / 54.04$\pm$.14} & \multicolumn{2}{c}{23.86$\pm$.13 / 30.10$\pm$.
+section4_experiments.tex	300	13	pm$.14} & \multicolumn{2}{c}{23.86$\pm$.13 / 30.10$\pm$.53 / 50.66$\pm$.
+section4_experiments.tex	300	53	column{2}{c}{23.86$\pm$.13 / 30.10$\pm$.53 / 50.66$\pm$.24} \\
+section4_experiments.tex	300	24	86$\pm$.13 / 30.10$\pm$.53 / 50.66$\pm$.24} \\
+section4_experiments.tex	301	-8	\textbf{\ModelName{}-8ep (3-seed)} & \multicolumn{2}
+section4_experiments.tex	301	3	\textbf{\ModelName{}-8ep (3-seed)} & \multicolumn{2}{c}{\
+section4_experiments.tex	301	2	odelName{}-8ep (3-seed)} & \multicolumn{2}{c}{\textbf{31.04$\pm$.10 / 59.
+section4_experiments.tex	301	10	& \multicolumn{2}{c}{\textbf{31.04$\pm$.10 / 59.09$\pm$.11 / 63.93$\pm$.
+section4_experiments.tex	301	11	}{c}{\textbf{31.04$\pm$.10 / 59.09$\pm$.11 / 63.93$\pm$.26}} & \multicol
+section4_experiments.tex	301	26	04$\pm$.10 / 59.09$\pm$.11 / 63.93$\pm$.26}} & \multicolumn{2}{c}{\textbf{
+section4_experiments.tex	301	2	pm$.11 / 63.93$\pm$.26}} & \multicolumn{2}{c}{\textbf{29.71$\pm$.08 / 57.
+section4_experiments.tex	301	08	& \multicolumn{2}{c}{\textbf{29.71$\pm$.08 / 57.31$\pm$.10 / 61.71$\pm$.
+section4_experiments.tex	301	10	}{c}{\textbf{29.71$\pm$.08 / 57.31$\pm$.10 / 61.71$\pm$.20}} & \multicol
+section4_experiments.tex	301	20	71$\pm$.08 / 57.31$\pm$.10 / 61.71$\pm$.20}} & \multicolumn{2}{c}{\textbf{
+section4_experiments.tex	301	2	pm$.10 / 61.71$\pm$.20}} & \multicolumn{2}{c}{\textbf{28.16$\pm$.18 / 54.
+section4_experiments.tex	301	18	& \multicolumn{2}{c}{\textbf{28.16$\pm$.18 / 54.04$\pm$.12 / 58.82$\pm$.
+section4_experiments.tex	301	12	}{c}{\textbf{28.16$\pm$.18 / 54.04$\pm$.12 / 58.82$\pm$.40}} \\
+section4_experiments.tex	301	40	16$\pm$.18 / 54.04$\pm$.12 / 58.82$\pm$.40}} \\
+section4_experiments.tex	309	8	zoomed insets: public TriLiteNet-Base ($8\text{ px}$) merges parallel m
+section4_experiments.tex	309	2	erges parallel markings and PixelHead ($2\text{ px}$ skips) fractures d
+section4_experiments.tex	316	00	n{Representative failure regimes on BDD100K validation ($n{=}9{,}996$):
+section4_experiments.tex	316	2	e}$) and missed detections ($<15\%$ IoU@2px on $11.09\%$ of $n{=}9{,}52
+section4_experiments.tex	316	2	walk paint, alongside underlying stride-2 confidence maps $\hat{C}$.}
+section4_experiments.tex	323	-1	cross-dataset fine-tuning} (\ModelName{}-1T, $0.76\text{M}$, $12.54\text
+section4_experiments.tex	323	00	54\text{ GFLOPs}$), warm-started on BDD100K lane weights and fine-tuned
+section4_experiments.tex	323	3	$2.38\text{M}$, $16.14\text{ GFLOPs}$, $3$ seeds), trained across a $5{
+section4_experiments.tex	323	5	GFLOPs}$, $3$ seeds), trained across a $5{\times}3{,}500$-step mix ($50\
+section4_experiments.tex	323	00	$5{\times}3{,}500$-step mix ($50\%$ BDD100K, $25\%$ CULane, $25\%$ Curve
+section4_experiments.tex	323	00	ed \emph{zero-shot evaluation} from BDD100K directly to CULane, which we
+section4_experiments.tex	325	16	ed \ModelName{}-Dual reached $69.64\pm0.16\%$ Test F1 versus $41.15\%$ (
+section4_experiments.tex	325	42	points ($56.04\% \to 69.74\%$ on seed $42$), whereas toggling the optio
+section4_experiments.tex	325	4	d $42$), whereas toggling the optional $4\text{D}$ embedding altered F1
+section4_experiments.tex	325	-1	et fine-tuning, single-task \ModelName{}-1T reached $72.71\%$ Test F1 ($
+section4_experiments.tex	325	-1	M}$ parameters. Single-task \ModelName{}-1T outperforms three-task \Mode
+section4_experiments.tex	325	00	-area segmentation, and all-marking BDD100K lanes, while heavier anchor-
+section4_experiments.tex	329	42	n{CULane Test ($34{,}680$ frames, seed $42$) decoder and embedding ablat
+section4_experiments.tex	335	4	Model & Decoder & 4D Emb. & Cal.\ $\tau$ & Test P
 section5_discussion.tex	6	00	ixed-width binary masks across both BDD100K evaluation protocols and CUL
 section5_discussion.tex	6	1	with a Euclidean distance plateau ($C{=}1$ within $d{\le}0.5$), continu
 section5_discussion.tex	6	0.5	distance plateau ($C{=}1$ within $d{\le}0.5$), continuous Voronoi offset
@@ -810,16 +886,20 @@ section5_discussion.tex	6	+8.19	4.76\text{ pp}$ frame-mean IoU@8px and $+8.19\te
 section5_discussion.tex	6	2	IoU@8px and $+8.19\text{ pp}$ Chamfer-F@2px over pixel-tuned   at $p_{\
 section5_discussion.tex	8	2	ent parallel lane peaks. Under unified $2\text{ px}$ skeletonized thick
 section5_discussion.tex	8	6.0	ipes unmerged, whereas widening $w$ to $6.0\text{ px}$ merges those later
-section5_discussion.tex	11	2	PU decode overhead ($6.1\%$ of eager FP32 forward time) and sustaining
-section5_discussion.tex	11	6	e) and sustaining $159.0\text{ FPS}$ FP16 model+postprocess speed ($64.
-section5_discussion.tex	11	720	tprocess speed ($64.3\text{ FPS}$ full $720\text{p}$ CPU+H2D+GPU pipeline
+section5_discussion.tex	11	5000	consumers. On a desktop GPU (Quadro RTX~5000), a compact $2.37\text{M}$-pa
+section5_discussion.tex	11	2	PU decode overhead ($6.1\%$ of eager FP32 forward time) and reaching $1
+section5_discussion.tex	11	6	ime) and reaching $159.0\text{ FPS}$ FP16 model+postprocess throughput
+section5_discussion.tex	11	720	ess throughput ($64.3\text{ FPS}$ full $720\text{p}$ CPU+H2D+GPU pipeline
 section5_discussion.tex	11	00	$69.64\%$ F1) rather than zero-shot BDD100K-to-CULane inference, the \He
 section5_discussion.tex	17	8	%$ raw, $7.44\%$  ) relative to coarse $8\text{ px}$ masks ($1.08\%$--$
 section5_discussion.tex	17	6.0	to duplicate skeletons can select $w{=}6.0\text{ px}$ ($2.89\%$) or merg
 section5_discussion.tex	18	2	sk capacity sharing:} Allocating stride-2 skip fusion on a shared $2.37
 section5_discussion.tex	19	6	orted throughput ($159.0\text{ FPS}$ FP16 model+postprocess; $64.3\text
-section5_discussion.tex	19	720	6 model+postprocess; $64.3\text{ FPS}$ $720\text{p}$ pipeline) reflects s
-section5_discussion.tex	19	5000	frame execution on a desktop Quadro RTX~5000; multi-frame temporal filteri
+section5_discussion.tex	19	720	6 model+postprocess; $64.3\text{ FPS}$ $720\text{p}$ pipeline) measures s
+section5_discussion.tex	19	5000	frame execution on a desktop Quadro RTX~5000 rather than embedded Jetson/T
+section5_discussion.tex	19	1	ral tracking, while   was trained with $1$ seed ($s{=}42$) versus $3$ s
+section5_discussion.tex	19	42	while   was trained with $1$ seed ($s{=}42$) versus $3$ seeds for \Model
+section5_discussion.tex	19	3	rained with $1$ seed ($s{=}42$) versus $3$ seeds for \ModelName{} and
 section5_discussion.tex	20	00	pervision and cross-dataset scope:} BDD100K $2\text{ px}$ targets were g
 section5_discussion.tex	20	2	sion and cross-dataset scope:} BDD100K $2\text{ px}$ targets were gener
 section5_discussion.tex	20	8	es as an evaluation protocol alongside $8\text{ px}$ masks, and CULane

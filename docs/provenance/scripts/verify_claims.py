@@ -588,6 +588,42 @@ claim('473', FRf, 'empty_gt.n', FR['empty_gt']['n'], files=S4)
 claim('30.1', FRf, 'empty_gt.avg_fp_px_per_frame', FR['empty_gt']['avg_fp_px_per_frame'], files=S4)
 claim('11.09', FRf, 'low_iou_lt15_frame_pct', FR['low_iou_lt15_frame_pct'])
 claim('9523', 'derived', 'all.n 9996 - empty_gt.n 473', FR['all']['n'] - FR['empty_gt']['n'], files=S4, kind='derived')
+# Part A: Validation lighting/weather/density regimes (q1_failure_regimes.json)
+for nm, k in [('All Val', 'all'), ('Daytime', 'daytime'), ('Night', 'night'), ('Rainy', 'rainy'),
+              ('Sparse', 'sparse_le3'), ('Dense', 'dense_ge6')]:
+    d = FR[k]
+    claim('%.2f' % d['micro_iou2_pct'], FRf, f'{k}.micro_iou2_pct', d['micro_iou2_pct'], files=S4, anchor=nm)
+    claim('%.2f' % d['median_iou2_pct'], FRf, f'{k}.median_iou2_pct', d['median_iou2_pct'], files=S4, anchor=nm)
+    claim('%.1f' % d['avg_fp_px_per_frame'], FRf, f'{k}.avg_fp_px_per_frame', d['avg_fp_px_per_frame'], files=S4, anchor=nm)
+for k, v in [('daytime', 5058), ('night', 3683), ('rainy', 690), ('sparse_le3', 1731), ('dense_ge6', 6237)]:
+    claim(str(v), FRf, f'{k}.n', FR[k]['n'], files=S4)
+# Part B: Locked test Night & Rainy cal2/cal8/ChF breakdown
+claim('1306', LTf, 'rainy.n', TLB_LT['rainy']['n'], files=S4)
+for anc, obj in [(r'^TriLiteNet-Base \(8 px\)', TLB_LT), (r'^RoadGraphFormer \(8 px\)', RGF_LT),
+                 (r'^TriLiteNet-2px-8ep \(ext\)', TL28X_LT), (r'^PixelHead \(3 ep\)', PH3_LT)]:
+    for subk in ('night', 'rainy'):
+        claim('%.2f' % pct(obj[subk]['cal2']), LTf, f'{subk}.cal2', pct(obj[subk]['cal2']), files=S4, anchor=anc)
+        claim('%.2f' % pct(obj[subk]['cal8']), LTf, f'{subk}.cal8', pct(obj[subk]['cal8']), files=S4, anchor=anc)
+        claim('%.2f' % pct(obj[subk]['chamfer_cal']['2px']), LTf, f'{subk}.chamfer_cal.2px', pct(obj[subk]['chamfer_cal']['2px']), files=S4, anchor=anc)
+for anc, objs in [(r'^PixelHead-8ep \(3-seed, ext\)', PH8X_LT), (r'^\\textbf\{\\ModelName\{\}-8ep', UGS_LT)]:
+    for subk in ('night', 'rainy'):
+        c2 = [pct(o[subk]['cal2']) for o in objs]; c8 = [pct(o[subk]['cal8']) for o in objs]; cf = [pct(o[subk]['chamfer_cal']['2px']) for o in objs]
+        for xs, lbl in [(c2, f'{subk}.cal2'), (c8, f'{subk}.cal8'), (cf, f'{subk}.chamfer_cal.2px')]:
+            claim('%.2f' % mean(xs), LTf, f'mean {lbl}', mean(xs), files=S4, anchor=anc)
+            claim(strip0('%.2f' % sd(xs)), LTf, f'sd {lbl}', sd(xs), files=S4, anchor=anc)
+claim('61.71', LTf, 'UniGeoNet 3-seed night.chamfer_cal.2px', mean([pct(o['night']['chamfer_cal']['2px']) for o in UGS_LT]), files=S4)
+claim('58.82', LTf, 'UniGeoNet 3-seed rainy.chamfer_cal.2px', mean([pct(o['rainy']['chamfer_cal']['2px']) for o in UGS_LT]), files=S4)
+claim('57.31', LTf, 'UniGeoNet 3-seed night.cal8', mean([pct(o['night']['cal8']) for o in UGS_LT]), files=S4)
+claim('54.04', LTf, 'UniGeoNet 3-seed rainy.cal8 / PH8X night cf2', mean([pct(o['rainy']['cal8']) for o in UGS_LT]), files=S4)
+claim('50.54', LTf, 'PixelHead 3ep rainy chamfer_cal.2px', pct(PH3_LT['rainy']['chamfer_cal']['2px']), files=S4)
+claim('50.66', LTf, 'PixelHead-8ep 3-seed ext rainy chamfer_cal.2px', mean([pct(o['rainy']['chamfer_cal']['2px']) for o in PH8X_LT]), files=S4)
+claim('53.72', LTf, 'PixelHead 3ep night chamfer_cal.2px', pct(PH3_LT['night']['chamfer_cal']['2px']), files=S4)
+claim('44.70', LTf, 'PixelHead 3ep night cal8', pct(PH3_LT['night']['cal8']), files=S4)
+claim('39.85', LTf, 'PixelHead 3ep rainy cal8', pct(PH3_LT['rainy']['cal8']), files=S4)
+claim('51.67', LTf, 'RoadGraphFormer night cal8', pct(RGF_LT['night']['cal8']), files=S4)
+claim('41.96', LTf, 'RoadGraphFormer night chamfer_cal.2px', pct(RGF_LT['night']['chamfer_cal']['2px']), files=S4)
+claim('47.95', LTf, 'RoadGraphFormer rainy cal8', pct(RGF_LT['rainy']['cal8']), files=S4)
+claim('39.73', LTf, 'RoadGraphFormer rainy chamfer_cal.2px', pct(RGF_LT['rainy']['chamfer_cal']['2px']), files=S4)
 TW6_CF = J(TPW6f)['results'][0]['chamfer_f_vs_width_400']
 claim('70.11', TPW6f, 'chamfer_f_vs_width_400[2.0]', TW6_CF['2.0'], files=S4)
 claim('52.35', TPW6f, 'chamfer_f_vs_width_400[8.0]', TW6_CF['8.0'], files=S4)
