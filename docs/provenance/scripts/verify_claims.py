@@ -234,8 +234,8 @@ UG3_LT = lt_('UniGeoNet-3ep')
 UGS_LT = [lt_(f'UniGeoNet-s{s}') for s in SEEDS]
 PH8S_LT = [lt_(f'PixelHead-8ep-s{s}', R8Tj) for s in SEEDS]
 PH8X_LT = [lt_(f'PixelHead-8ep-s{s}', R8XTj) for s in SEEDS]
-TL28S_LT = lt_('TriLiteNet-2px-8ep-s42', R8Tj)
-TL28X_LT = lt_('TriLiteNet-2px-8ep-s42', R8XTj)
+TL28S_LT = [lt_(f'TriLiteNet-2px-8ep-s{s}', R8Tj) for s in SEEDS]
+TL28X_LT = [lt_(f'TriLiteNet-2px-8ep-s{s}', R8XTj) for s in SEEDS]
 
 def SRC_LT(m, p, fn=LTf): return f'{fn} [{m["model"]}] {p}'
 tb = [
@@ -273,17 +273,6 @@ tb = [
    ('15.91', SRC_LT(TL2_LT, 'full.def8'), pct(TL2_LT['full']['def8']), 'locked test'),
    ('44.44', SRC_LT(TL2_LT, 'full.cal8'), pct(TL2_LT['full']['cal8']), 'locked test'),
    ('47.58', SRC_LT(TL2_LT, 'full.chamfer_cal.2px'), pct(TL2_LT['full']['chamfer_cal']['2px']), 'locked test')]),
- (r'^TriLiteNet-2px-8ep', [('2.35', PCs, Mp('TriLiteNet-Base'), ''), ('15.37', PCs, Gf('TriLiteNet-Base'), ''),
-   ('40.09', R8Cf, pct(float(R8C['trilitenet2px_8ep_s42']['test/det/box_AP'])), 'locked test'),
-   ('92.26', R8Cf, pct(float(R8C['trilitenet2px_8ep_s42']['test/drivable/miou'])), 'locked test'),
-   ('23.86', SRC_LT(TL28X_LT, 'full.def2', R8XTf), pct(TL28X_LT['full']['def2']), 'locked test'),
-   ('26.45', SRC_LT(TL28S_LT, 'full.cal2', R8Tf), pct(TL28S_LT['full']['cal2']), 'std >=.20'),
-   ('26.53', SRC_LT(TL28X_LT, 'full.cal2', R8XTf), pct(TL28X_LT['full']['cal2']), 'ext >=.05'),
-   ('16.32', SRC_LT(TL28X_LT, 'full.def8', R8XTf), pct(TL28X_LT['full']['def8']), 'ext run def8 (std run 16.31)'),
-   ('45.82', SRC_LT(TL28S_LT, 'full.cal8', R8Tf), pct(TL28S_LT['full']['cal8']), 'std >=.20'),
-   ('46.51', SRC_LT(TL28X_LT, 'full.cal8', R8XTf), pct(TL28X_LT['full']['cal8']), 'ext >=.05'),
-   ('49.12', SRC_LT(TL28S_LT, 'full.chamfer_cal.2px', R8Tf), pct(TL28S_LT['full']['chamfer_cal']['2px']), 'std'),
-   ('49.50', SRC_LT(TL28X_LT, 'full.chamfer_cal.2px', R8XTf), pct(TL28X_LT['full']['chamfer_cal']['2px']), 'ext')]),
  (r'^LaneAF-MTL', [('2.37', PCs, Mp('LaneAF-MTL'), ''), ('16.41', PCs, Gf('LaneAF-MTL'), ''),
    ('39.76', 'runs/abl/results.csv abl_laneaf_mtl test/det/box_AP', pct(float(ablr('abl_laneaf_mtl')['test/det/box_AP'])), 'locked test'),
    ('92.06', 'runs/abl/results.csv abl_laneaf_mtl test/drivable/miou', pct(float(ablr('abl_laneaf_mtl')['test/drivable/miou'])), 'locked test'),
@@ -328,7 +317,23 @@ for anc, arrs in [(r'PixelHead-8ep.*std\)', [('40.14', R8Cf, 'mean Det AP', mean
                     ('57.26', R8XTf, 'mean cf2 ext', mean(ph8x_cf)), ('.18', R8XTf, 'sd cf2 ext', sd(ph8x_cf))])]:
     for v, sf, k, val in arrs: claim(v, sf, k, val, files=S4, anchor=anc)
 claim('69.27', R8Cf, 'mean PH-8ep AP50', mean(ph8_ap50), files=S4); claim('.31', R8Cf, 'sd PH-8ep AP50', sd(ph8_ap50), files=S4, anchor=r'69\.27')
-claim('68.88', R8Cf, 'TriLiteNet-2px-8ep AP50', pct(float(R8C['trilitenet2px_8ep_s42']['test/det/box_AP50'])), files=S4)
+# --- TriLiteNet-2px-8ep 3-seed locked test (std >= 0.20 & ext >= 0.05)
+tl28_ap = [pct(float(R8C[f'trilitenet2px_8ep_s{s}']['test/det/box_AP'])) for s in SEEDS]
+tl28_ap50 = [pct(float(R8C[f'trilitenet2px_8ep_s{s}']['test/det/box_AP50'])) for s in SEEDS]
+tl28_da = [pct(float(R8C[f'trilitenet2px_8ep_s{s}']['test/drivable/miou'])) for s in SEEDS]
+tl28_d2 = [pct(m['full']['def2']) for m in TL28S_LT]; tl28_d8 = [pct(m['full']['def8']) for m in TL28S_LT]
+tl28s_c2 = [pct(m['full']['cal2']) for m in TL28S_LT]; tl28s_c8 = [pct(m['full']['cal8']) for m in TL28S_LT]; tl28s_cf = [pct(m['full']['chamfer_cal']['2px']) for m in TL28S_LT]
+tl28x_c2 = [pct(m['full']['cal2']) for m in TL28X_LT]; tl28x_c8 = [pct(m['full']['cal8']) for m in TL28X_LT]; tl28x_cf = [pct(m['full']['chamfer_cal']['2px']) for m in TL28X_LT]
+for anc, arrs in [(r'TriLiteNet-2px-8ep.*std\)', [('2.35', PCs, 'Params', Mp('TriLiteNet-Base')), ('15.37', PCs, 'GFLOPs', Gf('TriLiteNet-Base')),
+                    ('40.03', R8Cf, 'mean Det AP', mean(tl28_ap)), ('.05', R8Cf, 'sd Det AP', sd(tl28_ap)), ('92.25', R8Cf, 'mean DA mIoU', mean(tl28_da)), ('.01', R8Cf, 'sd DA', sd(tl28_da)),
+                    ('23.79', R8Tf, 'mean def2', mean(tl28_d2)), ('.08', R8Tf, 'sd def2', sd(tl28_d2)), ('26.38', R8Tf, 'mean cal2 std', mean(tl28s_c2)), ('.06', R8Tf, 'sd cal2 std', sd(tl28s_c2)),
+                    ('16.22', R8Tf, 'mean def8', mean(tl28_d8)), ('.10', R8Tf, 'sd def8', sd(tl28_d8)), ('45.62', R8Tf, 'mean cal8 std', mean(tl28s_c8)), ('.19', R8Tf, 'sd cal8 std', sd(tl28s_c8)),
+                    ('49.06', R8Tf, 'mean cf2 std', mean(tl28s_cf)), ('.07', R8Tf, 'sd cf2 std', sd(tl28s_cf))]),
+                  (r'TriLiteNet-2px-8ep.*ext', [('26.46', R8XTf, 'mean cal2 ext', mean(tl28x_c2)), ('.06', R8XTf, 'sd cal2 ext', sd(tl28x_c2)),
+                    ('46.30', R8XTf, 'mean cal8 ext', mean(tl28x_c8)), ('.19', R8XTf, 'sd cal8 ext', sd(tl28x_c8)),
+                    ('49.42', R8XTf, 'mean cf2 ext', mean(tl28x_cf)), ('.07', R8XTf, 'sd cf2 ext', sd(tl28x_cf))])]:
+    for v, sf, k, val in arrs: claim(v, sf, k, val, files=S4, anchor=anc)
+claim('68.87', R8Cf, 'mean TriLiteNet-2px-8ep AP50', mean(tl28_ap50), files=S4); claim('.01', R8Cf, 'sd TriLiteNet-2px-8ep AP50', sd(tl28_ap50), files=S4, anchor=r'68\.87')
 
 # --- UniGeoNet 3-seed row (bdd_main) : locked test + val 9,996 (appendix)
 T_AP = [pct(r['test/det/box_AP']) for r in E1test]; T_DA = [pct(r['test/drivable/miou']) for r in E1test]
@@ -490,8 +495,8 @@ rows_arch = [
    ('22.68', LTf, pct(TL2_LT['full']['def2']), ''), ('25.83', LTf, pct(TL2_LT['full']['cal2']), ''), ('44.44', LTf, pct(TL2_LT['full']['cal8']), ''),
    ('47.58', LTf, pct(TL2_LT['full']['chamfer_cal']['2px']), ''), ('24.54', LTf, pct(TL2_LT['night']['cal2']), ''), ('22.76', LTf, pct(TL2_LT['rainy']['cal2']), '')]),
  (r'^1b & \+ GT-2px', [('15.37', PCs, Gf('TriLiteNet-Base'), ''),
-   ('23.86', R8XTf, pct(TL28X_LT['full']['def2']), ''), ('26.53', R8XTf, pct(TL28X_LT['full']['cal2']), ''), ('46.51', R8XTf, pct(TL28X_LT['full']['cal8']), ''),
-   ('49.50', R8XTf, pct(TL28X_LT['full']['chamfer_cal']['2px']), ''), ('25.26', R8XTf, pct(TL28X_LT['night']['cal2']), ''), ('23.80', R8XTf, pct(TL28X_LT['rainy']['cal2']), '')]),
+   ('23.79', R8XTf, mean([pct(m['full']['def2']) for m in TL28X_LT]), ''), ('26.46', R8XTf, mean(tl28x_c2), ''), ('46.30', R8XTf, mean(tl28x_c8), ''),
+   ('49.42', R8XTf, mean(tl28x_cf), ''), ('25.18', R8XTf, mean([pct(m['night']['cal2']) for m in TL28X_LT]), ''), ('23.74', R8XTf, mean([pct(m['rainy']['cal2']) for m in TL28X_LT]), '')]),
  (r'PixelHead \+ clDice', [('16.41', PCs, Gf('PixelHead (seg2px_s2skips)'), ''),
    ('16.34', LTf, pct(PHC_LT['full']['def2']), ''), ('18.21', LTf, pct(PHC_LT['full']['cal2']), ''), ('46.68', LTf, pct(PHC_LT['full']['cal8']), ''),
    ('42.84', LTf, pct(PHC_LT['full']['chamfer_cal']['2px']), ''), ('17.17', LTf, pct(PHC_LT['night']['cal2']), ''), ('17.01', LTf, pct(PHC_LT['rainy']['cal2']), '')]),
@@ -518,11 +523,12 @@ TP_K = ['junction_iou2_pct', 'junction_rec3px_pct', 'parallel_iou2_pct', 'double
 for anc, m, sf in [(r'^TriLiteNet-Base \(public', tp2('TriLiteNet-Base'), TP2Kf), (r'^TwinMixing-Large \(public', tp2('TwinMixing-L', TP2K2), TP2K2f),
                    (r'^TwinLiteNet\+-Large \(public', tp2('TwinLiteNet+-L'), TP2Kf), (r'^RoadGraphFormer \(30\.91M', tp2('RoadGraphFormer', TP2K2), TP2K2f),
                    (r'^LaneAF-MTL \(reimpl', tp2('LaneAF-MTL', TP2K2), TP2K2f), (r'^PixelHead\+clDice', tp2('PixelHead+clDice', TP2K2), TP2K2f),
-                   (r'^TriLiteNet-2px \(3 ep\)', tp2('TriLiteNet-2px'), TP2Kf), (r'^TriLiteNet-2px-8ep \(s42\)', tp2('TriLiteNet-2px-8ep-s42', TPR8), TPR8f),
+                   (r'^TriLiteNet-2px \(3 ep\)', tp2('TriLiteNet-2px'), TP2Kf),
                    (r'^PixelHead \(3 ep\)', tp2('PixelHead', TP2K2), TP2K2f), (r'^\\ModelName\{\}-3ep \(control\)', tp2('UniGeoNet-3ep', TP2K2), TP2K2f),
                    (r'^\\ModelName\{\}-s42 \(\$w\{=\}6', TPW6[0], TPW6f)]:
     for k in TP_K: claim('%.2f' % m[k], sf, f'{m["model"]}.{k}', m[k], files=S4, anchor=anc)
-for anc, grp, sf in [(r'^PixelHead-8ep \(3-seed\)', [tp2(f'PixelHead-8ep-s{s}', TPR8) for s in SEEDS], TPR8f),
+for anc, grp, sf in [(r'^TriLiteNet-2px-8ep \(3-seed\)', [tp2(f'TriLiteNet-2px-8ep-s{s}', TPR8) for s in SEEDS], TPR8f),
+                     (r'^PixelHead-8ep \(3-seed\)', [tp2(f'PixelHead-8ep-s{s}', TPR8) for s in SEEDS], TPR8f),
                      (r'^\\textbf\{\\ModelName\{\}-8ep \(3-seed', [tp2(f'UniGeoNet-s{s}', TP2K2) for s in SEEDS], TP2K2f)]:
     for k in TP_K:
         xs = [m[k] for m in grp]
@@ -535,15 +541,15 @@ DF8f = 'runs/rev_eval/rev8ep_doubleline_fair_test_2k.json'; DF8j = J(DF8f)['resu
 def dfm(nm, lst=None): return byname(lst or DFj, nm)
 for anc, m, sf in [(r'^TriLiteNet-Base \(8 px\)', dfm('TriLiteNet-Base'), DFf), (r'^RoadGraphFormer \(8 px\)', DFRj[0], DFRf),
                    (r'^TwinLiteNet\+-Large \(8 px\)', dfm('TwinLiteNet+-L'), DFf), (r'^PixelHead\+clDice \(3 ep\)', dfm('PixelHead+clDice'), DFf),
-                   (r'^LaneAF-MTL \(3 ep\)', dfm('LaneAF-MTL'), DFf), (r'^PixelHead \(3 ep\)', dfm('PixelHead'), DFf),
-                   (r'^TriLiteNet-2px-8ep \(s42\)', dfm('TriLiteNet-2px-8ep-s42', DF8j), DF8f)]:
+                   (r'^LaneAF-MTL \(3 ep\)', dfm('LaneAF-MTL'), DFf), (r'^PixelHead \(3 ep\)', dfm('PixelHead'), DFf)]:
     v = m['variants']
     claim('%.2f' % v['raw']['double_line_sep_pct']['d2.5-10_cos0.94']['pct'], sf, 'raw d2.5-10', v['raw']['double_line_sep_pct']['d2.5-10_cos0.94']['pct'], files=S4, anchor=anc)
     for dkey in ['d2.5-10_cos0.94', 'd4-12_cos0.94', 'd6-16_cos0.94']:
         claim('%.2f' % v['skel2']['double_line_sep_pct'][dkey]['pct'], sf, f'skel2.{dkey}', v['skel2']['double_line_sep_pct'][dkey]['pct'], files=S4, anchor=anc)
     claim('%.2f' % v['skel2']['frag_rate_pct'], sf, 'skel2.frag', v['skel2']['frag_rate_pct'], files=S4, anchor=anc)
     claim('%.2f' % v['skel2']['duplicate_rate_pct'], sf, 'skel2.dup', v['skel2']['duplicate_rate_pct'], files=S4, anchor=anc)
-for anc, grp, sf in [(r'^PixelHead-8ep \(3-seed\)', [dfm(f'PixelHead-8ep-s{s}', DF8j) for s in SEEDS], DF8f),
+for anc, grp, sf in [(r'^TriLiteNet-2px-8ep \(3-seed\)', [dfm(f'TriLiteNet-2px-8ep-s{s}', DF8j) for s in SEEDS], DF8f),
+                     (r'^PixelHead-8ep \(3-seed\)', [dfm(f'PixelHead-8ep-s{s}', DF8j) for s in SEEDS], DF8f),
                      (r'^\\textbf\{\\ModelName\{\}-8ep \(3-seed', [dfm(f'UniGeoNet-s{s}') for s in SEEDS], DFf)]:
     for var, key, sub in [('raw', 'double_line_sep_pct', 'd2.5-10_cos0.94'), ('skel2', 'double_line_sep_pct', 'd2.5-10_cos0.94'),
                           ('skel2', 'double_line_sep_pct', 'd4-12_cos0.94'), ('skel2', 'double_line_sep_pct', 'd6-16_cos0.94')]:
@@ -600,12 +606,12 @@ for k, v in [('daytime', 5058), ('night', 3683), ('rainy', 690), ('sparse_le3', 
 # Part B: Locked test Night & Rainy cal2/cal8/ChF breakdown
 claim('1306', LTf, 'rainy.n', TLB_LT['rainy']['n'], files=S4)
 for anc, obj in [(r'^TriLiteNet-Base \(8 px\)', TLB_LT), (r'^RoadGraphFormer \(8 px\)', RGF_LT),
-                 (r'^TriLiteNet-2px-8ep \(ext\)', TL28X_LT), (r'^PixelHead \(3 ep\)', PH3_LT)]:
+                 (r'^PixelHead \(3 ep\)', PH3_LT)]:
     for subk in ('night', 'rainy'):
         claim('%.2f' % pct(obj[subk]['cal2']), LTf, f'{subk}.cal2', pct(obj[subk]['cal2']), files=S4, anchor=anc)
         claim('%.2f' % pct(obj[subk]['cal8']), LTf, f'{subk}.cal8', pct(obj[subk]['cal8']), files=S4, anchor=anc)
         claim('%.2f' % pct(obj[subk]['chamfer_cal']['2px']), LTf, f'{subk}.chamfer_cal.2px', pct(obj[subk]['chamfer_cal']['2px']), files=S4, anchor=anc)
-for anc, objs in [(r'^PixelHead-8ep \(3-seed, ext\)', PH8X_LT), (r'^\\textbf\{\\ModelName\{\}-8ep', UGS_LT)]:
+for anc, objs in [(r'^TriLiteNet-2px-8ep \(3-seed, ext\)', TL28X_LT), (r'^PixelHead-8ep \(3-seed, ext\)', PH8X_LT), (r'^\\textbf\{\\ModelName\{\}-8ep', UGS_LT)]:
     for subk in ('night', 'rainy'):
         c2 = [pct(o[subk]['cal2']) for o in objs]; c8 = [pct(o[subk]['cal8']) for o in objs]; cf = [pct(o[subk]['chamfer_cal']['2px']) for o in objs]
         for xs, lbl in [(c2, f'{subk}.cal2'), (c8, f'{subk}.cal8'), (cf, f'{subk}.chamfer_cal.2px')]:
@@ -679,10 +685,9 @@ for anc, vf, tf, pm, ufn in [
     (r'^RoadGraphFormer \(8 px\)', RGE0f, LTf, 'RoadGraphFormer (8px)', RGE0f),
     (r'^TriLiteNet-2px \(3 ep\)', E0f, LTf, 'TriLiteNet-S2 (2px-trained)', E0f),
     (r'^PixelHead \(3 ep\)', 'runs/abl/e0_seg2px_s2skips.json', LTf, 'Seg2px-S2-Skips', 'runs/abl/e0_seg2px_s2skips.json'),
-    (r'^TriLiteNet-2px-8ep \(ext', R8XVf, R8XTf, 'TriLiteNet-2px-8ep-s42', R8XVf),
 ]:
     vobj = byname(J(vf), pm) if vf != RGE0f else RGF
-    tobj = lt_( 'RoadGraphFormer' if 'RoadGraphFormer' in anc else ('TriLiteNet-Base' if 'Base' in anc else ('PixelHead' if 'PixelHead' in anc else ('TriLiteNet-2px-8ep-s42' if '8ep' in anc else 'TriLiteNet-2px'))), R8XTj if '8ep' in anc else LTj)
+    tobj = lt_( 'RoadGraphFormer' if 'RoadGraphFormer' in anc else ('TriLiteNet-Base' if 'Base' in anc else ('PixelHead' if 'PixelHead' in anc else 'TriLiteNet-2px')), LTj)
     claim('%.2f' % pct(vobj['full']['cal2']), vf, 'val full.cal2', pct(vobj['full']['cal2']), files=AP, anchor=anc)
     claim('%.2f' % pct(vobj['full']['cal8']), vf, 'val full.cal8', pct(vobj['full']['cal8']), files=AP, anchor=anc)
     claim('%.2f' % pct(vobj['unseen']['cal2']), ufn, 'val unseen.cal2', pct(vobj['unseen']['cal2']), files=AP, anchor=anc)
@@ -691,12 +696,39 @@ for anc, vf, tf, pm, ufn in [
     claim('%.2f' % pct(tobj['full']['accbal_cal2']), tf, 'locked_test accbal_cal2', pct(tobj['full']['accbal_cal2']), files=AP, anchor=anc)
     claim('%.2f' % pct(tobj['full']['accbal_cal8']), tf, 'locked_test accbal_cal8', pct(tobj['full']['accbal_cal8']), files=AP, anchor=anc)
 
-for anc, vf, tf in [(r'^PixelHead-8ep \(3-seed, std', R8Vf, R8Tf), (r'^PixelHead-8ep \(3-seed, ext', R8XVf, R8XTf)]:
-    vs = [byname(J(vf), f'PixelHead-8ep-s{s}') for s in SEEDS]; ts = [byname(J(tf), f'PixelHead-8ep-s{s}') for s in SEEDS]
+for anc, pfx, vf, tf in [(r'^TriLiteNet-2px-8ep \(3-seed, ext', 'TriLiteNet-2px-8ep', R8XVf, R8XTf),
+                         (r'^PixelHead-8ep \(3-seed, std', 'PixelHead-8ep', R8Vf, R8Tf),
+                         (r'^PixelHead-8ep \(3-seed, ext', 'PixelHead-8ep', R8XVf, R8XTf)]:
+    vs = [byname(J(vf), f'{pfx}-s{s}') for s in SEEDS]; ts = [byname(J(tf), f'{pfx}-s{s}') for s in SEEDS]
     for grp, split, key in [(vs, 'full', 'cal2'), (vs, 'full', 'cal8'), (vs, 'unseen', 'cal2'), (vs, 'unseen', 'cal8'), (ts, 'full', 'accbal_cal2'), (ts, 'full', 'accbal_cal8')]:
         xs = [pct(m[split][key]) for m in grp]
         claim('%.2f' % mean(xs), vf if grp is vs else tf, f'mean {split}.{key}', mean(xs), files=AP, anchor=anc)
     cf = [pct(m['full']['chamfer_cal']['2px']) for m in vs]; claim('%.2f' % mean(cf), vf, 'mean full.cf2', mean(cf), files=AP, anchor=anc)
+
+# Protocol sensitivity (Zhang/Lee & LINE_8/LINE_AA) + sustained 1000-frame + CULane temporal consistency
+PSf = 'runs/rev_eval/protocol_sensitivity_test_2k.json'; PSj = J(PSf)['results']
+for anc, mname in [(r'^TriLiteNet-Base \(8 px\)', 'TriLiteNet-Base (8 px)'), (r'^RoadGraphFormer \(8 px\)', 'RoadGraphFormer (8 px)'),
+                   (r'^PixelHead \(3 ep\)', 'PixelHead (3 ep)'), (r'^\\textbf\{\\ModelName\{\}-8ep \(s42', 'UniGeoNet-8ep (s42, w=2.5)')]:
+    ps = byname(PSj, mname)
+    for k in ['cf_zhang_t1.0', 'cf_zhang_t2.0', 'cf_zhang_t4.0', 'cf_lee_t1.0', 'cf_lee_t2.0', 'cf_lee_t4.0']:
+        claim('%.2f' % ps['chamfer_f_pct'][k], PSf, f'{mname}.{k}', ps['chamfer_f_pct'][k], files=AP, anchor=anc)
+    for k in ['iou_line8_t1', 'iou_lineaa_t1']:
+        claim('%.2f' % ps['iou_pct'][k], PSf, f'{mname}.{k}', ps['iou_pct'][k], files=AP, anchor=anc)
+
+STf = 'runs/rev_eval/sustained_and_temporal.json'; STj = J(STf)
+st_u = byname(STj['sustained_1000'], 'UniGeoNet (2.37M)')['inductor_fp16']
+st_u_e2e = byname(STj['sustained_1000'], 'UniGeoNet (2.37M)')['e2e_720p_inductor_fp16']
+st_t = byname(STj['sustained_1000'], 'TriLiteNet-Base (2.35M)')['inductor_fp16']
+for tok, val, k in [('4.596', st_u['mean_ms'], 'mean_ms'), ('0.077', st_u['std_ms'], 'std_ms'),
+                    ('4.575', st_u['p50_ms'], 'p50_ms'), ('4.713', st_u['p95_ms'], 'p95_ms'), ('4.871', st_u['p99_ms'], 'p99_ms'),
+                    ('217.6', st_u['fps'], 'fps'), ('4.584', st_u['first_200_mean_ms'], 'first_200'), ('4.572', st_u['last_200_mean_ms'], 'last_200'),
+                    ('11.651', st_u_e2e['mean_ms'], 'e2e_mean_ms'), ('85.8', st_u_e2e['fps'], 'e2e_fps'),
+                    ('5.392', st_t['mean_ms'], 'tl_mean_ms'), ('0.156', st_t['std_ms'], 'tl_std_ms'), ('185.4', st_t['fps'], 'tl_fps')]:
+    claim(tok, STf, f'sustained_1000.{k}', val, files=S4 + ['section5_discussion.tex'])
+for mname, f_tok, fg_tok in [('UniGeoNet-Dual (s42)', '56.27', '1.34'), ('PixelHead-Dual (CoTrain)', '42.54', '11.84'), ('TriLiteNet-2px-CoTrain', '57.49', '0.58')]:
+    tc = byname(STj['culane_temporal_consistency'], mname)
+    claim(f_tok, STf, f'temporal.{mname}.cf4px', tc['temporal_cf4px_mean_pct'], files=S4 + ['section5_discussion.tex'])
+    claim(fg_tok, STf, f'temporal.{mname}.fg_pct', tc['mean_fg_pct'], files=S4)
 
 # UniGeoNet-8ep val + locked_test accbal row
 claim('31.26', E13f, 'mean unseen.cal2', mean([pct(r['unseen']['cal2']) for r in E13]), files=AP, anchor=r'\\ModelName\{\}-8ep')

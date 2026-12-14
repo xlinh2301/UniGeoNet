@@ -45,11 +45,30 @@ Model & Val Full cal2 / cal8 & Val Unseen cal2 / cal8 & Val Full CF@2px & Locked
 TriLiteNet-Base (8 px) & 22.03 / 47.72 & 22.05 / 47.72 & 36.46 & 76.31 / 80.53 \\
 RoadGraphFormer (8 px) & 26.16 / 53.68 & 26.24 / 53.74 & 44.23 & 78.36 / 84.65 \\
 TriLiteNet-2px (3 ep) & 25.91 / 44.62 & 25.99 / 44.75 & 47.58 & 74.22 / 75.19 \\
-TriLiteNet-2px-8ep (ext $\ge .05$) & 26.63 / 46.74 & 26.70 / 46.87 & 49.60 & 75.65 / 76.62 \\
+TriLiteNet-2px-8ep (3-seed, ext $\ge .05$) & 26.57$\pm$.05 / 46.52$\pm$.20 & 26.65 / 46.66 & 49.50$\pm$.09 & 75.52$\pm$.12 / 76.48$\pm$.12 \\
 PixelHead (3 ep) & 29.26 / 46.53 & 29.30 / 46.60 & 55.82 & 78.03 / 82.65 \\
 PixelHead-8ep (3-seed, std $\ge .20$) & 26.15$\pm$.16 / 35.65$\pm$1.93 & 26.26 / 35.81 & 55.78$\pm$.21 & 67.10$\pm$.16 / 70.43$\pm$.47 \\
 PixelHead-8ep (3-seed, ext $\ge .05$) & 28.12$\pm$.19 / 37.01$\pm$.32 & 28.22 / 37.16 & 57.53$\pm$.15 & 69.65$\pm$.27 / 72.85$\pm$.24 \\
 \textbf{\ModelName{}-8ep (3-seed)} & \textbf{31.21$\pm$.11 / 59.35$\pm$.12} & \textbf{31.26$\pm$.11 / 59.39$\pm$.12} & \textbf{64.19$\pm$.28} & \textbf{76.95$\pm$.19 / 87.76$\pm$.10} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Protocol sensitivity audit on the first $2{,}000$ BDD100K locked-test frames comparing skeletonizers (Zhang vs.\ Lee across Chamfer tolerances $2/4/8\text{ px}$ at $720\text{p}$) and $2\text{ px}$ target rasterization (\texttt{LINE\_8} vs.\ anti-aliased \texttt{LINE\_AA} at $t{=}1$ on $360{\times}640$). Rankings are $100\%$ invariant across all columns.}
+\label{tab:app_sensitivity}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Zhang CF @ $2/4/8\text{ px}$ (\%) & Lee CF @ $2/4/8\text{ px}$ (\%) & IoU (\texttt{LINE\_8}, $t{=}1$) & IoU (\texttt{LINE\_AA}, $t{=}1$) \\
+\midrule
+TriLiteNet-Base (8 px) & 36.55 / 54.54 / 75.16 & 36.30 / 54.29 / 74.90 & 15.36 & 18.99 \\
+RoadGraphFormer (8 px) & 44.96 / 63.69 / 80.14 & 44.60 / 63.23 / 79.66 & 17.42 & 22.07 \\
+PixelHead (3 ep) & 56.16 / 73.14 / 83.68 & 55.20 / 72.49 / 83.40 & 20.16 & 24.87 \\
+\textbf{\ModelName{}-8ep (s42, $w{=}2.5$)} & \textbf{64.35 / 78.92 / 86.59} & \textbf{63.49 / 78.61 / 86.56} & \textbf{21.72} & \textbf{26.61} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -167,10 +186,10 @@ vs.\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$) & IoU@8px (frame mean) & 56.43 /
 vs.\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$) & Chamfer-F@2px & 59.07 / 49.42 & $+9.65$ & $[+9.46, +9.84]$ & 86.03\% & $<0.01$ \\
 vs.\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$) & Double-line sep. & 47.24 / 34.18 & $+13.06$ & $[+12.82, +13.30]$ & 85.41\% & $<0.01$ \\
 \midrule
-vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) & IoU@2px (frame mean) & 28.97 / 22.52 & $+6.45$ & $[+6.35, +6.54]$ & 88.00\% & $<0.01$ \\
-vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) & IoU@8px (frame mean) & 56.43 / 41.12 & $+15.31$ & $[+15.11, +15.50]$ & 93.55\% & $<0.01$ \\
-vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) & Chamfer-F@2px & 59.07 / 42.70 & $+16.38$ & $[+16.19, +16.56]$ & 94.20\% & $<0.01$ \\
-vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) & Double-line sep. & 47.24 / 25.18 & $+22.06$ & $[+21.79, +22.34]$ & 93.21\% & $<0.01$ \\
+vs.\ TriLiteNet-2px-8ep (3-seed, ext $\tau{\ge}.05$) & IoU@2px (frame mean) & 28.97 / 22.38 & $+6.59$ & $[+6.50, +6.69]$ & 88.56\% & $<0.01$ \\
+vs.\ TriLiteNet-2px-8ep (3-seed, ext $\tau{\ge}.05$) & IoU@8px (frame mean) & 56.43 / 40.79 & $+15.64$ & $[+15.44, +15.83]$ & 93.91\% & $<0.01$ \\
+vs.\ TriLiteNet-2px-8ep (3-seed, ext $\tau{\ge}.05$) & Chamfer-F@2px & 59.07 / 42.46 & $+16.61$ & $[+16.43, +16.80]$ & 94.69\% & $<0.01$ \\
+vs.\ TriLiteNet-2px-8ep (3-seed, ext $\tau{\ge}.05$) & Double-line sep. & 47.24 / 25.04 & $+22.20$ & $[+21.93, +22.47]$ & 93.71\% & $<0.01$ \\
 \bottomrule
 \end{tabular}}
 \end{table}

@@ -1,0 +1,268 @@
+name: trilitenet2px_8ep_s44
+seed: 44
+deterministic: false
+device: auto
+model:
+  type: UnifiedPerceptionNet
+  backbone:
+    type: ESPEncoderBackbone
+    params:
+      family: trilitenet
+      variant: base
+      include_b3: false
+      expose_feats: true
+  neck:
+  - type: CAAMNeck
+    params:
+      in_stage: s8
+      out_stage: s8_seg
+      out_channels: 64
+      bin_size:
+      - 2
+      - 4
+      proj_type: cbr
+  - type: SPPPANNeck
+    params:
+      in_stage: s8
+      out_channels: 128
+      out_stages:
+      - det_s8
+      - det_s16
+      - det_s32
+  heads:
+    det:
+      type: YOLODetectHead
+      params:
+        in_stages:
+        - det_s8
+        - det_s16
+        - det_s32
+        num_classes: 1
+    drivable:
+      type: UpConvSegHead
+      params:
+        in_stage: s8_seg
+        stage_channels:
+        - 32
+        - 16
+        num_classes: 2
+        final_block: simple
+    lane:
+      type: UpConvSegHead
+      params:
+        in_stage: s8_seg
+        stage_channels:
+        - 32
+        - 16
+        num_classes: 2
+        final_block: simple
+  freeze: []
+loss:
+  type: MultiTaskLossComposer
+  weighting: fixed
+  tasks:
+    det:
+      type: YOLOv5DetLoss
+      params:
+        cls_weight: 0.5
+        obj_weight: 1.0
+        box_weight: 0.05
+    drivable:
+      type: CombinedSegLoss
+      params:
+        components:
+        - name: focal
+          type: MulticlassFocalLoss
+          weight: 1.0
+          alpha: 0.25
+          gamma: 2.0
+          crop_tb:
+          - 12
+          - 12
+        - name: tversky
+          type: MulticlassTverskyLoss
+          weight: 1.0
+          alpha: 0.7
+          beta: 0.3
+          gamma: 1.0
+          crop_tb:
+          - 12
+          - 12
+    lane:
+      type: CombinedSegLoss
+      params:
+        components:
+        - name: focal
+          type: MulticlassFocalLoss
+          weight: 1.0
+          alpha: 0.25
+          gamma: 2.0
+          crop_tb:
+          - 12
+          - 12
+        - name: tversky
+          type: MulticlassTverskyLoss
+          weight: 1.0
+          alpha: 0.9
+          beta: 0.1
+          gamma: 1.0
+          crop_tb:
+          - 12
+          - 12
+  task_weights:
+    det: 1.0
+    drivable: 0.3
+    lane: 0.5
+dataset:
+  train:
+    type: BDD100KDrivingDataset
+    params:
+      manifest_path: /workspace/media/gmo/linhnx/workspace/workdir_WMD/linh_multitask/manifests/bdd100k_100k_manifest.csv
+      lock_path: /workspace/media/gmo/linhnx/workspace/workdir_WMD/linh_multitask/manifests/bdd100k_100k.lock.json
+      data_root: /workspace/media/gmo/linhnx/workspace/workdir_WMD/linh_multitask/data
+      split: train
+      tasks:
+      - det
+      - drivable
+      - lane
+      image_size:
+      - 384
+      - 640
+      resize_mode: stretch
+      pad_tb:
+      - 12
+      - 12
+      bgr_order: false
+      imagenet_norm: true
+      drivable_binary: true
+      lane_thickness: 2
+      det_class_mode: vehicle
+      flip_prob: 0.5
+      seed: 42
+  val:
+    type: BDD100KDrivingDataset
+    params:
+      manifest_path: /workspace/media/gmo/linhnx/workspace/workdir_WMD/linh_multitask/manifests/bdd100k_100k_manifest.csv
+      lock_path: /workspace/media/gmo/linhnx/workspace/workdir_WMD/linh_multitask/manifests/bdd100k_100k.lock.json
+      data_root: /workspace/media/gmo/linhnx/workspace/workdir_WMD/linh_multitask/data
+      split: val
+      tasks:
+      - det
+      - drivable
+      - lane
+      image_size:
+      - 384
+      - 640
+      resize_mode: stretch
+      pad_tb:
+      - 12
+      - 12
+      bgr_order: false
+      imagenet_norm: true
+      drivable_binary: true
+      lane_thickness: 2
+      det_class_mode: vehicle
+      flip_prob: 0.0
+      seed: 42
+      max_samples: 2000
+      lane_mask8: true
+  test:
+    type: BDD100KDrivingDataset
+    params:
+      manifest_path: /workspace/media/gmo/linhnx/workspace/workdir_WMD/linh_multitask/manifests/bdd100k_100k_manifest.csv
+      lock_path: /workspace/media/gmo/linhnx/workspace/workdir_WMD/linh_multitask/manifests/bdd100k_100k.lock.json
+      data_root: /workspace/media/gmo/linhnx/workspace/workdir_WMD/linh_multitask/data
+      split: test
+      tasks:
+      - det
+      - drivable
+      - lane
+      image_size:
+      - 384
+      - 640
+      resize_mode: stretch
+      pad_tb:
+      - 12
+      - 12
+      bgr_order: false
+      imagenet_norm: true
+      drivable_binary: true
+      lane_thickness: 2
+      det_class_mode: vehicle
+      flip_prob: 0.0
+      seed: 42
+      lane_mask8: true
+  batch_size: 16
+  num_workers: 4
+  pin_memory: true
+  train_sampler: null
+train:
+  epochs: 8
+  batch_size: null
+  init_from: /workspace/media/gmo/linhnx/workspace/workdir_WMD/linh_multitask/checkpoints/trilitenet/base_native.pt
+  init_paper_checkpoint: null
+  max_steps_per_epoch: 3500
+  grad_accum_steps: 1
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0002
+      weight_decay: 0.0005
+  lr_scheduler: cosine
+  lr_milestones: []
+  lr_gamma: 0.1
+  warmup_iters: 500
+  warmup_epochs: 0
+  min_lr_ratio: 0.05
+  poly_power: 1.5
+  ema_decay: 0.999
+  amp: true
+  grad_clip_norm: 1.0
+  log_interval: 500
+  output_dir: /workspace/media/gmo/linhnx/workspace/workdir_WMD/linh_multitask/runs/rev_8ep/trilitenet2px_8ep_s44
+  best_metric: val/lane/iou
+  best_mode: max
+  save_every_epoch: false
+  results_csv: /workspace/media/gmo/linhnx/workspace/workdir_WMD/linh_multitask/runs/rev_8ep/results.csv
+eval:
+  tasks:
+  - det
+  - drivable
+  - lane
+  evaluators:
+    drivable:
+      type: BinarySegEvaluator
+      params:
+        crop_tb:
+        - 12
+        - 12
+    lane:
+      type: LaneMultiWidthEvaluator
+      params:
+        crop_tb:
+        - 12
+        - 12
+        pairs:
+        - name: 2px
+          pred: logits
+          gt: mask
+    det:
+      type: COCOEvaluator
+      params:
+        iou_types:
+        - bbox
+        score_thr: 0.05
+        rescale_to_ori: true
+        max_dets: 100
+  batch_size: 16
+tags:
+  paper: TriLiteNet (2025, base)
+  repo: https://github.com/chequanghuy/TriLiteNet
+  tasks:
+  - det
+  - drivable
+  - lane
+  input_size:
+  - 384
+  - 640
+  dataset: BDD100K_100K_locked
