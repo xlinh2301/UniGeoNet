@@ -33,23 +33,27 @@ Prior lane detectors fall into three output families (Table~\ref{tab:repr_taxono
 
 \begin{table}[!t]
 \centering
-\caption{Methodological comparison of lane representation families across geometric output components, supervision targets, decoding, and width flexibility.}
+\caption{Methodological comparison against representative segmentation, keypoint, affinity, relay, parametric, and classical ridge detectors.}
 \label{tab:repr_taxonomy}
 \footnotesize
-\setlength{\tabcolsep}{4.2pt}
+\setlength{\tabcolsep}{4.0pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-Representation / Method & Confidence & Offset & Orientation & Vector Supervision & Inference Decoder & Width-Flexible \\
+Method / Representation & Confidence & Offset & Orientation & Direct Vector Sup. & Parallel-Line Sep. & Width-Flexible \\
 \midrule
-Pixel seg.\ \textit{(TriLiteNet, SCNN, RESA)} & Binary mask & -- & -- & No (fixed raster) & Pixel thresholding & No \\
-Keypoint / affinity \textit{(PINet, LaneAF)} & Heatmap & Partial (quantized) & Affinity vectors & Heatmap radius / mask & Sequential linking & Limited \\
-Relay chain \textit{(RCLane)} & Root heatmap & -- & Forward / backward chains & Chain mask & Sequential stepping & Limited \\
-Parametric / anchor \textit{(UFLD, CLRNet)} & Slot / IoU cls. & Curve / anchor params & Implicit curve slope & Curve / anchor coords. & Anchor NMS / eval. & Yes (analytic) \\
-\textbf{\ModelName{} (Proposed)} & \textbf{Continuous $C$} & \textbf{Voronoi $\mathbf{O}$} & \textbf{$180^\circ$-periodic $\mathbf{T}$} & \textbf{Yes ($\Delta s{=}0.25\text{ px}$)} & \textbf{Normal-dir.\ NMS + $M_w$} & \textbf{Yes (1 ckpt)} \\
+Pixel seg.\ \textit{(TriLiteNet~\cite{che2025trilitenet}, Batra~\cite{batra2019orientation})} & Binary / prob.\ mask & -- & None / angle bins & No (fixed raster) & Limited (merges at $8\text{ px}$) & No \\
+PINet~\cite{ko2021pinet} & Keypoint heatmap & Partial (grid quant.) & Instance embedding & No (point radius) & Limited & Limited \\
+LaneAF~\cite{abualsaud2021laneaf} & Foreground heatmap & Partial (HAF/VAF) & Binary affinity & No (mask + AF) & Yes (seq.\ linking) & Limited \\
+RCLane~\cite{xu2022rclane} & Root heatmap & -- & Directional chain & No (chain mask) & Limited & Limited \\
+Steger Ridge~\cite{steger1998unbiased} & Intensity response & Sub-pixel (Hessian) & Image gradient & No (unsupervised) & Yes (thin lines) & Heuristic \\
+Parametric / anchor \textit{(UFLD, CLRNet)} & Slot / IoU cls. & Curve / anchor & Implicit curve slope & Curve / anchor & Ego lanes only & Yes (analytic) \\
+\textbf{\ModelName{} (Proposed)} & \textbf{Continuous $C$} & \textbf{Continuous $\mathbf{O}$} & \textbf{Axial tangent $\mathbf{T}$} & \textbf{Yes ($\Delta s{=}0.25\text{ px}$)} & \textbf{Yes (Normal NMS)} & \textbf{Yes (1 ckpt)} \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \subsection{Geometric Fields and Ridge-Based Extraction}
-Suppressing non-maximum responses orthogonal to curvilinear structures originates in Canny thinning~\cite{canny1986edge} and Steger's Hessian ridge detector~\cite{steger1998unbiased}, which extract sub-pixel ridges from image intensity gradients but break down under shadows and wet glare. Learning orientation jointly with segmentation improves road connectivity in aerial imagery~\cite{batra2019orientation,he2020sat2graph}, while HDMapNet~\cite{li2022hdmapnet} and RCLane~\cite{xu2022rclane} predict directional fields for BEV vectorization or sequential relay tracing. Individual sub-fields in \ModelName{} likewise build on established vision primitives: CenterNet-style offset regression~\cite{zhou2019centernet} (an alternative to spatial soft-argmax~\cite{nibali2018dsnt}) supplies continuous localization, and the $180^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent map is a single-frequency axial instance of continuous angle encodings~\cite{zhou2019continuity,yang2020csl,yu2023psc}. However, prior lane pipelines either predict orientation over fixed-width segmentation masks or decode directed keypoints by sequential CPU chaining. Rather than stacking independent outputs, \ModelName{} differs across formulation, supervision, and decoding: (i)~a capped centerline plateau ($C{=}1$ inside $d{\le}0.5$) eliminates sub-grid phase bias while coupling metric Voronoi projection $\mathbf{O}$ and sign-invariant axial tangents $\mathbf{T}$; (ii)~exact \texttt{float64} vector resampling supervises $\{C, \mathbf{O}, \mathbf{T}\}$ without intermediate rasterization; and (iii)~single-pass GPU Normal-direction NMS extracts ridge peaks in parallel without sequential linking and renders arbitrary target widths $M_w$ from one frozen checkpoint.
+Suppressing non-maximum responses orthogonal to curvilinear structures originates in Canny thinning~\cite{canny1986edge} and Steger's Hessian ridge detector~\cite{steger1998unbiased}, which extract sub-pixel ridges from image intensity gradients but break down under shadows and wet glare. Learning orientation jointly with segmentation improves road connectivity in aerial imagery~\cite{batra2019orientation,he2020sat2graph}, while HDMapNet~\cite{li2022hdmapnet} and RCLane~\cite{xu2022rclane} predict directional fields for BEV vectorization or sequential relay tracing. Individual sub-fields in \ModelName{} likewise build on established vision primitives: CenterNet-style offset regression~\cite{zhou2019centernet} (an alternative to spatial soft-argmax~\cite{nibali2018dsnt}) supplies continuous localization, and the $180^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent map is a single-frequency axial instance of continuous angle encodings~\cite{zhou2019continuity,yang2020csl,yu2023psc}.
+
+Critically, coupling $\{C, \mathbf{O}, \mathbf{T}\}$ behaves differently from stacking an orientation branch onto a binary segmentation head~\cite{batra2019orientation,abualsaud2021laneaf}. Segmentation heads with auxiliary orientation still supervise foreground \emph{area occupancy} at a fixed stroke thickness: close parallel double markings merge into one plateau before post-processing, and thresholded foreground probabilities remain anchored to training width. By contrast, \ModelName{} replaces foreground masks with a distance-field plateau ($C{=}1$ inside $d{\le}0.5$, exponential decay outside), a continuous Voronoi projection $\mathbf{O}$ pointing to the exact nearest curve point, and a $180^\circ$-periodic axial tangent $\mathbf{T}$ supervised directly from \texttt{float64} vector curves ($\Delta s{=}0.25\text{ px}$). Because $C$ drops strictly away from each centerline regardless of inference stroke width, parallel centerlines separated by $2.5$--$4\text{ px}$ remain distinct ridges under GPU Normal-direction NMS, while target width $w$ becomes a pure rendering parameter in inference rather than a weight-locked training constraint.

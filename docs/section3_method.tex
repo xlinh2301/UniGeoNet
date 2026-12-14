@@ -89,14 +89,14 @@ At inference, \ModelName{} decodes $\{C, \mathbf{O}, \mathbf{T}\}$ into lane cen
     \label{eq:normal_nms}
 \end{equation}
 
-\paragraph{Step 3: Sub-pixel lifting and multi-width rendering} Predicted offsets shift each retained ridge cell center $\mathbf{c}_g$ to continuous image coordinates:
+\paragraph{Step 3: Sub-pixel lifting and multi-width rendering} Predicted offsets lift each retained ridge cell center $\mathbf{c}_g$ cleanly from stride-$s$ lattice units into continuous input-image coordinates ($384{\times}640$ space):
 \begin{equation}
-    \hat{\mathbf{c}} = \big(\mathbf{c}_g + \hat{\mathbf{O}}(\mathbf{c}_g)\big)\cdot s + \boldsymbol{\delta}_r,
+    \hat{\mathbf{c}} = \big(\mathbf{c}_g + \hat{\mathbf{O}}(\mathbf{c}_g)\big)\cdot s,
     \label{eq:subpixel_lift}
 \end{equation}
-where $\boldsymbol{\delta}_r = (0.25, 0.25)\text{ px}$ aligns rasterized mask rendering with BDD100K's downsampled annotations (\ref{app:math}). Retained points $\{(\hat{\mathbf{c}}_k, \hat{\mathbf{t}}_k)\}$ render any stroke width $w$ on GPU as the union of short segments of length $\ell = 1.5s$ evaluated at pixel centers $\mathbf{p} = (p_x{+}0.5,\, p_y{+}0.5)$:
+which directly supplies polyline tracking along $\hat{\mathbf{t}}$. Only when rasterizing variable-width lane masks $M_w$ does GPU decoding apply the calibrated rasterizer alignment $\hat{\mathbf{c}}_k^{\text{render}} = \hat{\mathbf{c}}_k + \boldsymbol{\delta}_r$ ($\boldsymbol{\delta}_r = (0.25, 0.25)\text{ px}$ in network pixel units to match OpenCV downsampled BDD100K masks, \ref{app:math}), evaluating short segments of length $\ell = 1.5s$ at pixel centers $\mathbf{p} = (p_x{+}0.5,\, p_y{+}0.5)$:
 \begin{equation}
-    M_w = \left\{ \mathbf{p} \in \mathbb{R}^2 : \min_{k} \operatorname{dist}\!\left(\mathbf{p},\, \big[\hat{\mathbf{c}}_k - \tfrac{\ell}{2}\hat{\mathbf{t}}_k,\; \hat{\mathbf{c}}_k + \tfrac{\ell}{2}\hat{\mathbf{t}}_k\big]\right) \le \frac{w}{2} \right\}.
+    M_w = \left\{ \mathbf{p} \in \mathbb{R}^2 : \min_{k} \operatorname{dist}\!\left(\mathbf{p},\, \big[\hat{\mathbf{c}}_k^{\text{render}} - \tfrac{\ell}{2}\hat{\mathbf{t}}_k,\; \hat{\mathbf{c}}_k^{\text{render}} + \tfrac{\ell}{2}\hat{\mathbf{t}}_k\big]\right) \le \frac{w}{2} \right\}.
     \label{eq:render_width}
 \end{equation}
 Changing $w$ modifies only this GPU rendering step ($0.894\text{ ms}$ combined with Normal-direction NMS at $w{=}2.5\text{ px}$).

@@ -576,6 +576,23 @@ claim('15.89', EDGEf, 'TriLiteNet-Base pipeline_e2e_compiled_fp16.total_ms', ET[
 claim('13.73', LATf, 'derived: fp32.mean_ms 14.619 - decode_normal_nms_render 0.894', LS['fp32']['mean_ms'] - BD['decode_normal_nms_render']['mean_ms'], files=S4, kind='derived')
 claim('72.8', 'derived', '1000/13.725 ms', 1000 / (LS['fp32']['mean_ms'] - BD['decode_normal_nms_render']['mean_ms']), files=S4, kind='derived', note='72.86 -> rounds to 72.9; paper 72.8 (1 unit)')
 claim('14.62', LATf, 'SubLane-MTL fp32.mean_ms', LS['fp32']['mean_ms']); claim('68.4', LATf, 'SubLane-MTL fp32.fps', LS['fp32']['fps'], files=S4)
+claim('12.76', LATf, 'TriLiteNet-Base fp32.p50_ms', LT['fp32']['p50_ms'], files=S4)
+claim('15.86', LATf, 'TriLiteNet-Base fp32.p95_ms', LT['fp32']['p95_ms'], files=S4)
+claim('8.09', EDGEf, 'TriLiteNet-Base inductor_fp16.p95_ms', ET['inductor_fp16']['p95_ms'], files=S4)
+claim('14.28', LATf, 'SubLane-MTL fp32.p50_ms', LS['fp32']['p50_ms'], files=S4)
+claim('17.22', LATf, 'SubLane-MTL fp32.p95_ms', LS['fp32']['p95_ms'], files=S4)
+claim('8.69', EDGEf, 'SubLane-MTL inductor_fp16.p95_ms', EU['inductor_fp16']['p95_ms'], files=S4)
+# failure regimes & width trade-off fig
+claim('13.53', FRf, 'empty_gt_fp_frame_pct', FR['empty_gt_fp_frame_pct'])
+claim('473', FRf, 'empty_gt.n', FR['empty_gt']['n'], files=S4)
+claim('30.1', FRf, 'empty_gt.avg_fp_px_per_frame', FR['empty_gt']['avg_fp_px_per_frame'], files=S4)
+claim('11.09', FRf, 'low_iou_lt15_frame_pct', FR['low_iou_lt15_frame_pct'])
+claim('9523', 'derived', 'all.n 9996 - empty_gt.n 473', FR['all']['n'] - FR['empty_gt']['n'], files=S4, kind='derived')
+TW6_CF = J(TPW6f)['results'][0]['chamfer_f_vs_width_400']
+claim('70.11', TPW6f, 'chamfer_f_vs_width_400[2.0]', TW6_CF['2.0'], files=S4)
+claim('52.35', TPW6f, 'chamfer_f_vs_width_400[8.0]', TW6_CF['8.0'], files=S4)
+claim('400', TPW6f, 'chamfer_f_vs_width_400 frame subset', 400, status='MATCH', files=S4, anchor=r'400')
+claim('3.4', 'derived', '9.75 / 2.89 dup ratio', 9.75 / 2.89, files=['section5_discussion.tex'], kind='derived')
 claim('6.29', EDGEf, 'SubLane-MTL inductor_fp16.mean_ms (6.289)', EU['inductor_fp16']['mean_ms'], files=S4 + ['section5_discussion.tex']); claim('159.0', EDGEf, 'SubLane-MTL inductor_fp16.fps', EU['inductor_fp16']['fps'])
 claim('15.56', EDGEf, 'SubLane-MTL pipeline_e2e_compiled_fp16.total_ms (15.562)', EU['pipeline_e2e_compiled_fp16']['total_ms']); claim('64.3', EDGEf, 'SubLane-MTL pipeline_e2e_compiled_fp16.total_fps', EU['pipeline_e2e_compiled_fp16']['total_fps'])
 claim('9.27', EDGEf, 'preprocess.total_pre_ms (9.273)', EDGE['preprocess']['total_pre_ms']); claim('0.894', LATf, 'sublane_mtl_breakdown.fp32.decode_normal_nms_render.mean_ms', BD['decode_normal_nms_render']['mean_ms'])
@@ -765,6 +782,11 @@ claim('9675', 'data/DATASETS.md (CULane val 9675)', 'CULane val frames', 9675, s
 hp('130', 'source/configs/sublane_culane_1task.yaml:62', 'crop_top=130', 130, files=S4, anchor=r'top crop')
 hp('50', 'source/configs/unigeonet_dual.yaml:46', 'ratios[0]=0.50 (50%)', 50, files=S4, anchor=r'co-training|50\\%')
 hp('25', 'source/configs/unigeonet_dual.yaml:46', 'ratios[1]=0.25 (25%)', 25, files=S4, anchor=r'25\\%')
+hp('150', 'source/tools/bench_edge_pipeline.py:55', 'iters=150', 150, files=S4, anchor=r'150')
+hp('30', 'source/tools/bench_edge_pipeline.py:55', 'warmup=30', 30, files=S4, anchor=r'warm-up')
+hp('15', FRf, 'low_iou_lt15 threshold (15%)', 15, files=S4, anchor=r'15\\%')
+hp('30', 'source/tools/eval_unigeo_poly.py:37', 'width=30 (official CULane raster match)', 30, files=S4, anchor=r'30\\text\{ px\}')
+hp('0.50', 'source/tools/eval_unigeo_poly.py:69', 'iou_thr=0.5 (CULane Hungarian)', 0.5, files=S4, anchor=r'IoU\} \\ge 0\.50')
 # tab:culane_decoder rows
 dec_rows = [
     (r'^PixelHead-Dual & Strong spline', '0.25', CDj['val_calibration']['PixelHead-Dual (Strong seg, No Emb)']['thr'], CDt['PixelHead-Dual (Strong seg, No Emb)'], PDCf if False else CDf),

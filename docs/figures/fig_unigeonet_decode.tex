@@ -52,17 +52,17 @@
 \node[confop, minimum width=6.80cm, minimum height=0.76cm] (e_lift) at (4.95, 2.00)
     {\small\textbf{3. Sub-pixel Lifting}\\[-1pt]\footnotesize Lift coordinates $\hat{\mathbf{c}} = (\mathbf{c}_g + \hat{\mathbf{O}}(\mathbf{c}_g))\cdot s$ ($s{=}2$)};
 
-\node[encop, minimum width=3.55cm, minimum height=0.76cm] (e_mw) at (2.78, 0.56)
-    {\small\textbf{Multi-width Rendering} ($M_w$)\\[-1pt]\footnotesize $w \in \{2.5, 6.0\}\text{ px}$};
+\node[encop, minimum width=3.65cm, minimum height=0.76cm] (e_mw) at (2.78, 0.56)
+    {\small\textbf{Multi-width Rendering} ($M_w$)\\[-1pt]\footnotesize Around $\hat{\mathbf{c}}{+}\boldsymbol{\delta}_r$, $w{\in}\{2.5,6.0\}\text{ px}$};
 
 \node[opbox, minimum width=3.45cm, minimum height=0.76cm] (e_poly) at (7.08, 0.56)
-    {\small\textbf{Polyline Tracking}\\[-1pt]\footnotesize Link along tangent $\hat{\mathbf{t}}$};
+    {\small\textbf{Polyline Tracking}\\[-1pt]\footnotesize Link $\hat{\mathbf{c}}$ along $\hat{\mathbf{t}}$};
 
 \draw[flow] (e_peak.south) -- (e_nms.north);
 \draw[flow] (e_nms.south) -- (e_lift.north);
 \draw[flow] (e_lift.south) -- (4.95, 1.32) -| (e_mw.north);
 \draw[flow] (4.95, 1.32) -| (e_poly.north);
-\node[font=\scriptsize, fill=white, inner sep=1pt, text=inkCol] at (3.72, 1.32) {$+\,\boldsymbol{\delta}_r$};
+\node[font=\scriptsize, fill=white, inner sep=1pt, text=inkCol] at (3.72, 1.32) {$+\,\boldsymbol{\delta}_r$ (mask only)};
 
 % =========================================================================
 % PANEL (f): NORMAL-DIRECTION NMS GEOMETRY (x = 10.30 .. 18.80, y = 0.0 .. 5.35)

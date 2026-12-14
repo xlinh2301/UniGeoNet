@@ -1,9 +1,10 @@
 subgeo_mtl_paper.tex	35	180	ine confidence, sub-pixel offsets, and $180^\circ$-periodic tangents, ena
-subgeo_mtl_paper.tex	35	6	rozen checkpoint ($159.0\text{ FPS}$ FP16). Across the BDD100K locked t
-subgeo_mtl_paper.tex	35	00	159.0\text{ FPS}$ FP16). Across the BDD100K locked test set, \ModelName{
+subgeo_mtl_paper.tex	35	6	rozen checkpoint ($159.0\text{ FPS}$ FP16 model+postprocess; $64.3\text
+subgeo_mtl_paper.tex	35	720	el+postprocess; $64.3\text{ FPS}$ full $720\text{p}$ pipeline). Across th
+subgeo_mtl_paper.tex	35	00	$720\text{p}$ pipeline). Across the BDD100K locked test set, \ModelName{
 subgeo_mtl_paper.tex	35	2	reached $63.93\%$ centerline Chamfer-F@2px and $59.09\%$ calibrated $8
 subgeo_mtl_paper.tex	35	8	Chamfer-F@2px and $59.09\%$ calibrated $8\text{ px}$ IoU, separated $43
-subgeo_mtl_paper.tex	35	2	parallel double markings under unified $2\text{ px}$ thickness, and tra
+subgeo_mtl_paper.tex	35	2	8\%$ of parallel double markings under $2\text{ px}$ skeleton normaliza
 subgeo_mtl_paper.tex	47	00	\caption{On a BDD100K scene with parallel double m
 subgeo_mtl_paper.tex	47	8	parallel double markings (a), released $8\text{ px}$ segmentation ( , b
 subgeo_mtl_paper.tex	47	2	e stripes into one band, and retrained $2\text{ px}$ segmentation ( , c
@@ -288,13 +289,16 @@ section1_2_intro_related.tex	22	8	(Table~ ), while matched $3$-epoch and $8$-epo
 section1_2_intro_related.tex	29	00	g networks shared an encoder across BDD100K~  detection, drivable-area s
 section1_2_intro_related.tex	29	4.43	uced adaptive feature concatenation at $4.43\text{M}$--$13.61\text{M}$ par
 section1_2_intro_related.tex	29	13.61	ature concatenation at $4.43\text{M}$--$13.61\text{M}$ parameters. Building
-section1_2_intro_related.tex	49	180	textbf{Voronoi $\mathbf{O}$} & \textbf{$180^\circ$-periodic $\mathbf{T}$}
-section1_2_intro_related.tex	49	1	ormal-dir.\ NMS + $M_w$} & \textbf{Yes (1 ckpt)} \\
-section1_2_intro_related.tex	55	180	plies continuous localization, and the $180^\circ$-periodic $(\cos 2\thet
-section1_2_intro_related.tex	55	2	on, and the $180^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent
-section1_2_intro_related.tex	55	2	80^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent map is a sing
-section1_2_intro_related.tex	55	1	: (i)~a capped centerline plateau ($C{=}1$ inside $d{\le}0.5$) eliminat
-section1_2_intro_related.tex	55	0.5	nterline plateau ($C{=}1$ inside $d{\le}0.5$) eliminates sub-grid phase b
+section1_2_intro_related.tex	45	8	No (fixed raster) & Limited (merges at $8\text{ px}$) & No \\
+section1_2_intro_related.tex	51	1	textbf{Yes (Normal NMS)} & \textbf{Yes (1 ckpt)} \\
+section1_2_intro_related.tex	57	180	plies continuous localization, and the $180^\circ$-periodic $(\cos 2\thet
+section1_2_intro_related.tex	57	2	on, and the $180^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent
+section1_2_intro_related.tex	57	2	80^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent map is a sing
+section1_2_intro_related.tex	59	1	sks with a distance-field plateau ($C{=}1$ inside $d{\le}0.5$, exponent
+section1_2_intro_related.tex	59	0.5	ce-field plateau ($C{=}1$ inside $d{\le}0.5$, exponential decay outside),
+section1_2_intro_related.tex	59	180	o the exact nearest curve point, and a $180^\circ$-periodic axial tangent
+section1_2_intro_related.tex	59	2.5	dth, parallel centerlines separated by $2.5$--$4\text{ px}$ remain distin
+section1_2_intro_related.tex	59	4	rallel centerlines separated by $2.5$--$4\text{ px}$ remain distinct ri
 section3_method.tex	7	3	n an input RGB frame $I \in \mathbb{R}^{3\times H\times W}$ ($H{\times}
 section3_method.tex	7	2	4, s_8$ denote spatial strides $s \in \{2, 4, 8\}$ ($H/2{\times}W/2$, $H
 section3_method.tex	7	4	s_8$ denote spatial strides $s \in \{2, 4, 8\}$ ($H/2{\times}W/2$, $H/4{
@@ -368,12 +372,12 @@ section3_method.tex	86	2	\paragraph{Step 2: Normal-direction NMS} Isotro
 section3_method.tex	86	3	tep 2: Normal-direction NMS} Isotropic $3{\times}3$ max-pooling suppress
 section3_method.tex	86	3	rmal-direction NMS} Isotropic $3{\times}3$ max-pooling suppresses conse
 section3_method.tex	92	3	\paragraph{Step 3: Sub-pixel lifting and multi-
-section3_method.tex	97	00	igns rasterized mask rendering with BDD100K's downsampled annotations (
-section3_method.tex	97	0.5	d at pixel centers $\mathbf{p} = (p_x{+}0.5,\, p_y{+}0.5)$:
+section3_method.tex	97	00	l units to match OpenCV downsampled BDD100K masks,  ), evaluating short
+section3_method.tex	97	0.5	$ at pixel centers $\mathbf{p} = (p_x{+}0.5,\, p_y{+}0.5)$:
 section3_method.tex	97	0.5	nters $\mathbf{p} = (p_x{+}0.5,\, p_y{+}0.5)$:
 section3_method.tex	99	2	M_w = \left\{ \mathbf{p} \in \mathbb{R}^2 : \min_{k} \operatorname{dist
-section3_method.tex	99	2	\big[\hat{\mathbf{c}}_k - \tfrac{\ell}{2}\hat{\mathbf{t}}_k,\; \hat{\ma
-section3_method.tex	99	2	_k,\; \hat{\mathbf{c}}_k + \tfrac{\ell}{2}\hat{\mathbf{t}}_k\big]\right)
+section3_method.tex	99	2	bf{c}}_k^{\text{render}} - \tfrac{\ell}{2}\hat{\mathbf{t}}_k,\; \hat{\ma
+section3_method.tex	99	2	bf{c}}_k^{\text{render}} + \tfrac{\ell}{2}\hat{\mathbf{t}}_k\big]\right)
 section3_method.tex	99	2	{\mathbf{t}}_k\big]\right) \le \frac{w}{2} \right\}.
 section3_method.tex	116	2	e soft-negative focal loss~  ($\alpha{=}2, \beta{=}4$) over $C$, $\mathc
 section3_method.tex	116	4	tive focal loss~  ($\alpha{=}2, \beta{=}4$) over $C$, $\mathcal{L}_{\te
@@ -493,7 +497,7 @@ section4_experiments.tex	65	100	BDD100K $10\text{k}$-val) due to full-$100\text{
 section4_experiments.tex	65	8	s), locked-test split differences, and $8\text{ px}$ threshold calibrat
 section4_experiments.tex	65	2	d RoadGraphFormer by $+19.79$ Chamfer-F@2px points and $+5.60$ calibrat
 section4_experiments.tex	65	8	F@2px points and $+5.60$ calibrated IoU@8px points at $13{\times}$ fewe
-section4_experiments.tex	65	10	3{\times}$ fewer parameters. Published $10\text{k}$-val three-task detec
+section4_experiments.tex	65	10	$11.5{\times}$ fewer GFLOPs. Published $10\text{k}$-val three-task detec
 section4_experiments.tex	65	7.9	$10\text{k}$-val three-task detectors ($7.9\text{M}$--$38.9\text{M}$) rep
 section4_experiments.tex	65	38.9	l three-task detectors ($7.9\text{M}$--$38.9\text{M}$) report multi-class
 section4_experiments.tex	65	50	report multi-class vehicle $\text{AP}_{50}$ ($76.5\%$--$83.4\%$) rather
@@ -736,77 +740,98 @@ section4_experiments.tex	225	42	tbf{43.48$\pm$.48} & \textbf{51.70$\pm$.42} & \t
 section4_experiments.tex	225	44	tbf{51.70$\pm$.42} & \textbf{56.88$\pm$.44} & 22.65$\pm$.17 & 7.44$\pm$.0
 section4_experiments.tex	225	17	} & \textbf{56.88$\pm$.44} & 22.65$\pm$.17 & 7.44$\pm$.09 \\
 section4_experiments.tex	225	09	88$\pm$.44} & 22.65$\pm$.17 & 7.44$\pm$.09 \\
-section4_experiments.tex	233	2	lidation subset peaked at $31.24\%$ on $2\text{ px}$ targets ($w{=}2.5$
-section4_experiments.tex	233	8	$ targets ($w{=}2.5$) and $58.23\%$ on $8\text{ px}$ targets ($w{=}6.0$
-section4_experiments.tex	235	1	At batch size $1$ ($384{\times}640$) on an idl
-section4_experiments.tex	235	5000	imes}640$) on an idle NVIDIA Quadro RTX~5000 ($200$ runs after $30$ warm-u
-section4_experiments.tex	235	200	0$) on an idle NVIDIA Quadro RTX~5000 ($200$ runs after $30$ warm-up pass
-section4_experiments.tex	235	30	IDIA Quadro RTX~5000 ($200$ runs after $30$ warm-up passes), vectorized
-section4_experiments.tex	235	2	$0.894\text{ ms}$ ($6.1\%$ of eager FP32 runtime at $w{=}2.5$), and st
-section4_experiments.tex	235	6	$w{=}2.5$), and static TorchInductor FP16 compilation cut peak inferenc
-section4_experiments.tex	235	720	PU and $64.3\text{ FPS}$ end-to-end on $720\text{p}$ input (Table~ ; modu
-section4_experiments.tex	239	5000	ncy and throughput on NVIDIA Quadro RTX~5000 ($384{\times}640$, batch size
-section4_experiments.tex	239	1	RTX~5000 ($384{\times}640$, batch size $1$). Full $720\text{p}$ pipelin
-section4_experiments.tex	239	720	384{\times}640$, batch size $1$). Full $720\text{p}$ pipeline includes $9
-section4_experiments.tex	239	1280	pipeline includes $9.27\text{ ms}$ CPU $1280{\times}720$ resize and host-to
-section4_experiments.tex	239	720	ludes $9.27\text{ ms}$ CPU $1280{\times}720$ resize and host-to-device tr
-section4_experiments.tex	247	2	M}$) & Model + mask decode (Eager) & FP32 & 13.09 & 76.4 \\
-section4_experiments.tex	248	6	) & Model + mask decode (Inductor) & FP16 & 6.62 & 151.1 \\
-section4_experiments.tex	249	720	riLiteNet-Base ($2.35\text{M}$) & Full $720\text{p}$ pipeline (Inductor)
-section4_experiments.tex	249	6	$720\text{p}$ pipeline (Inductor) & FP16 & 15.89 & 62.9 \\
-section4_experiments.tex	251	2	& Model forward pass (excl.\ NMS) & FP32 & 13.73 & 72.8 \\
-section4_experiments.tex	252	2	del + Normal-direction NMS (Eager) & FP32 & 14.62 & 68.4 \\
-section4_experiments.tex	253	6	+ Normal-direction NMS (Inductor) & FP16 & \textbf{6.29} & \textbf{159
-section4_experiments.tex	254	720	\ModelName{} ($2.37\text{M}$) & Full $720\text{p}$ pipeline (Inductor)
-section4_experiments.tex	254	6	$720\text{p}$ pipeline (Inductor) & FP16 & \textbf{15.56} & \textbf{64
-section4_experiments.tex	262	8	undaries and vehicle boxes, whereas   ($8\text{ px}$) merged double mar
-section4_experiments.tex	262	2	t{ px}$) merged double markings and   ($2\text{ px}$) fractured dashed
-section4_experiments.tex	262	2	84.0\%$ of false positives fell within $2\text{ px}$ of ground truth ac
-section4_experiments.tex	267	8	zoomed insets: public TriLiteNet-Base ($8\text{ px}$) merges parallel m
-section4_experiments.tex	267	2	erges parallel markings and PixelHead ($2\text{ px}$ skips) fractures d
-section4_experiments.tex	274	00	er the \HeadName{} transfers beyond BDD100K's all-marking annotations to
-section4_experiments.tex	274	5	M}$ parameters, $16.14\text{ GFLOPs}$, $5{\times}3{,}500$-step mix of $5
-section4_experiments.tex	274	00	{\times}3{,}500$-step mix of $50\%$ BDD100K, $25\%$ CULane, and $25\%$ a
-section4_experiments.tex	274	16	d \ModelName{}-Dual achieved $69.64\pm0.16\%$ CULane Test F1, outperform
-section4_experiments.tex	274	42	fitting ($56.04\% \to 69.74\%$ on seed $42$), whereas toggling the optio
-section4_experiments.tex	274	4	d $42$), whereas toggling the optional $4\text{D}$ embedding changed F1
-section4_experiments.tex	276	-1	lane branch in single-task \ModelName{}-1T ($0.76\text{M}$ parameters,
-section4_experiments.tex	276	00	.54\text{ GFLOPs}$, warm-started on BDD100K lane weights and fine-tuned
-section4_experiments.tex	276	-1	e{}-Dual trails single-task \ModelName{}-1T by $3.07$ F1 points because
-section4_experiments.tex	276	00	-area segmentation, and all-marking BDD100K lanes, and both variants ope
-section4_experiments.tex	280	42	n{CULane Test ($34{,}680$ frames, seed $42$) decoder and embedding ablat
-section4_experiments.tex	286	4	Model & Decoder & 4D Emb. & Cal.\ $\tau$ & Test P
-section5_discussion.tex	5	00	separation on the $19{,}997$-frame BDD100K locked test set. By encoding
-section5_discussion.tex	5	180	line proximity, sub-pixel offsets, and $180^\circ$-periodic tangents dire
-section5_discussion.tex	5	2	parameter checkpoint served both thin ($2\text{ px}$) and thick ($8\tex
-section5_discussion.tex	5	8	d both thin ($2\text{ px}$) and thick ($8\text{ px}$) evaluation protoc
-section5_discussion.tex	5	76.5	utperformed matched pixel baselines in $76.5\%$--$98.7\%$ of sessions unde
-section5_discussion.tex	5	98.7	d matched pixel baselines in $76.5\%$--$98.7\%$ of sessions under Holm-cor
-section5_discussion.tex	5	10	, boot}} < 0.01$, $p_{\text{Holm, }t} < 10^{-16}$).
-section5_discussion.tex	5	-16	ot}} < 0.01$, $p_{\text{Holm, }t} < 10^{-16}$).
-section5_discussion.tex	7	3	ains over the pixel-tuned baseline ( , $3\text{ ep}$: $+14.76\text{ pp}
-section5_discussion.tex	7	+14.76	ixel-tuned baseline ( , $3\text{ ep}$: $+14.76\text{ pp}$ frame-mean IoU@8px
-section5_discussion.tex	7	8	ep}$: $+14.76\text{ pp}$ frame-mean IoU@8px, $+8.19\text{ pp}$ Chamfer-
-section5_discussion.tex	7	+8.19	$+14.76\text{ pp}$ frame-mean IoU@8px, $+8.19\text{ pp}$ Chamfer-F@2px, $+1
-section5_discussion.tex	7	2	an IoU@8px, $+8.19\text{ pp}$ Chamfer-F@2px, $+15.94\text{ pp}$ double-
-section5_discussion.tex	7	+15.94	@8px, $+8.19\text{ pp}$ Chamfer-F@2px, $+15.94\text{ pp}$ double-line separa
-section5_discussion.tex	7	8	=}0.45$) thresholds invariant over the $8$-epoch schedule so one frozen
-section5_discussion.tex	7	2	n checkpoint transfers cleanly between $2\text{ px}$ and $8\text{ px}$
-section5_discussion.tex	7	8	fers cleanly between $2\text{ px}$ and $8\text{ px}$ evaluation protoco
-section5_discussion.tex	7	2	erving lateral separation under common $2\text{ px}$ skeletonized thick
-section5_discussion.tex	7	6.0	s rendering the same checkpoint at $w{=}6.0\text{ px}$ merges edge duplic
-section5_discussion.tex	7	8	ile preserving twice the separation of $8\text{ px}$ baselines ($24.23\
-section5_discussion.tex	9	6	ms}$, delivering $159.0\text{ FPS}$ FP16 ($64.3\text{ FPS}$ end-to-end
-section5_discussion.tex	9	720	S}$ FP16 ($64.3\text{ FPS}$ end-to-end $720\text{p}$) at $16.42\text{ GFL
-section5_discussion.tex	9	5000	single-frame perception and desktop RTX~5000 FP16 latency; temporal multi-
-section5_discussion.tex	9	6	rame perception and desktop RTX~5000 FP16 latency; temporal multi-frame
-section5_discussion.tex	13	00	curves. Across the $19{,}997$-frame BDD100K locked test set, one trained
-section5_discussion.tex	13	2	ed \ModelName{} checkpoint serves both $2\text{ px}$ and $8\text{ px}$
-section5_discussion.tex	13	8	eckpoint serves both $2\text{ px}$ and $8\text{ px}$ protocols via GPU
-section5_discussion.tex	13	6	erized rendering ($159.0\text{ FPS}$ FP16), raising Chamfer-F@2px to $6
-section5_discussion.tex	13	2	.0\text{ FPS}$ FP16), raising Chamfer-F@2px to $63.93\%$, calibrated Io
-section5_discussion.tex	13	8	mfer-F@2px to $63.93\%$, calibrated IoU@8px to $59.09\%$, calibrated Io
-section5_discussion.tex	13	2	ed IoU@8px to $59.09\%$, calibrated IoU@2px to $31.04\%$, and skeleton-
+section4_experiments.tex	233	00	Name{} checkpoint. (a)~On $2{,}000$ BDD100K locked-test frames, decoding
+section4_experiments.tex	233	2	es ($2.89\%$). (b)~Centerline Chamfer-F@2px across $w \in [2.0, 8.0]\te
+section4_experiments.tex	233	2.0	Centerline Chamfer-F@2px across $w \in [2.0, 8.0]\text{ px}$ on $400$ tes
+section4_experiments.tex	240	2	lidation subset peaked at $31.24\%$ on $2\text{ px}$ targets ($w{=}2.5$
+section4_experiments.tex	240	8	$ targets ($w{=}2.5$) and $58.23\%$ on $8\text{ px}$ targets ($w{=}6.0$
+section4_experiments.tex	242	1	At batch size $1$ ($384{\times}640$) on an idl
+section4_experiments.tex	242	5000	imes}640$) on an idle NVIDIA Quadro RTX~5000, latency was timed using   bar
+section4_experiments.tex	242	5	using   barriers with explicit   after $5$ TorchInductor graph-compilat
+section4_experiments.tex	242	200	passes, $30$ warm-up runs, and $150$--$200$ measured iterations (Table~
+section4_experiments.tex	242	50	s}$ mean latency ($0.890\text{ ms}$ $P_{50}$, $1.036\text{ ms}$ $P_{95}$,
+section4_experiments.tex	242	95	t{ ms}$ $P_{50}$, $1.036\text{ ms}$ $P_{95}$, $6.1\%$ of eager FP32 runti
+section4_experiments.tex	242	2	ext{ ms}$ $P_{95}$, $6.1\%$ of eager FP32 runtime at $w{=}2.5$). Under
+section4_experiments.tex	242	6	{=}2.5$). Under static TorchInductor FP16 compilation (all three heads
+section4_experiments.tex	242	95	9\text{ ms}$ mean ($8.69\text{ ms}$ $P_{95}$, $159.0\text{ FPS}$) while c
+section4_experiments.tex	242	1280	B}$ to $19.6\text{ MB}$. Including CPU $1280{\times}720$ bilinear resize, $
+section4_experiments.tex	242	720	\text{ MB}$. Including CPU $1280{\times}720$ bilinear resize, $12\text{ p
+section4_experiments.tex	242	720	er ($9.27\text{ ms}$), full end-to-end $720\text{p}$ pipeline throughput
+section4_experiments.tex	246	50	\caption{Latency, tail latency ($P_{50}$ / $P_{95}$), and throughput
+section4_experiments.tex	246	95	n{Latency, tail latency ($P_{50}$ / $P_{95}$), and throughput on NVIDIA Q
+section4_experiments.tex	246	5000	$), and throughput on NVIDIA Quadro RTX~5000 ($384{\times}640$, batch size
+section4_experiments.tex	246	1	RTX~5000 ($384{\times}640$, batch size $1$, synchronized CUDA events af
+section4_experiments.tex	246	720	nized CUDA events after warm-up). Full $720\text{p}$ pipeline includes $9
+section4_experiments.tex	246	1280	pipeline includes $9.27\text{ ms}$ CPU $1280{\times}720$ resize, normalizat
+section4_experiments.tex	246	720	ludes $9.27\text{ ms}$ CPU $1280{\times}720$ resize, normalization, and H
+section4_experiments.tex	252	50	iguration & Precision & Mean (ms) & $P_{50}$ / $P_{95}$ (ms) & Throughput
+section4_experiments.tex	252	95	Precision & Mean (ms) & $P_{50}$ / $P_{95}$ (ms) & Throughput (FPS) \\
+section4_experiments.tex	254	2	M}$) & Model + mask decode (Eager) & FP32 & 13.09 & 12.76 / 15.86 & 76.
+section4_experiments.tex	255	6	) & Model + mask decode (Inductor) & FP16 & 6.62 & -- / 8.09 & 151.1 \\
+section4_experiments.tex	256	720	riLiteNet-Base ($2.35\text{M}$) & Full $720\text{p}$ pipeline (Inductor)
+section4_experiments.tex	256	6	$720\text{p}$ pipeline (Inductor) & FP16 & 15.89 & -- / -- & 62.9 \\
+section4_experiments.tex	258	2	& Model forward pass (excl.\ NMS) & FP32 & 13.73 & -- / -- & 72.8 \\
+section4_experiments.tex	259	2	& Model + Normal-dir.\ NMS (Eager) & FP32 & 14.62 & 14.28 / 17.22 & 68.
+section4_experiments.tex	260	6	odel + Normal-dir.\ NMS (Inductor) & FP16 & \textbf{6.29} & -- / \textb
+section4_experiments.tex	261	720	\ModelName{} ($2.37\text{M}$) & Full $720\text{p}$ pipeline (Inductor)
+section4_experiments.tex	261	6	$720\text{p}$ pipeline (Inductor) & FP16 & \textbf{15.56} & -- / -- &
+section4_experiments.tex	269	8	undaries and vehicle boxes, whereas   ($8\text{ px}$) merged double mar
+section4_experiments.tex	269	2	t{ px}$) merged double markings and   ($2\text{ px}$) fractured dashed
+section4_experiments.tex	269	2	84.0\%$ of false positives fell within $2\text{ px}$ of ground truth ac
+section4_experiments.tex	271	2	($n{=}9{,}523$) scored below $15\%$ IoU@2px under unlit night glare, we
+section4_experiments.tex	271	2	or faded crosswalk paint, where stride-2 confidence maps still showed
+section4_experiments.tex	276	8	zoomed insets: public TriLiteNet-Base ($8\text{ px}$) merges parallel m
+section4_experiments.tex	276	2	erges parallel markings and PixelHead ($2\text{ px}$ skips) fractures d
+section4_experiments.tex	283	00	n{Representative failure regimes on BDD100K validation ($n{=}9{,}996$):
+section4_experiments.tex	283	2	e}$) and missed detections ($<15\%$ IoU@2px on $11.09\%$ of $n{=}9{,}52
+section4_experiments.tex	283	2	walk paint, alongside underlying stride-2 confidence maps $\hat{C}$.}
+section4_experiments.tex	290	-1	cross-dataset fine-tuning} (\ModelName{}-1T, $0.76\text{M}$, $12.54\text
+section4_experiments.tex	290	00	54\text{ GFLOPs}$), warm-started on BDD100K lane weights and fine-tuned
+section4_experiments.tex	290	3	$2.38\text{M}$, $16.14\text{ GFLOPs}$, $3$ seeds), trained across a $5{
+section4_experiments.tex	290	5	GFLOPs}$, $3$ seeds), trained across a $5{\times}3{,}500$-step mix ($50\
+section4_experiments.tex	290	00	$5{\times}3{,}500$-step mix ($50\%$ BDD100K, $25\%$ CULane, $25\%$ Curve
+section4_experiments.tex	290	00	ed \emph{zero-shot evaluation} from BDD100K directly to CULane, which we
+section4_experiments.tex	292	16	ed \ModelName{}-Dual reached $69.64\pm0.16\%$ Test F1 versus $41.15\%$ (
+section4_experiments.tex	292	42	points ($56.04\% \to 69.74\%$ on seed $42$), whereas toggling the optio
+section4_experiments.tex	292	4	d $42$), whereas toggling the optional $4\text{D}$ embedding altered F1
+section4_experiments.tex	292	-1	et fine-tuning, single-task \ModelName{}-1T reached $72.71\%$ Test F1 ($
+section4_experiments.tex	292	-1	M}$ parameters. Single-task \ModelName{}-1T outperforms three-task \Mode
+section4_experiments.tex	292	00	-area segmentation, and all-marking BDD100K lanes, while heavier anchor-
+section4_experiments.tex	296	42	n{CULane Test ($34{,}680$ frames, seed $42$) decoder and embedding ablat
+section4_experiments.tex	302	4	Model & Decoder & 4D Emb. & Cal.\ $\tau$ & Test P
+section5_discussion.tex	6	00	ixed-width binary masks across both BDD100K evaluation protocols and CUL
+section5_discussion.tex	6	1	with a Euclidean distance plateau ($C{=}1$ within $d{\le}0.5$), continu
+section5_discussion.tex	6	0.5	distance plateau ($C{=}1$ within $d{\le}0.5$), continuous Voronoi offset
+section5_discussion.tex	6	180	nuous Voronoi offset $\mathbf{O}$, and $180^\circ$-periodic axial tangent
+section5_discussion.tex	6	8	esholds therefore stay constant across $8$ epochs ($\tau_2{=}0.55$, $\t
+section5_discussion.tex	6	+14.76	g or morphological dilation (achieving $+14.76\text{ pp}$ frame-mean IoU@8px
+section5_discussion.tex	6	8	eving $+14.76\text{ pp}$ frame-mean IoU@8px and $+8.19\text{ pp}$ Chamf
+section5_discussion.tex	6	+8.19	4.76\text{ pp}$ frame-mean IoU@8px and $+8.19\text{ pp}$ Chamfer-F@2px over
+section5_discussion.tex	6	2	IoU@8px and $+8.19\text{ pp}$ Chamfer-F@2px over pixel-tuned   at $p_{\
+section5_discussion.tex	8	2	ent parallel lane peaks. Under unified $2\text{ px}$ skeletonized thick
+section5_discussion.tex	8	6.0	ipes unmerged, whereas widening $w$ to $6.0\text{ px}$ merges those later
+section5_discussion.tex	11	2	PU decode overhead ($6.1\%$ of eager FP32 forward time) and sustaining
+section5_discussion.tex	11	6	e) and sustaining $159.0\text{ FPS}$ FP16 model+postprocess speed ($64.
+section5_discussion.tex	11	720	tprocess speed ($64.3\text{ FPS}$ full $720\text{p}$ CPU+H2D+GPU pipeline
+section5_discussion.tex	11	00	$69.64\%$ F1) rather than zero-shot BDD100K-to-CULane inference, the \He
+section5_discussion.tex	17	8	%$ raw, $7.44\%$  ) relative to coarse $8\text{ px}$ masks ($1.08\%$--$
+section5_discussion.tex	17	6.0	to duplicate skeletons can select $w{=}6.0\text{ px}$ ($2.89\%$) or merg
+section5_discussion.tex	18	2	sk capacity sharing:} Allocating stride-2 skip fusion on a shared $2.37
+section5_discussion.tex	19	6	orted throughput ($159.0\text{ FPS}$ FP16 model+postprocess; $64.3\text
+section5_discussion.tex	19	720	6 model+postprocess; $64.3\text{ FPS}$ $720\text{p}$ pipeline) reflects s
+section5_discussion.tex	19	5000	frame execution on a desktop Quadro RTX~5000; multi-frame temporal filteri
+section5_discussion.tex	20	00	pervision and cross-dataset scope:} BDD100K $2\text{ px}$ targets were g
+section5_discussion.tex	20	2	sion and cross-dataset scope:} BDD100K $2\text{ px}$ targets were gener
+section5_discussion.tex	20	8	es as an evaluation protocol alongside $8\text{ px}$ masks, and CULane
+section5_discussion.tex	20	00	ed adaptation rather than zero-shot BDD100K-to-CULane transfer due to al
+section5_discussion.tex	26	00	curves. Across the $19{,}997$-frame BDD100K locked test set, one trained
+section5_discussion.tex	26	2	ed \ModelName{} checkpoint serves both $2\text{ px}$ and $8\text{ px}$
+section5_discussion.tex	26	8	eckpoint serves both $2\text{ px}$ and $8\text{ px}$ protocols via GPU
+section5_discussion.tex	26	6	-width rendering ($159.0\text{ FPS}$ FP16 model+postprocess, $64.3\text
+section5_discussion.tex	26	720	el+postprocess, $64.3\text{ FPS}$ full $720\text{p}$ pipeline), raising C
+section5_discussion.tex	26	2	0\text{p}$ pipeline), raising Chamfer-F@2px to $63.93\%$, calibrated Io
+section5_discussion.tex	26	8	mfer-F@2px to $63.93\%$, calibrated IoU@8px to $59.09\%$, calibrated Io
+section5_discussion.tex	26	2	ed IoU@8px to $59.09\%$, calibrated IoU@2px to $31.04\%$, and   double-
 section6_appendix.tex	8	00	BDD100K lane annotations store mixed
 section6_appendix.tex	8	1	). Each cubic segment $\mathbf{B}(t) = (1-t)^3 \mathbf{p}_0 + 3(1-t)^2
 section6_appendix.tex	8	3	ch cubic segment $\mathbf{B}(t) = (1-t)^3 \mathbf{p}_0 + 3(1-t)^2 t \ma

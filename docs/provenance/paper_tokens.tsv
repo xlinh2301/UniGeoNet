@@ -1,15 +1,17 @@
 subgeo_mtl_paper.tex	35	2.37	ke width. We introduce \ModelName{}, a $2.37\text{M}$-parameter three-task
 subgeo_mtl_paper.tex	35	180	ine confidence, sub-pixel offsets, and $180^\circ$-periodic tangents, ena
-subgeo_mtl_paper.tex	35	159.0	rendering from one frozen checkpoint ($159.0\text{ FPS}$ FP16). Across the
-subgeo_mtl_paper.tex	35	6	rozen checkpoint ($159.0\text{ FPS}$ FP16). Across the BDD100K locked t
-subgeo_mtl_paper.tex	35	00	159.0\text{ FPS}$ FP16). Across the BDD100K locked test set, \ModelName{
+subgeo_mtl_paper.tex	35	159.0	rendering from one frozen checkpoint ($159.0\text{ FPS}$ FP16 model+postpr
+subgeo_mtl_paper.tex	35	6	rozen checkpoint ($159.0\text{ FPS}$ FP16 model+postprocess; $64.3\text
+subgeo_mtl_paper.tex	35	64.3	.0\text{ FPS}$ FP16 model+postprocess; $64.3\text{ FPS}$ full $720\text{p}
+subgeo_mtl_paper.tex	35	720	el+postprocess; $64.3\text{ FPS}$ full $720\text{p}$ pipeline). Across th
+subgeo_mtl_paper.tex	35	00	$720\text{p}$ pipeline). Across the BDD100K locked test set, \ModelName{
 subgeo_mtl_paper.tex	35	63.93	locked test set, \ModelName{} reached $63.93\%$ centerline Chamfer-F@2px a
 subgeo_mtl_paper.tex	35	2	reached $63.93\%$ centerline Chamfer-F@2px and $59.09\%$ calibrated $8
 subgeo_mtl_paper.tex	35	59.09	$63.93\%$ centerline Chamfer-F@2px and $59.09\%$ calibrated $8\text{ px}$ I
 subgeo_mtl_paper.tex	35	8	Chamfer-F@2px and $59.09\%$ calibrated $8\text{ px}$ IoU, separated $43
 subgeo_mtl_paper.tex	35	43.48	alibrated $8\text{ px}$ IoU, separated $43.48\%$ of parallel double marking
-subgeo_mtl_paper.tex	35	2	parallel double markings under unified $2\text{ px}$ thickness, and tra
-subgeo_mtl_paper.tex	35	72.71	ess, and transferred to CULane Test at $72.71\%$ single-task F1.
+subgeo_mtl_paper.tex	35	2	8\%$ of parallel double markings under $2\text{ px}$ skeleton normaliza
+subgeo_mtl_paper.tex	35	72.71	eleton normalization ( ), and achieved $72.71\%$ single-task F1 on CULane T
 subgeo_mtl_paper.tex	47	00	\caption{On a BDD100K scene with parallel double m
 subgeo_mtl_paper.tex	47	8	parallel double markings (a), released $8\text{ px}$ segmentation ( , b
 subgeo_mtl_paper.tex	47	2	e stripes into one band, and retrained $2\text{ px}$ segmentation ( , c
@@ -318,14 +320,18 @@ section1_2_intro_related.tex	29	1.50	ollowed by shuffle-aware TwinMixing~  ($1.5
 section1_2_intro_related.tex	29	5.17	ctured context, including HSCM-Lane~  ($5.17\text{M}$), RoadGraphFormer~
 section1_2_intro_related.tex	29	30.91	($5.17\text{M}$), RoadGraphFormer~  ($30.91\text{M}$), and dual-task dete
 section1_2_intro_related.tex	29	35.4	nstance-segmentation UniPercepNet-S~  ($35.4\text{M}$). Across compact mul
-section1_2_intro_related.tex	49	180	textbf{Voronoi $\mathbf{O}$} & \textbf{$180^\circ$-periodic $\mathbf{T}$}
-section1_2_intro_related.tex	49	0.25	\mathbf{T}$} & \textbf{Yes ($\Delta s{=}0.25\text{ px}$)} & \textbf{Normal
-section1_2_intro_related.tex	49	1	ormal-dir.\ NMS + $M_w$} & \textbf{Yes (1 ckpt)} \\
-section1_2_intro_related.tex	55	180	plies continuous localization, and the $180^\circ$-periodic $(\cos 2\thet
-section1_2_intro_related.tex	55	2	on, and the $180^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent
-section1_2_intro_related.tex	55	2	80^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent map is a sing
-section1_2_intro_related.tex	55	1	: (i)~a capped centerline plateau ($C{=}1$ inside $d{\le}0.5$) eliminat
-section1_2_intro_related.tex	55	0.5	nterline plateau ($C{=}1$ inside $d{\le}0.5$) eliminates sub-grid phase b
+section1_2_intro_related.tex	45	8	No (fixed raster) & Limited (merges at $8\text{ px}$) & No \\
+section1_2_intro_related.tex	51	0.25	\mathbf{T}$} & \textbf{Yes ($\Delta s{=}0.25\text{ px}$)} & \textbf{Yes (N
+section1_2_intro_related.tex	51	1	textbf{Yes (Normal NMS)} & \textbf{Yes (1 ckpt)} \\
+section1_2_intro_related.tex	57	180	plies continuous localization, and the $180^\circ$-periodic $(\cos 2\thet
+section1_2_intro_related.tex	57	2	on, and the $180^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent
+section1_2_intro_related.tex	57	2	80^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent map is a sing
+section1_2_intro_related.tex	59	1	sks with a distance-field plateau ($C{=}1$ inside $d{\le}0.5$, exponent
+section1_2_intro_related.tex	59	0.5	ce-field plateau ($C{=}1$ inside $d{\le}0.5$, exponential decay outside),
+section1_2_intro_related.tex	59	180	o the exact nearest curve point, and a $180^\circ$-periodic axial tangent
+section1_2_intro_related.tex	59	0.25	ectly from   vector curves ($\Delta s{=}0.25\text{ px}$). Because $C$ drop
+section1_2_intro_related.tex	59	2.5	dth, parallel centerlines separated by $2.5$--$4\text{ px}$ remain distin
+section1_2_intro_related.tex	59	4	rallel centerlines separated by $2.5$--$4\text{ px}$ remain distinct ri
 section3_method.tex	7	3	n an input RGB frame $I \in \mathbb{R}^{3\times H\times W}$ ($H{\times}
 section3_method.tex	7	384	{R}^{3\times H\times W}$ ($H{\times}W = 384{\times}640$), \ModelName{} ($2
 section3_method.tex	7	640	s H\times W}$ ($H{\times}W = 384{\times}640$), \ModelName{} ($2.37\text{M
@@ -433,15 +439,17 @@ section3_method.tex	86	2	\paragraph{Step 2: Normal-direction NMS} Isotro
 section3_method.tex	86	3	tep 2: Normal-direction NMS} Isotropic $3{\times}3$ max-pooling suppress
 section3_method.tex	86	3	rmal-direction NMS} Isotropic $3{\times}3$ max-pooling suppresses conse
 section3_method.tex	92	3	\paragraph{Step 3: Sub-pixel lifting and multi-
-section3_method.tex	97	0.25	where $\boldsymbol{\delta}_r = (0.25, 0.25)\text{ px}$ aligns rast
-section3_method.tex	97	0.25	where $\boldsymbol{\delta}_r = (0.25, 0.25)\text{ px}$ aligns rasterized
-section3_method.tex	97	00	igns rasterized mask rendering with BDD100K's downsampled annotations (
-section3_method.tex	97	1.5	ion of short segments of length $\ell = 1.5s$ evaluated at pixel centers
-section3_method.tex	97	0.5	d at pixel centers $\mathbf{p} = (p_x{+}0.5,\, p_y{+}0.5)$:
+section3_method.tex	92	384	to continuous input-image coordinates ($384{\times}640$ space):
+section3_method.tex	92	640	us input-image coordinates ($384{\times}640$ space):
+section3_method.tex	97	0.25	l{\delta}_r$ ($\boldsymbol{\delta}_r = (0.25, 0.25)\text{ px}$ in network
+section3_method.tex	97	0.25	ta}_r$ ($\boldsymbol{\delta}_r = (0.25, 0.25)\text{ px}$ in network pixel
+section3_method.tex	97	00	l units to match OpenCV downsampled BDD100K masks,  ), evaluating short
+section3_method.tex	97	1.5	uating short segments of length $\ell = 1.5s$ at pixel centers $\mathbf{p
+section3_method.tex	97	0.5	$ at pixel centers $\mathbf{p} = (p_x{+}0.5,\, p_y{+}0.5)$:
 section3_method.tex	97	0.5	nters $\mathbf{p} = (p_x{+}0.5,\, p_y{+}0.5)$:
 section3_method.tex	99	2	M_w = \left\{ \mathbf{p} \in \mathbb{R}^2 : \min_{k} \operatorname{dist
-section3_method.tex	99	2	\big[\hat{\mathbf{c}}_k - \tfrac{\ell}{2}\hat{\mathbf{t}}_k,\; \hat{\ma
-section3_method.tex	99	2	_k,\; \hat{\mathbf{c}}_k + \tfrac{\ell}{2}\hat{\mathbf{t}}_k\big]\right)
+section3_method.tex	99	2	bf{c}}_k^{\text{render}} - \tfrac{\ell}{2}\hat{\mathbf{t}}_k,\; \hat{\ma
+section3_method.tex	99	2	bf{c}}_k^{\text{render}} + \tfrac{\ell}{2}\hat{\mathbf{t}}_k\big]\right)
 section3_method.tex	99	2	{\mathbf{t}}_k\big]\right) \le \frac{w}{2} \right\}.
 section3_method.tex	102	0.894	modifies only this GPU rendering step ($0.894\text{ ms}$ combined with Norm
 section3_method.tex	102	2.5	bined with Normal-direction NMS at $w{=}2.5\text{ px}$).
@@ -692,8 +700,9 @@ section4_experiments.tex	65	+19.79	delName{} still led RoadGraphFormer by $+19.7
 section4_experiments.tex	65	2	d RoadGraphFormer by $+19.79$ Chamfer-F@2px points and $+5.60$ calibrat
 section4_experiments.tex	65	+5.60	r by $+19.79$ Chamfer-F@2px points and $+5.60$ calibrated IoU@8px points at
 section4_experiments.tex	65	8	F@2px points and $+5.60$ calibrated IoU@8px points at $13{\times}$ fewe
-section4_experiments.tex	65	13	d $+5.60$ calibrated IoU@8px points at $13{\times}$ fewer parameters. Pub
-section4_experiments.tex	65	10	3{\times}$ fewer parameters. Published $10\text{k}$-val three-task detec
+section4_experiments.tex	65	13	d $+5.60$ calibrated IoU@8px points at $13{\times}$ fewer parameters and
+section4_experiments.tex	65	11.5	s at $13{\times}$ fewer parameters and $11.5{\times}$ fewer GFLOPs. Publis
+section4_experiments.tex	65	10	$11.5{\times}$ fewer GFLOPs. Published $10\text{k}$-val three-task detec
 section4_experiments.tex	65	7.9	$10\text{k}$-val three-task detectors ($7.9\text{M}$--$38.9\text{M}$) rep
 section4_experiments.tex	65	38.9	l three-task detectors ($7.9\text{M}$--$38.9\text{M}$) report multi-class
 section4_experiments.tex	65	50	report multi-class vehicle $\text{AP}_{50}$ ($76.5\%$--$83.4\%$) rather
@@ -1414,222 +1423,295 @@ section4_experiments.tex	225	22.65	.70$\pm$.42} & \textbf{56.88$\pm$.44} & 22.65
 section4_experiments.tex	225	17	} & \textbf{56.88$\pm$.44} & 22.65$\pm$.17 & 7.44$\pm$.09 \\
 section4_experiments.tex	225	7.44	textbf{56.88$\pm$.44} & 22.65$\pm$.17 & 7.44$\pm$.09 \\
 section4_experiments.tex	225	09	88$\pm$.44} & 22.65$\pm$.17 & 7.44$\pm$.09 \\
-section4_experiments.tex	233	1.5	Sweeping decoding width $w \in [1.5, 8.0]\text{ px}$ and threshol
-section4_experiments.tex	233	8.0	Sweeping decoding width $w \in [1.5, 8.0]\text{ px}$ and threshold $\t
-section4_experiments.tex	233	1008	ned \ModelName{} checkpoint across the $1{,}008$-frame validation subset peak
-section4_experiments.tex	233	31.24	008$-frame validation subset peaked at $31.24\%$ on $2\text{ px}$ targets (
-section4_experiments.tex	233	2	lidation subset peaked at $31.24\%$ on $2\text{ px}$ targets ($w{=}2.5$
-section4_experiments.tex	233	2.5	31.24\%$ on $2\text{ px}$ targets ($w{=}2.5$) and $58.23\%$ on $8\text{ p
-section4_experiments.tex	233	58.23	$2\text{ px}$ targets ($w{=}2.5$) and $58.23\%$ on $8\text{ px}$ targets (
-section4_experiments.tex	233	8	$ targets ($w{=}2.5$) and $58.23\%$ on $8\text{ px}$ targets ($w{=}6.0$
-section4_experiments.tex	233	6.0	58.23\%$ on $8\text{ px}$ targets ($w{=}6.0$), whereas fixed pixel classi
-section4_experiments.tex	235	1	At batch size $1$ ($384{\times}640$) on an idl
-section4_experiments.tex	235	384	At batch size $1$ ($384{\times}640$) on an idle NVIDIA
-section4_experiments.tex	235	640	At batch size $1$ ($384{\times}640$) on an idle NVIDIA Quadro RT
-section4_experiments.tex	235	5000	imes}640$) on an idle NVIDIA Quadro RTX~5000 ($200$ runs after $30$ warm-u
-section4_experiments.tex	235	200	0$) on an idle NVIDIA Quadro RTX~5000 ($200$ runs after $30$ warm-up pass
-section4_experiments.tex	235	30	IDIA Quadro RTX~5000 ($200$ runs after $30$ warm-up passes), vectorized
-section4_experiments.tex	235	0.894	torized GPU Normal-direction NMS added $0.894\text{ ms}$ ($6.1\%$ of eager
-section4_experiments.tex	235	6.1	direction NMS added $0.894\text{ ms}$ ($6.1\%$ of eager FP32 runtime at $
-section4_experiments.tex	235	2	$0.894\text{ ms}$ ($6.1\%$ of eager FP32 runtime at $w{=}2.5$), and st
-section4_experiments.tex	235	2.5	($6.1\%$ of eager FP32 runtime at $w{=}2.5$), and static TorchInductor F
-section4_experiments.tex	235	6	$w{=}2.5$), and static TorchInductor FP16 compilation cut peak inferenc
-section4_experiments.tex	235	75.0	mpilation cut peak inference VRAM from $75.0\text{ MB}$ to $19.6\text{ MB}
-section4_experiments.tex	235	19.6	nference VRAM from $75.0\text{ MB}$ to $19.6\text{ MB}$, reaching $159.0\t
-section4_experiments.tex	235	159.0	xt{ MB}$ to $19.6\text{ MB}$, reaching $159.0\text{ FPS}$ on GPU and $64.3\
-section4_experiments.tex	235	64.3	reaching $159.0\text{ FPS}$ on GPU and $64.3\text{ FPS}$ end-to-end on $72
-section4_experiments.tex	235	720	PU and $64.3\text{ FPS}$ end-to-end on $720\text{p}$ input (Table~ ; modu
-section4_experiments.tex	239	5000	ncy and throughput on NVIDIA Quadro RTX~5000 ($384{\times}640$, batch size
-section4_experiments.tex	239	384	throughput on NVIDIA Quadro RTX~5000 ($384{\times}640$, batch size $1$).
-section4_experiments.tex	239	640	on NVIDIA Quadro RTX~5000 ($384{\times}640$, batch size $1$). Full $720\
-section4_experiments.tex	239	1	RTX~5000 ($384{\times}640$, batch size $1$). Full $720\text{p}$ pipelin
-section4_experiments.tex	239	720	384{\times}640$, batch size $1$). Full $720\text{p}$ pipeline includes $9
-section4_experiments.tex	239	9.27	. Full $720\text{p}$ pipeline includes $9.27\text{ ms}$ CPU $1280{\times}7
-section4_experiments.tex	239	1280	pipeline includes $9.27\text{ ms}$ CPU $1280{\times}720$ resize and host-to
-section4_experiments.tex	239	720	ludes $9.27\text{ ms}$ CPU $1280{\times}720$ resize and host-to-device tr
-section4_experiments.tex	247	2.35	TriLiteNet-Base ($2.35\text{M}$) & Model + mask deco
-section4_experiments.tex	247	2	M}$) & Model + mask decode (Eager) & FP32 & 13.09 & 76.4 \\
-section4_experiments.tex	247	13.09	& Model + mask decode (Eager) & FP32 & 13.09 & 76.4 \\
-section4_experiments.tex	247	76.4	+ mask decode (Eager) & FP32 & 13.09 & 76.4 \\
-section4_experiments.tex	248	2.35	TriLiteNet-Base ($2.35\text{M}$) & Model + mask deco
-section4_experiments.tex	248	6	) & Model + mask decode (Inductor) & FP16 & 6.62 & 151.1 \\
-section4_experiments.tex	248	6.62	Model + mask decode (Inductor) & FP16 & 6.62 & 151.1 \\
-section4_experiments.tex	248	151.1	mask decode (Inductor) & FP16 & 6.62 & 151.1 \\
-section4_experiments.tex	249	2.35	TriLiteNet-Base ($2.35\text{M}$) & Full $720\text{p}
-section4_experiments.tex	249	720	riLiteNet-Base ($2.35\text{M}$) & Full $720\text{p}$ pipeline (Inductor)
-section4_experiments.tex	249	6	$720\text{p}$ pipeline (Inductor) & FP16 & 15.89 & 62.9 \\
-section4_experiments.tex	249	15.89	0\text{p}$ pipeline (Inductor) & FP16 & 15.89 & 62.9 \\
-section4_experiments.tex	249	62.9	}$ pipeline (Inductor) & FP16 & 15.89 & 62.9 \\
-section4_experiments.tex	251	2.37	\ModelName{} ($2.37\text{M}$) & Model forward pas
-section4_experiments.tex	251	2	& Model forward pass (excl.\ NMS) & FP32 & 13.73 & 72.8 \\
-section4_experiments.tex	251	13.73	odel forward pass (excl.\ NMS) & FP32 & 13.73 & 72.8 \\
-section4_experiments.tex	251	72.8	ward pass (excl.\ NMS) & FP32 & 13.73 & 72.8 \\
-section4_experiments.tex	252	2.37	\ModelName{} ($2.37\text{M}$) & Model + Normal-di
-section4_experiments.tex	252	2	del + Normal-direction NMS (Eager) & FP32 & 14.62 & 68.4 \\
-section4_experiments.tex	252	14.62	+ Normal-direction NMS (Eager) & FP32 & 14.62 & 68.4 \\
-section4_experiments.tex	252	68.4	-direction NMS (Eager) & FP32 & 14.62 & 68.4 \\
-section4_experiments.tex	253	2.37	\ModelName{} ($2.37\text{M}$) & Model + Normal-di
-section4_experiments.tex	253	6	+ Normal-direction NMS (Inductor) & FP16 & \textbf{6.29} & \textbf{159
-section4_experiments.tex	253	6.29	rection NMS (Inductor) & FP16 & \textbf{6.29} & \textbf{159.0} \\
-section4_experiments.tex	253	159.0	uctor) & FP16 & \textbf{6.29} & \textbf{159.0} \\
-section4_experiments.tex	254	2.37	\ModelName{} ($2.37\text{M}$) & Full $720\text{p}
-section4_experiments.tex	254	720	\ModelName{} ($2.37\text{M}$) & Full $720\text{p}$ pipeline (Inductor)
-section4_experiments.tex	254	6	$720\text{p}$ pipeline (Inductor) & FP16 & \textbf{15.56} & \textbf{64
-section4_experiments.tex	254	15.56	}$ pipeline (Inductor) & FP16 & \textbf{15.56} & \textbf{64.3} \\
-section4_experiments.tex	254	64.3	ctor) & FP16 & \textbf{15.56} & \textbf{64.3} \\
-section4_experiments.tex	262	8	undaries and vehicle boxes, whereas   ($8\text{ px}$) merged double mar
-section4_experiments.tex	262	2	t{ px}$) merged double markings and   ($2\text{ px}$) fractured dashed
-section4_experiments.tex	262	200	ractured dashed lines (Fig.~ ). Across $200$ audited validation frames (
-section4_experiments.tex	262	0.25	~ ), \ModelName{} retained $\hat{C} \ge 0.25$ over $94.50\%$ of ground-tru
-section4_experiments.tex	262	94.50	ame{} retained $\hat{C} \ge 0.25$ over $94.50\%$ of ground-truth lane pixel
-section4_experiments.tex	262	93.59	$94.50\%$ of ground-truth lane pixels ($93.59\%$ in adverse Night/Rainy sub
-section4_experiments.tex	262	59.43	in adverse Night/Rainy subsets) versus $59.43\%$ for  , while $84.0\%$ of f
-section4_experiments.tex	262	84.0	subsets) versus $59.43\%$ for  , while $84.0\%$ of false positives fell wi
-section4_experiments.tex	262	2	84.0\%$ of false positives fell within $2\text{ px}$ of ground truth ac
-section4_experiments.tex	262	500	n $2\text{ px}$ of ground truth across $500$ audited frames ( ).
-section4_experiments.tex	267	8	zoomed insets: public TriLiteNet-Base ($8\text{ px}$) merges parallel m
-section4_experiments.tex	267	2	erges parallel markings and PixelHead ($2\text{ px}$ skips) fractures d
-section4_experiments.tex	274	00	er the \HeadName{} transfers beyond BDD100K's all-marking annotations to
-section4_experiments.tex	274	34680	uate on the official CULane benchmark ($34{,}680$ test frames across nine scen
-section4_experiments.tex	274	384	st frames across nine scenarios) under $384{\times}640$ crop-letterbox inp
-section4_experiments.tex	274	640	cross nine scenarios) under $384{\times}640$ crop-letterbox inputs ($130\
-section4_experiments.tex	274	130	384{\times}640$ crop-letterbox inputs ($130\text{ px}$ top crop plus $12\
-section4_experiments.tex	274	12	inputs ($130\text{ px}$ top crop plus $12\text{ px}$ top/bottom letterb
-section4_experiments.tex	274	9675	holds are calibrated once on CULane   ($9{,}675$ frames) and frozen for  . Un
-section4_experiments.tex	274	2.38	e-task co-training (\ModelName{}-Dual, $2.38\text{M}$ parameters, $16.14\t
-section4_experiments.tex	274	16.14	ame{}-Dual, $2.38\text{M}$ parameters, $16.14\text{ GFLOPs}$, $5{\times}3{,
-section4_experiments.tex	274	5	M}$ parameters, $16.14\text{ GFLOPs}$, $5{\times}3{,}500$-step mix of $5
-section4_experiments.tex	274	3500	eters, $16.14\text{ GFLOPs}$, $5{\times}3{,}500$-step mix of $50\%$ BDD100K,
-section4_experiments.tex	274	50	LOPs}$, $5{\times}3{,}500$-step mix of $50\%$ BDD100K, $25\%$ CULane, an
-section4_experiments.tex	274	00	{\times}3{,}500$-step mix of $50\%$ BDD100K, $25\%$ CULane, and $25\%$ a
-section4_experiments.tex	274	25	s}3{,}500$-step mix of $50\%$ BDD100K, $25\%$ CULane, and $25\%$ auxilia
-section4_experiments.tex	274	25	of $50\%$ BDD100K, $25\%$ CULane, and $25\%$ auxiliary CurveLanes train
-section4_experiments.tex	274	69.64	three-seed \ModelName{}-Dual achieved $69.64\pm0.16\%$ CULane Test F1, out
-section4_experiments.tex	274	16	d \ModelName{}-Dual achieved $69.64\pm0.16\%$ CULane Test F1, outperform
-section4_experiments.tex	274	41.15	erforming co-trained spline-decoded   ($41.15\%$, $+28.49\text{ F1}$) and
-section4_experiments.tex	274	+28.49	o-trained spline-decoded   ($41.15\%$, $+28.49\text{ F1}$) and   ($35.72\%$)
-section4_experiments.tex	274	35.72	($41.15\%$, $+28.49\text{ F1}$) and   ($35.72\%$) at identical training bud
-section4_experiments.tex	274	+13.70	h directional ridge tracking ( ) drove $+13.70$ F1 points over Strong spline
-section4_experiments.tex	274	56.04	F1 points over Strong spline fitting ($56.04\% \to 69.74\%$ on seed $42$),
-section4_experiments.tex	274	69.74	ver Strong spline fitting ($56.04\% \to 69.74\%$ on seed $42$), whereas tog
-section4_experiments.tex	274	42	fitting ($56.04\% \to 69.74\%$ on seed $42$), whereas toggling the optio
-section4_experiments.tex	274	4	d $42$), whereas toggling the optional $4\text{D}$ embedding changed F1
-section4_experiments.tex	274	0.01	xt{D}$ embedding changed F1 by at most $0.01$ points (Table~ ).
-section4_experiments.tex	276	-1	lane branch in single-task \ModelName{}-1T ($0.76\text{M}$ parameters,
-section4_experiments.tex	276	0.76	branch in single-task \ModelName{}-1T ($0.76\text{M}$ parameters, $12.54\t
-section4_experiments.tex	276	12.54	lName{}-1T ($0.76\text{M}$ parameters, $12.54\text{ GFLOPs}$, warm-started
-section4_experiments.tex	276	00	.54\text{ GFLOPs}$, warm-started on BDD100K lane weights and fine-tuned
-section4_experiments.tex	276	72.71	fine-tuned solely on CULane  ) reached $72.71\%$ CULane Test F1 ($89.23\%$
-section4_experiments.tex	276	89.23	e  ) reached $72.71\%$ CULane Test F1 ($89.23\%$ Normal, $70.37\%$ Crowd, $
-section4_experiments.tex	276	70.37	1\%$ CULane Test F1 ($89.23\%$ Normal, $70.37\%$ Crowd, $69.02\%$ Shadow, $
-section4_experiments.tex	276	69.02	F1 ($89.23\%$ Normal, $70.37\%$ Crowd, $69.02\%$ Shadow, $64.33\%$ Curve, $
-section4_experiments.tex	276	64.33	al, $70.37\%$ Crowd, $69.02\%$ Shadow, $64.33\%$ Curve, $67.57\%$ Night; Ta
-section4_experiments.tex	276	67.57	wd, $69.02\%$ Shadow, $64.33\%$ Curve, $67.57\%$ Night; Table~ ), surpassin
-section4_experiments.tex	276	71.60	rpassing pixel-wise specialist SCNN~  ($71.60\%$) at compact capacity. We e
-section4_experiments.tex	276	-1	e{}-Dual trails single-task \ModelName{}-1T by $3.07$ F1 points because
-section4_experiments.tex	276	3.07	trails single-task \ModelName{}-1T by $3.07$ F1 points because trunk capa
-section4_experiments.tex	276	00	-area segmentation, and all-marking BDD100K lanes, and both variants ope
-section4_experiments.tex	276	384	ts operate on general perspective-view $384{\times}640$ inputs without ego
-section4_experiments.tex	276	640	on general perspective-view $384{\times}640$ inputs without ego-lane row/
-section4_experiments.tex	276	74.4	eavier single-task CULane specialists ($74.4\%$--$81.49\%$ F1 in Table~ ).
-section4_experiments.tex	276	81.49	gle-task CULane specialists ($74.4\%$--$81.49\%$ F1 in Table~ ).
-section4_experiments.tex	280	34680	\caption{CULane Test ($34{,}680$ frames, seed $42$) decoder a
-section4_experiments.tex	280	42	n{CULane Test ($34{,}680$ frames, seed $42$) decoder and embedding ablat
-section4_experiments.tex	280	9675	thresholds $\tau$ frozen on CULane   ($9{,}675$ frames).}
-section4_experiments.tex	286	4	Model & Decoder & 4D Emb. & Cal.\ $\tau$ & Test P
-section4_experiments.tex	288	0.25	PixelHead-Dual & Strong spline & Off & 0.25 & 50.13 & 27.74 & 35.71 \\
-section4_experiments.tex	288	50.13	ead-Dual & Strong spline & Off & 0.25 & 50.13 & 27.74 & 35.71 \\
-section4_experiments.tex	288	27.74	& Strong spline & Off & 0.25 & 50.13 & 27.74 & 35.71 \\
-section4_experiments.tex	288	35.71	g spline & Off & 0.25 & 50.13 & 27.74 & 35.71 \\
-section4_experiments.tex	289	0.45	odelName{}-Dual & Strong spline & Off & 0.45 & 63.24 & 50.30 & 56.04 \\
-section4_experiments.tex	289	63.24	e{}-Dual & Strong spline & Off & 0.45 & 63.24 & 50.30 & 56.04 \\
-section4_experiments.tex	289	50.30	& Strong spline & Off & 0.45 & 63.24 & 50.30 & 56.04 \\
-section4_experiments.tex	289	56.04	g spline & Off & 0.45 & 63.24 & 50.30 & 56.04 \\
-section4_experiments.tex	290	0.45	ModelName{}-Dual & Strong spline & On & 0.45 & 63.22 & 50.32 & 56.04 \\
-section4_experiments.tex	290	63.22	me{}-Dual & Strong spline & On & 0.45 & 63.22 & 50.32 & 56.04 \\
-section4_experiments.tex	290	50.32	l & Strong spline & On & 0.45 & 63.22 & 50.32 & 56.04 \\
-section4_experiments.tex	290	56.04	ng spline & On & 0.45 & 63.22 & 50.32 & 56.04 \\
-section4_experiments.tex	291	0.35	ModelName{}-Dual &   NMS + Track & On & 0.35 & 75.79 & 62.94 & 68.77 \\
-section4_experiments.tex	291	75.79	me{}-Dual &   NMS + Track & On & 0.35 & 75.79 & 62.94 & 68.77 \\
-section4_experiments.tex	291	62.94	l &   NMS + Track & On & 0.35 & 75.79 & 62.94 & 68.77 \\
-section4_experiments.tex	291	68.77	S + Track & On & 0.35 & 75.79 & 62.94 & 68.77 \\
-section4_experiments.tex	292	0.35	& Normal-direction NMS + Track & Off & 0.35 & 75.68 & 64.65 & 69.73 \\
-section4_experiments.tex	292	75.68	al-direction NMS + Track & Off & 0.35 & 75.68 & 64.65 & 69.73 \\
-section4_experiments.tex	292	64.65	tion NMS + Track & Off & 0.35 & 75.68 & 64.65 & 69.73 \\
-section4_experiments.tex	292	69.73	+ Track & Off & 0.35 & 75.68 & 64.65 & 69.73 \\
-section4_experiments.tex	293	0.35	on NMS + Track} & \textbf{On} & \textbf{0.35} & \textbf{75.64} & \textbf{6
-section4_experiments.tex	293	75.64	& \textbf{On} & \textbf{0.35} & \textbf{75.64} & \textbf{64.69} & \textbf{6
-section4_experiments.tex	293	64.69	textbf{0.35} & \textbf{75.64} & \textbf{64.69} & \textbf{69.74} \\
-section4_experiments.tex	293	69.74	extbf{75.64} & \textbf{64.69} & \textbf{69.74} \\
-section5_discussion.tex	5	19997	y, and parallel-line separation on the $19{,}997$-frame BDD100K locked test se
-section5_discussion.tex	5	00	separation on the $19{,}997$-frame BDD100K locked test set. By encoding
-section5_discussion.tex	5	180	line proximity, sub-pixel offsets, and $180^\circ$-periodic tangents dire
-section5_discussion.tex	5	2.37	directly from vector annotations, one $2.37\text{M}$-parameter checkpoint
-section5_discussion.tex	5	2	parameter checkpoint served both thin ($2\text{ px}$) and thick ($8\tex
-section5_discussion.tex	5	8	d both thin ($2\text{ px}$) and thick ($8\text{ px}$) evaluation protoc
-section5_discussion.tex	5	11679	ning or morphological dilation. Across $11{,}679$ driving sessions, \ModelName
-section5_discussion.tex	5	76.5	utperformed matched pixel baselines in $76.5\%$--$98.7\%$ of sessions unde
-section5_discussion.tex	5	98.7	d matched pixel baselines in $76.5\%$--$98.7\%$ of sessions under Holm-cor
-section5_discussion.tex	5	0.01	otstrap tests ($p_{\text{Holm, boot}} < 0.01$, $p_{\text{Holm, }t} < 10^{-
-section5_discussion.tex	5	10	, boot}} < 0.01$, $p_{\text{Holm, }t} < 10^{-16}$).
-section5_discussion.tex	5	-16	ot}} < 0.01$, $p_{\text{Holm, }t} < 10^{-16}$).
-section5_discussion.tex	7	3	ains over the pixel-tuned baseline ( , $3\text{ ep}$: $+14.76\text{ pp}
-section5_discussion.tex	7	+14.76	ixel-tuned baseline ( , $3\text{ ep}$: $+14.76\text{ pp}$ frame-mean IoU@8px
-section5_discussion.tex	7	8	ep}$: $+14.76\text{ pp}$ frame-mean IoU@8px, $+8.19\text{ pp}$ Chamfer-
-section5_discussion.tex	7	+8.19	$+14.76\text{ pp}$ frame-mean IoU@8px, $+8.19\text{ pp}$ Chamfer-F@2px, $+1
-section5_discussion.tex	7	2	an IoU@8px, $+8.19\text{ pp}$ Chamfer-F@2px, $+15.94\text{ pp}$ double-
-section5_discussion.tex	7	+15.94	@8px, $+8.19\text{ pp}$ Chamfer-F@2px, $+15.94\text{ pp}$ double-line separa
-section5_discussion.tex	7	0.55	argets, keeping optimal thin ($\tau_2{=}0.55$) and thick ($\tau_8{=}0.45$)
-section5_discussion.tex	7	0.45	($\tau_2{=}0.55$) and thick ($\tau_8{=}0.45$) thresholds invariant over t
-section5_discussion.tex	7	8	=}0.45$) thresholds invariant over the $8$-epoch schedule so one frozen
-section5_discussion.tex	7	2	n checkpoint transfers cleanly between $2\text{ px}$ and $8\text{ px}$
-section5_discussion.tex	7	8	fers cleanly between $2\text{ px}$ and $8\text{ px}$ evaluation protoco
-section5_discussion.tex	7	2	erving lateral separation under common $2\text{ px}$ skeletonized thick
-section5_discussion.tex	7	43.48	$2\text{ px}$ skeletonized thickness ($43.48\%$ vs.\ $31.13\%$ for   and $
-section5_discussion.tex	7	31.13	skeletonized thickness ($43.48\%$ vs.\ $31.13\%$ for   and $11.06\%$ for  )
-section5_discussion.tex	7	11.06	ss ($43.48\%$ vs.\ $31.13\%$ for   and $11.06\%$ for  ). Selecting renderin
-section5_discussion.tex	7	2.5	a direct runtime operating lever: $w{=}2.5\text{ px}$ maximizes parallel
-section5_discussion.tex	7	45.58	}$ maximizes parallel-line resolution ($45.58\%$ raw, $9.75\%$ isolated dup
-section5_discussion.tex	7	9.75	rallel-line resolution ($45.58\%$ raw, $9.75\%$ isolated duplicate rate al
-section5_discussion.tex	7	6.0	s rendering the same checkpoint at $w{=}6.0\text{ px}$ merges edge duplic
-section5_discussion.tex	7	2.89	0\text{ px}$ merges edge duplicates to $2.89\%$, boosts connectivity to $7
-section5_discussion.tex	7	77.13	es to $2.89\%$, boosts connectivity to $77.13\%$, and halves fragmentation
-section5_discussion.tex	7	12.52	o $77.13\%$, and halves fragmentation ($12.52\%$) while preserving twice th
-section5_discussion.tex	7	8	ile preserving twice the separation of $8\text{ px}$ baselines ($24.23\
-section5_discussion.tex	7	24.23	separation of $8\text{ px}$ baselines ($24.23\%$).
-section5_discussion.tex	9	0.894	n NMS and segment rendering added only $0.894\text{ ms}$, delivering $159.0
-section5_discussion.tex	9	159.0	ded only $0.894\text{ ms}$, delivering $159.0\text{ FPS}$ FP16 ($64.3\text{
-section5_discussion.tex	9	6	ms}$, delivering $159.0\text{ FPS}$ FP16 ($64.3\text{ FPS}$ end-to-end
-section5_discussion.tex	9	64.3	$, delivering $159.0\text{ FPS}$ FP16 ($64.3\text{ FPS}$ end-to-end $720\t
-section5_discussion.tex	9	720	S}$ FP16 ($64.3\text{ FPS}$ end-to-end $720\text{p}$) at $16.42\text{ GFL
-section5_discussion.tex	9	16.42	xt{ FPS}$ end-to-end $720\text{p}$) at $16.42\text{ GFLOPs}$, or $38\%$--$5
-section5_discussion.tex	9	38	text{p}$) at $16.42\text{ GFLOPs}$, or $38\%$--$52\%$ fewer GFLOPs than
-section5_discussion.tex	9	52	) at $16.42\text{ GFLOPs}$, or $38\%$--$52\%$ fewer GFLOPs than heavy-de
-section5_discussion.tex	9	11.5	xing-Large and TwinLiteNet+-Large) and $11.5{\times}$ fewer GFLOPs than $3
-section5_discussion.tex	9	30.91	) and $11.5{\times}$ fewer GFLOPs than $30.91\text{M}$-parameter RoadGraphF
-section5_discussion.tex	9	34680	meter RoadGraphFormer. On CULane Test ($34{,}680$ frames), the same \HeadName{
-section5_discussion.tex	9	72.71	), the same \HeadName{} transferred at $72.71\%$ F1 single-task ($0.76\text
-section5_discussion.tex	9	0.76	ansferred at $72.71\%$ F1 single-task ($0.76\text{M}$) and $69.64\%$ three
-section5_discussion.tex	9	69.64	%$ F1 single-task ($0.76\text{M}$) and $69.64\%$ three-task co-trained ($+2
-section5_discussion.tex	9	+28.49	) and $69.64\%$ three-task co-trained ($+28.49$ F1 over spline-decoded  ). F
-section5_discussion.tex	9	39.27	s maintain joint three-task balance at $39.27\%$ single-class Vehicle Det A
-section5_discussion.tex	9	92.15	.27\%$ single-class Vehicle Det AP and $92.15\%$ drivable-area mIoU. This s
-section5_discussion.tex	9	5000	single-frame perception and desktop RTX~5000 FP16 latency; temporal multi-
-section5_discussion.tex	9	6	rame perception and desktop RTX~5000 FP16 latency; temporal multi-frame
-section5_discussion.tex	13	2.37	ces fixed-width binary lane masks in a $2.37\text{M}$-parameter three-task
-section5_discussion.tex	13	19997	irectly from vector curves. Across the $19{,}997$-frame BDD100K locked test se
-section5_discussion.tex	13	00	curves. Across the $19{,}997$-frame BDD100K locked test set, one trained
-section5_discussion.tex	13	2	ed \ModelName{} checkpoint serves both $2\text{ px}$ and $8\text{ px}$
-section5_discussion.tex	13	8	eckpoint serves both $2\text{ px}$ and $8\text{ px}$ protocols via GPU
-section5_discussion.tex	13	159.0	NMS and width-parameterized rendering ($159.0\text{ FPS}$ FP16), raising Ch
-section5_discussion.tex	13	6	erized rendering ($159.0\text{ FPS}$ FP16), raising Chamfer-F@2px to $6
-section5_discussion.tex	13	2	.0\text{ FPS}$ FP16), raising Chamfer-F@2px to $63.93\%$, calibrated Io
-section5_discussion.tex	13	63.93	FPS}$ FP16), raising Chamfer-F@2px to $63.93\%$, calibrated IoU@8px to $59
-section5_discussion.tex	13	8	mfer-F@2px to $63.93\%$, calibrated IoU@8px to $59.09\%$, calibrated Io
-section5_discussion.tex	13	59.09	px to $63.93\%$, calibrated IoU@8px to $59.09\%$, calibrated IoU@2px to $31
-section5_discussion.tex	13	2	ed IoU@8px to $59.09\%$, calibrated IoU@2px to $31.04\%$, and skeleton-
-section5_discussion.tex	13	31.04	px to $59.09\%$, calibrated IoU@2px to $31.04\%$, and skeleton-normalized d
-section5_discussion.tex	13	43.48	n-normalized double-line separation to $43.48\%$ over prior lightweight mod
+section4_experiments.tex	233	2000	frozen \ModelName{} checkpoint. (a)~On $2{,}000$ BDD100K locked-test frames,
+section4_experiments.tex	233	00	Name{} checkpoint. (a)~On $2{,}000$ BDD100K locked-test frames, decoding
+section4_experiments.tex	233	2.5	0K locked-test frames, decoding at $w{=}2.5\text{ px}$ maximizes close do
+section4_experiments.tex	233	45.58	aximizes close double-line separation ($45.58\%$), whereas $w{=}6.0\text{ p
+section4_experiments.tex	233	6.0	ne separation ($45.58\%$), whereas $w{=}6.0\text{ px}$ improves connectiv
+section4_experiments.tex	233	77.13	}6.0\text{ px}$ improves connectivity ($77.13\%$), halves fragmentation ($1
+section4_experiments.tex	233	12.52	ity ($77.13\%$), halves fragmentation ($12.52\%$), and cuts isolated duplic
+section4_experiments.tex	233	2.89	.52\%$), and cuts isolated duplicates ($2.89\%$). (b)~Centerline Chamfer-F
+section4_experiments.tex	233	2	es ($2.89\%$). (b)~Centerline Chamfer-F@2px across $w \in [2.0, 8.0]\te
+section4_experiments.tex	233	2.0	Centerline Chamfer-F@2px across $w \in [2.0, 8.0]\text{ px}$ on $400$ tes
+section4_experiments.tex	233	8.0	rline Chamfer-F@2px across $w \in [2.0, 8.0]\text{ px}$ on $400$ test fra
+section4_experiments.tex	233	400	across $w \in [2.0, 8.0]\text{ px}$ on $400$ test frames ($70.11\% \to 52
+section4_experiments.tex	233	70.11	8.0]\text{ px}$ on $400$ test frames ($70.11\% \to 52.35\%$).}
+section4_experiments.tex	233	52.35	px}$ on $400$ test frames ($70.11\% \to 52.35\%$).}
+section4_experiments.tex	240	1.5	Sweeping decoding width $w \in [1.5, 8.0]\text{ px}$ and threshol
+section4_experiments.tex	240	8.0	Sweeping decoding width $w \in [1.5, 8.0]\text{ px}$ and threshold $\t
+section4_experiments.tex	240	1008	ned \ModelName{} checkpoint across the $1{,}008$-frame validation subset peak
+section4_experiments.tex	240	31.24	008$-frame validation subset peaked at $31.24\%$ on $2\text{ px}$ targets (
+section4_experiments.tex	240	2	lidation subset peaked at $31.24\%$ on $2\text{ px}$ targets ($w{=}2.5$
+section4_experiments.tex	240	2.5	31.24\%$ on $2\text{ px}$ targets ($w{=}2.5$) and $58.23\%$ on $8\text{ p
+section4_experiments.tex	240	58.23	$2\text{ px}$ targets ($w{=}2.5$) and $58.23\%$ on $8\text{ px}$ targets (
+section4_experiments.tex	240	8	$ targets ($w{=}2.5$) and $58.23\%$ on $8\text{ px}$ targets ($w{=}6.0$
+section4_experiments.tex	240	6.0	58.23\%$ on $8\text{ px}$ targets ($w{=}6.0$), whereas fixed pixel classi
+section4_experiments.tex	240	2.5	trading close parallel separation ($w{=}2.5$) against smooth lane connect
+section4_experiments.tex	240	6.0	nnectivity and low duplicate rate ($w{=}6.0$).
+section4_experiments.tex	242	1	At batch size $1$ ($384{\times}640$) on an idl
+section4_experiments.tex	242	384	At batch size $1$ ($384{\times}640$) on an idle NVIDIA
+section4_experiments.tex	242	640	At batch size $1$ ($384{\times}640$) on an idle NVIDIA Quadro RT
+section4_experiments.tex	242	5000	imes}640$) on an idle NVIDIA Quadro RTX~5000, latency was timed using   bar
+section4_experiments.tex	242	5	using   barriers with explicit   after $5$ TorchInductor graph-compilat
+section4_experiments.tex	242	30	orchInductor graph-compilation passes, $30$ warm-up runs, and $150$--$20
+section4_experiments.tex	242	150	ilation passes, $30$ warm-up runs, and $150$--$200$ measured iterations (
+section4_experiments.tex	242	200	passes, $30$ warm-up runs, and $150$--$200$ measured iterations (Table~
+section4_experiments.tex	242	0.894	-vectorized Normal-direction NMS added $0.894\text{ ms}$ mean latency ($0.8
+section4_experiments.tex	242	0.890	added $0.894\text{ ms}$ mean latency ($0.890\text{ ms}$ $P_{50}$, $1.036\t
+section4_experiments.tex	242	50	s}$ mean latency ($0.890\text{ ms}$ $P_{50}$, $1.036\text{ ms}$ $P_{95}$,
+section4_experiments.tex	242	1.036	n latency ($0.890\text{ ms}$ $P_{50}$, $1.036\text{ ms}$ $P_{95}$, $6.1\%$
+section4_experiments.tex	242	95	t{ ms}$ $P_{50}$, $1.036\text{ ms}$ $P_{95}$, $6.1\%$ of eager FP32 runti
+section4_experiments.tex	242	6.1	$P_{50}$, $1.036\text{ ms}$ $P_{95}$, $6.1\%$ of eager FP32 runtime at $
+section4_experiments.tex	242	2	ext{ ms}$ $P_{95}$, $6.1\%$ of eager FP32 runtime at $w{=}2.5$). Under
+section4_experiments.tex	242	2.5	, $6.1\%$ of eager FP32 runtime at $w{=}2.5$). Under static TorchInductor
+section4_experiments.tex	242	6	{=}2.5$). Under static TorchInductor FP16 compilation (all three heads
+section4_experiments.tex	242	6.29	, model+postprocess latency dropped to $6.29\text{ ms}$ mean ($8.69\text{
+section4_experiments.tex	242	8.69	ency dropped to $6.29\text{ ms}$ mean ($8.69\text{ ms}$ $P_{95}$, $159.0\t
+section4_experiments.tex	242	95	9\text{ ms}$ mean ($8.69\text{ ms}$ $P_{95}$, $159.0\text{ FPS}$) while c
+section4_experiments.tex	242	159.0	ms}$ mean ($8.69\text{ ms}$ $P_{95}$, $159.0\text{ FPS}$) while cutting pe
+section4_experiments.tex	242	75.0	t{ FPS}$) while cutting peak VRAM from $75.0\text{ MB}$ to $19.6\text{ MB}
+section4_experiments.tex	242	19.6	ing peak VRAM from $75.0\text{ MB}$ to $19.6\text{ MB}$. Including CPU $12
+section4_experiments.tex	242	1280	B}$ to $19.6\text{ MB}$. Including CPU $1280{\times}720$ bilinear resize, $
+section4_experiments.tex	242	720	\text{ MB}$. Including CPU $1280{\times}720$ bilinear resize, $12\text{ p
+section4_experiments.tex	242	12	CPU $1280{\times}720$ bilinear resize, $12\text{ px}$ letterbox padding,
+section4_experiments.tex	242	9.27	lization, and host-to-device transfer ($9.27\text{ ms}$), full end-to-end
+section4_experiments.tex	242	720	er ($9.27\text{ ms}$), full end-to-end $720\text{p}$ pipeline throughput
+section4_experiments.tex	242	64.3	0\text{p}$ pipeline throughput reached $64.3\text{ FPS}$ ($15.56\text{ ms}
+section4_experiments.tex	242	15.56	throughput reached $64.3\text{ FPS}$ ($15.56\text{ ms}$).
+section4_experiments.tex	246	50	\caption{Latency, tail latency ($P_{50}$ / $P_{95}$), and throughput
+section4_experiments.tex	246	95	n{Latency, tail latency ($P_{50}$ / $P_{95}$), and throughput on NVIDIA Q
+section4_experiments.tex	246	5000	$), and throughput on NVIDIA Quadro RTX~5000 ($384{\times}640$, batch size
+section4_experiments.tex	246	384	throughput on NVIDIA Quadro RTX~5000 ($384{\times}640$, batch size $1$, s
+section4_experiments.tex	246	640	on NVIDIA Quadro RTX~5000 ($384{\times}640$, batch size $1$, synchronize
+section4_experiments.tex	246	1	RTX~5000 ($384{\times}640$, batch size $1$, synchronized CUDA events af
+section4_experiments.tex	246	720	nized CUDA events after warm-up). Full $720\text{p}$ pipeline includes $9
+section4_experiments.tex	246	9.27	. Full $720\text{p}$ pipeline includes $9.27\text{ ms}$ CPU $1280{\times}7
+section4_experiments.tex	246	1280	pipeline includes $9.27\text{ ms}$ CPU $1280{\times}720$ resize, normalizat
+section4_experiments.tex	246	720	ludes $9.27\text{ ms}$ CPU $1280{\times}720$ resize, normalization, and H
+section4_experiments.tex	252	50	iguration & Precision & Mean (ms) & $P_{50}$ / $P_{95}$ (ms) & Throughput
+section4_experiments.tex	252	95	Precision & Mean (ms) & $P_{50}$ / $P_{95}$ (ms) & Throughput (FPS) \\
+section4_experiments.tex	254	2.35	TriLiteNet-Base ($2.35\text{M}$) & Model + mask deco
+section4_experiments.tex	254	2	M}$) & Model + mask decode (Eager) & FP32 & 13.09 & 12.76 / 15.86 & 76.
+section4_experiments.tex	254	13.09	& Model + mask decode (Eager) & FP32 & 13.09 & 12.76 / 15.86 & 76.4 \\
+section4_experiments.tex	254	12.76	+ mask decode (Eager) & FP32 & 13.09 & 12.76 / 15.86 & 76.4 \\
+section4_experiments.tex	254	15.86	decode (Eager) & FP32 & 13.09 & 12.76 / 15.86 & 76.4 \\
+section4_experiments.tex	254	76.4	Eager) & FP32 & 13.09 & 12.76 / 15.86 & 76.4 \\
+section4_experiments.tex	255	2.35	TriLiteNet-Base ($2.35\text{M}$) & Model + mask deco
+section4_experiments.tex	255	6	) & Model + mask decode (Inductor) & FP16 & 6.62 & -- / 8.09 & 151.1 \\
+section4_experiments.tex	255	6.62	Model + mask decode (Inductor) & FP16 & 6.62 & -- / 8.09 & 151.1 \\
+section4_experiments.tex	255	8.09	decode (Inductor) & FP16 & 6.62 & -- / 8.09 & 151.1 \\
+section4_experiments.tex	255	151.1	(Inductor) & FP16 & 6.62 & -- / 8.09 & 151.1 \\
+section4_experiments.tex	256	2.35	TriLiteNet-Base ($2.35\text{M}$) & Full $720\text{p}
+section4_experiments.tex	256	720	riLiteNet-Base ($2.35\text{M}$) & Full $720\text{p}$ pipeline (Inductor)
+section4_experiments.tex	256	6	$720\text{p}$ pipeline (Inductor) & FP16 & 15.89 & -- / -- & 62.9 \\
+section4_experiments.tex	256	15.89	0\text{p}$ pipeline (Inductor) & FP16 & 15.89 & -- / -- & 62.9 \\
+section4_experiments.tex	256	62.9	e (Inductor) & FP16 & 15.89 & -- / -- & 62.9 \\
+section4_experiments.tex	258	2.37	\ModelName{} ($2.37\text{M}$) & Model forward pas
+section4_experiments.tex	258	2	& Model forward pass (excl.\ NMS) & FP32 & 13.73 & -- / -- & 72.8 \\
+section4_experiments.tex	258	13.73	odel forward pass (excl.\ NMS) & FP32 & 13.73 & -- / -- & 72.8 \\
+section4_experiments.tex	258	72.8	(excl.\ NMS) & FP32 & 13.73 & -- / -- & 72.8 \\
+section4_experiments.tex	259	2.37	\ModelName{} ($2.37\text{M}$) & Model + Normal-di
+section4_experiments.tex	259	2	& Model + Normal-dir.\ NMS (Eager) & FP32 & 14.62 & 14.28 / 17.22 & 68.
+section4_experiments.tex	259	14.62	del + Normal-dir.\ NMS (Eager) & FP32 & 14.62 & 14.28 / 17.22 & 68.4 \\
+section4_experiments.tex	259	14.28	rmal-dir.\ NMS (Eager) & FP32 & 14.62 & 14.28 / 17.22 & 68.4 \\
+section4_experiments.tex	259	17.22	.\ NMS (Eager) & FP32 & 14.62 & 14.28 / 17.22 & 68.4 \\
+section4_experiments.tex	259	68.4	Eager) & FP32 & 14.62 & 14.28 / 17.22 & 68.4 \\
+section4_experiments.tex	260	2.37	\ModelName{} ($2.37\text{M}$) & Model + Normal-di
+section4_experiments.tex	260	6	odel + Normal-dir.\ NMS (Inductor) & FP16 & \textbf{6.29} & -- / \textb
+section4_experiments.tex	260	6.29	l-dir.\ NMS (Inductor) & FP16 & \textbf{6.29} & -- / \textbf{8.69} & \text
+section4_experiments.tex	260	8.69	) & FP16 & \textbf{6.29} & -- / \textbf{8.69} & \textbf{159.0} \\
+section4_experiments.tex	260	159.0	bf{6.29} & -- / \textbf{8.69} & \textbf{159.0} \\
+section4_experiments.tex	261	2.37	\ModelName{} ($2.37\text{M}$) & Full $720\text{p}
+section4_experiments.tex	261	720	\ModelName{} ($2.37\text{M}$) & Full $720\text{p}$ pipeline (Inductor)
+section4_experiments.tex	261	6	$720\text{p}$ pipeline (Inductor) & FP16 & \textbf{15.56} & -- / -- &
+section4_experiments.tex	261	15.56	}$ pipeline (Inductor) & FP16 & \textbf{15.56} & -- / -- & \textbf{64.3} \\
+section4_experiments.tex	261	64.3	16 & \textbf{15.56} & -- / -- & \textbf{64.3} \\
+section4_experiments.tex	269	8	undaries and vehicle boxes, whereas   ($8\text{ px}$) merged double mar
+section4_experiments.tex	269	2	t{ px}$) merged double markings and   ($2\text{ px}$) fractured dashed
+section4_experiments.tex	269	200	ractured dashed lines (Fig.~ ). Across $200$ audited validation frames (
+section4_experiments.tex	269	0.25	~ ), \ModelName{} retained $\hat{C} \ge 0.25$ over $94.50\%$ of ground-tru
+section4_experiments.tex	269	94.50	ame{} retained $\hat{C} \ge 0.25$ over $94.50\%$ of ground-truth lane pixel
+section4_experiments.tex	269	93.59	$94.50\%$ of ground-truth lane pixels ($93.59\%$ in adverse Night/Rainy sub
+section4_experiments.tex	269	59.43	in adverse Night/Rainy subsets) versus $59.43\%$ for  , while $84.0\%$ of f
+section4_experiments.tex	269	84.0	subsets) versus $59.43\%$ for  , while $84.0\%$ of false positives fell wi
+section4_experiments.tex	269	2	84.0\%$ of false positives fell within $2\text{ px}$ of ground truth ac
+section4_experiments.tex	269	500	n $2\text{ px}$ of ground truth across $500$ audited frames ( ).
+section4_experiments.tex	271	9996	nditions (Fig.~ ), we audited the full $9{,}996$-frame validation set: $13.53
+section4_experiments.tex	271	13.53	e full $9{,}996$-frame validation set: $13.53\%$ of empty ground-truth fram
+section4_experiments.tex	271	473	3\%$ of empty ground-truth frames ($n{=}473$) produced short curb-shadow
+section4_experiments.tex	271	30.1	curb-shadow false fragments averaging $30.1\text{ px/frame}$, and $11.09\
+section4_experiments.tex	271	11.09	averaging $30.1\text{ px/frame}$, and $11.09\%$ of lane-bearing frames ($n
+section4_experiments.tex	271	9523	$11.09\%$ of lane-bearing frames ($n{=}9{,}523$) scored below $15\%$ IoU@2px
+section4_experiments.tex	271	15	ng frames ($n{=}9{,}523$) scored below $15\%$ IoU@2px under unlit night
+section4_experiments.tex	271	2	($n{=}9{,}523$) scored below $15\%$ IoU@2px under unlit night glare, we
+section4_experiments.tex	271	2	or faded crosswalk paint, where stride-2 confidence maps still showed
+section4_experiments.tex	271	0.55	owed faint responses just below $\tau{=}0.55$.
+section4_experiments.tex	276	8	zoomed insets: public TriLiteNet-Base ($8\text{ px}$) merges parallel m
+section4_experiments.tex	276	2	erges parallel markings and PixelHead ($2\text{ px}$ skips) fractures d
+section4_experiments.tex	283	00	n{Representative failure regimes on BDD100K validation ($n{=}9{,}996$):
+section4_experiments.tex	283	9996	ure regimes on BDD100K validation ($n{=}9{,}996$): curb-shadow false positive
+section4_experiments.tex	283	13.53	ow false positives on empty-GT frames ($13.53\%$ of $n{=}473$, $30.1\text{
+section4_experiments.tex	283	473	s on empty-GT frames ($13.53\%$ of $n{=}473$, $30.1\text{ px/frame}$) and
+section4_experiments.tex	283	30.1	pty-GT frames ($13.53\%$ of $n{=}473$, $30.1\text{ px/frame}$) and missed
+section4_experiments.tex	283	15	t{ px/frame}$) and missed detections ($<15\%$ IoU@2px on $11.09\%$ of $n
+section4_experiments.tex	283	2	e}$) and missed detections ($<15\%$ IoU@2px on $11.09\%$ of $n{=}9{,}52
+section4_experiments.tex	283	11.09	missed detections ($<15\%$ IoU@2px on $11.09\%$ of $n{=}9{,}523$) under un
+section4_experiments.tex	283	9523	s ($<15\%$ IoU@2px on $11.09\%$ of $n{=}9{,}523$) under unlit night glare, ra
+section4_experiments.tex	283	2	walk paint, alongside underlying stride-2 confidence maps $\hat{C}$.}
+section4_experiments.tex	290	34680	tion on the official CULane benchmark ($34{,}680$ test frames across nine scen
+section4_experiments.tex	290	-1	cross-dataset fine-tuning} (\ModelName{}-1T, $0.76\text{M}$, $12.54\text
+section4_experiments.tex	290	0.76	dataset fine-tuning} (\ModelName{}-1T, $0.76\text{M}$, $12.54\text{ GFLOPs
+section4_experiments.tex	290	12.54	ing} (\ModelName{}-1T, $0.76\text{M}$, $12.54\text{ GFLOPs}$), warm-started
+section4_experiments.tex	290	00	54\text{ GFLOPs}$), warm-started on BDD100K lane weights and fine-tuned
+section4_experiments.tex	290	2.38	taset co-training} (\ModelName{}-Dual, $2.38\text{M}$, $16.14\text{ GFLOPs
+section4_experiments.tex	290	16.14	g} (\ModelName{}-Dual, $2.38\text{M}$, $16.14\text{ GFLOPs}$, $3$ seeds), t
+section4_experiments.tex	290	3	$2.38\text{M}$, $16.14\text{ GFLOPs}$, $3$ seeds), trained across a $5{
+section4_experiments.tex	290	5	GFLOPs}$, $3$ seeds), trained across a $5{\times}3{,}500$-step mix ($50\
+section4_experiments.tex	290	3500	$3$ seeds), trained across a $5{\times}3{,}500$-step mix ($50\%$ BDD100K, $2
+section4_experiments.tex	290	50	across a $5{\times}3{,}500$-step mix ($50\%$ BDD100K, $25\%$ CULane, $2
+section4_experiments.tex	290	00	$5{\times}3{,}500$-step mix ($50\%$ BDD100K, $25\%$ CULane, $25\%$ Curve
+section4_experiments.tex	290	25	mes}3{,}500$-step mix ($50\%$ BDD100K, $25\%$ CULane, $25\%$ CurveLanes)
+section4_experiments.tex	290	25	ep mix ($50\%$ BDD100K, $25\%$ CULane, $25\%$ CurveLanes) with separate
+section4_experiments.tex	290	00	ed \emph{zero-shot evaluation} from BDD100K directly to CULane, which we
+section4_experiments.tex	290	130	cial CULane protocol, images undergo a $130\text{ px}$ top crop and $12\t
+section4_experiments.tex	290	12	undergo a $130\text{ px}$ top crop and $12\text{ px}$ top/bottom letterb
+section4_experiments.tex	290	384	{ px}$ top/bottom letterbox padding to $384{\times}640$; scalar confidence
+section4_experiments.tex	290	640	bottom letterbox padding to $384{\times}640$; scalar confidence threshold
+section4_experiments.tex	290	0.35	; scalar confidence thresholds ($\tau{=}0.35$ for Normal-direction NMS tra
+section4_experiments.tex	290	9675	NMS tracking) are frozen on CULane   ($9{,}675$ frames), and predicted polyl
+section4_experiments.tex	290	30	predicted polylines are rasterized at $30\text{ px}$ width and matched
+section4_experiments.tex	290	0.50	Hungarian assignment at $\text{IoU} \ge 0.50$.
+section4_experiments.tex	292	69.64	, three-seed \ModelName{}-Dual reached $69.64\pm0.16\%$ Test F1 versus $41.
+section4_experiments.tex	292	16	ed \ModelName{}-Dual reached $69.64\pm0.16\%$ Test F1 versus $41.15\%$ (
+section4_experiments.tex	292	41.15	eached $69.64\pm0.16\%$ Test F1 versus $41.15\%$ ($+28.49\text{ F1}$) for s
+section4_experiments.tex	292	+28.49	64\pm0.16\%$ Test F1 versus $41.15\%$ ($+28.49\text{ F1}$) for spline-decode
+section4_experiments.tex	292	35.72	9\text{ F1}$) for spline-decoded   and $35.72\%$ for   under identical trai
+section4_experiments.tex	292	+13.70	ng Strong spline decoding with   drove $+13.70$ F1 points ($56.04\% \to 69.7
+section4_experiments.tex	292	56.04	oding with   drove $+13.70$ F1 points ($56.04\% \to 69.74\%$ on seed $42$),
+section4_experiments.tex	292	69.74	drove $+13.70$ F1 points ($56.04\% \to 69.74\%$ on seed $42$), whereas tog
+section4_experiments.tex	292	42	points ($56.04\% \to 69.74\%$ on seed $42$), whereas toggling the optio
+section4_experiments.tex	292	4	d $42$), whereas toggling the optional $4\text{D}$ embedding altered F1
+section4_experiments.tex	292	0.01	xt{D}$ embedding altered F1 by at most $0.01$ points (Table~ ). Under cros
+section4_experiments.tex	292	-1	et fine-tuning, single-task \ModelName{}-1T reached $72.71\%$ Test F1 ($
+section4_experiments.tex	292	72.71	g, single-task \ModelName{}-1T reached $72.71\%$ Test F1 ($89.23\%$ Normal,
+section4_experiments.tex	292	89.23	elName{}-1T reached $72.71\%$ Test F1 ($89.23\%$ Normal, $70.37\%$ Crowd, $
+section4_experiments.tex	292	70.37	d $72.71\%$ Test F1 ($89.23\%$ Normal, $70.37\%$ Crowd, $69.02\%$ Shadow, $
+section4_experiments.tex	292	69.02	F1 ($89.23\%$ Normal, $70.37\%$ Crowd, $69.02\%$ Shadow, $64.33\%$ Curve, $
+section4_experiments.tex	292	64.33	al, $70.37\%$ Crowd, $69.02\%$ Shadow, $64.33\%$ Curve, $67.57\%$ Night), e
+section4_experiments.tex	292	67.57	wd, $69.02\%$ Shadow, $64.33\%$ Curve, $67.57\%$ Night), exceeding dense pi
+section4_experiments.tex	292	71.60	ceeding dense pixel specialist SCNN~  ($71.60\%$) at $0.76\text{M}$ paramet
+section4_experiments.tex	292	0.76	pixel specialist SCNN~  ($71.60\%$) at $0.76\text{M}$ parameters. Single-t
+section4_experiments.tex	292	-1	M}$ parameters. Single-task \ModelName{}-1T outperforms three-task \Mode
+section4_experiments.tex	292	3.07	rforms three-task \ModelName{}-Dual by $3.07$ F1 points because multi-task
+section4_experiments.tex	292	00	-area segmentation, and all-marking BDD100K lanes, while heavier anchor-
+section4_experiments.tex	292	74.4	avier anchor-based CULane specialists ($74.4\%$--$81.49\%$ F1 in Table~ )
+section4_experiments.tex	292	81.49	or-based CULane specialists ($74.4\%$--$81.49\%$ F1 in Table~ ) use full-re
+section4_experiments.tex	296	34680	\caption{CULane Test ($34{,}680$ frames, seed $42$) decoder a
+section4_experiments.tex	296	42	n{CULane Test ($34{,}680$ frames, seed $42$) decoder and embedding ablat
+section4_experiments.tex	296	9675	thresholds $\tau$ frozen on CULane   ($9{,}675$ frames).}
+section4_experiments.tex	302	4	Model & Decoder & 4D Emb. & Cal.\ $\tau$ & Test P
+section4_experiments.tex	304	0.25	PixelHead-Dual & Strong spline & Off & 0.25 & 50.13 & 27.74 & 35.71 \\
+section4_experiments.tex	304	50.13	ead-Dual & Strong spline & Off & 0.25 & 50.13 & 27.74 & 35.71 \\
+section4_experiments.tex	304	27.74	& Strong spline & Off & 0.25 & 50.13 & 27.74 & 35.71 \\
+section4_experiments.tex	304	35.71	g spline & Off & 0.25 & 50.13 & 27.74 & 35.71 \\
+section4_experiments.tex	305	0.45	odelName{}-Dual & Strong spline & Off & 0.45 & 63.24 & 50.30 & 56.04 \\
+section4_experiments.tex	305	63.24	e{}-Dual & Strong spline & Off & 0.45 & 63.24 & 50.30 & 56.04 \\
+section4_experiments.tex	305	50.30	& Strong spline & Off & 0.45 & 63.24 & 50.30 & 56.04 \\
+section4_experiments.tex	305	56.04	g spline & Off & 0.45 & 63.24 & 50.30 & 56.04 \\
+section4_experiments.tex	306	0.45	ModelName{}-Dual & Strong spline & On & 0.45 & 63.22 & 50.32 & 56.04 \\
+section4_experiments.tex	306	63.22	me{}-Dual & Strong spline & On & 0.45 & 63.22 & 50.32 & 56.04 \\
+section4_experiments.tex	306	50.32	l & Strong spline & On & 0.45 & 63.22 & 50.32 & 56.04 \\
+section4_experiments.tex	306	56.04	ng spline & On & 0.45 & 63.22 & 50.32 & 56.04 \\
+section4_experiments.tex	307	0.35	ModelName{}-Dual &   NMS + Track & On & 0.35 & 75.79 & 62.94 & 68.77 \\
+section4_experiments.tex	307	75.79	me{}-Dual &   NMS + Track & On & 0.35 & 75.79 & 62.94 & 68.77 \\
+section4_experiments.tex	307	62.94	l &   NMS + Track & On & 0.35 & 75.79 & 62.94 & 68.77 \\
+section4_experiments.tex	307	68.77	S + Track & On & 0.35 & 75.79 & 62.94 & 68.77 \\
+section4_experiments.tex	308	0.35	& Normal-direction NMS + Track & Off & 0.35 & 75.68 & 64.65 & 69.73 \\
+section4_experiments.tex	308	75.68	al-direction NMS + Track & Off & 0.35 & 75.68 & 64.65 & 69.73 \\
+section4_experiments.tex	308	64.65	tion NMS + Track & Off & 0.35 & 75.68 & 64.65 & 69.73 \\
+section4_experiments.tex	308	69.73	+ Track & Off & 0.35 & 75.68 & 64.65 & 69.73 \\
+section4_experiments.tex	309	0.35	on NMS + Track} & \textbf{On} & \textbf{0.35} & \textbf{75.64} & \textbf{6
+section4_experiments.tex	309	75.64	& \textbf{On} & \textbf{0.35} & \textbf{75.64} & \textbf{64.69} & \textbf{6
+section4_experiments.tex	309	64.69	textbf{0.35} & \textbf{75.64} & \textbf{64.69} & \textbf{69.74} \\
+section4_experiments.tex	309	69.74	extbf{75.64} & \textbf{64.69} & \textbf{69.74} \\
+section5_discussion.tex	6	00	ixed-width binary masks across both BDD100K evaluation protocols and CUL
+section5_discussion.tex	6	1	with a Euclidean distance plateau ($C{=}1$ within $d{\le}0.5$), continu
+section5_discussion.tex	6	0.5	distance plateau ($C{=}1$ within $d{\le}0.5$), continuous Voronoi offset
+section5_discussion.tex	6	180	nuous Voronoi offset $\mathbf{O}$, and $180^\circ$-periodic axial tangent
+section5_discussion.tex	6	8	esholds therefore stay constant across $8$ epochs ($\tau_2{=}0.55$, $\t
+section5_discussion.tex	6	0.55	y constant across $8$ epochs ($\tau_2{=}0.55$, $\tau_8{=}0.45$), allowing
+section5_discussion.tex	6	0.45	$8$ epochs ($\tau_2{=}0.55$, $\tau_8{=}0.45$), allowing a single frozen c
+section5_discussion.tex	6	+14.76	g or morphological dilation (achieving $+14.76\text{ pp}$ frame-mean IoU@8px
+section5_discussion.tex	6	8	eving $+14.76\text{ pp}$ frame-mean IoU@8px and $+8.19\text{ pp}$ Chamf
+section5_discussion.tex	6	+8.19	4.76\text{ pp}$ frame-mean IoU@8px and $+8.19\text{ pp}$ Chamfer-F@2px over
+section5_discussion.tex	6	2	IoU@8px and $+8.19\text{ pp}$ Chamfer-F@2px over pixel-tuned   at $p_{\
+section5_discussion.tex	6	0.01	xel-tuned   at $p_{\text{Holm, boot}} < 0.01$).
+section5_discussion.tex	8	2	ent parallel lane peaks. Under unified $2\text{ px}$ skeletonized thick
+section5_discussion.tex	8	43.48	this preserves dense double markings ($43.48\%$ separation vs.\ $31.13\%$
+section5_discussion.tex	8	31.13	le markings ($43.48\%$ separation vs.\ $31.13\%$ for   and $11.06\%$ for  )
+section5_discussion.tex	8	11.06	%$ separation vs.\ $31.13\%$ for   and $11.06\%$ for  ) and improves CULane
+section5_discussion.tex	8	+13.70	and improves CULane polyline tracking ($+13.70$ F1 points over spline decodi
+section5_discussion.tex	8	2.5	lication trade-off: thin decoding ($w{=}2.5\text{ px}$) maximizes close p
+section5_discussion.tex	8	6.0	ipes unmerged, whereas widening $w$ to $6.0\text{ px}$ merges those later
+section5_discussion.tex	8	3.4	al edges to cut duplicate crossings by $3.4\times$ ($9.75\% \to 2.89\%$),
+section5_discussion.tex	8	9.75	ut duplicate crossings by $3.4\times$ ($9.75\% \to 2.89\%$), boost connect
+section5_discussion.tex	8	2.89	e crossings by $3.4\times$ ($9.75\% \to 2.89\%$), boost connectivity ($70.
+section5_discussion.tex	8	70.87	75\% \to 2.89\%$), boost connectivity ($70.87\% \to 77.13\%$), and halve fr
+section5_discussion.tex	8	77.13	9\%$), boost connectivity ($70.87\% \to 77.13\%$), and halve fragmentation
+section5_discussion.tex	8	23.68	to 77.13\%$), and halve fragmentation ($23.68\% \to 12.52\%$) while still r
+section5_discussion.tex	8	12.52	, and halve fragmentation ($23.68\% \to 12.52\%$) while still retaining $24
+section5_discussion.tex	8	24.23	\% \to 12.52\%$) while still retaining $24.23\%$ parallel separation.
+section5_discussion.tex	11	2.37	embedded perception stacks, a compact $2.37\text{M}$-parameter trunk can
+section5_discussion.tex	11	0.894	expect wide corridor bands—adding only $0.894\text{ ms}$ GPU decode overhea
+section5_discussion.tex	11	6.1	$0.894\text{ ms}$ GPU decode overhead ($6.1\%$ of eager FP32 forward time
+section5_discussion.tex	11	2	PU decode overhead ($6.1\%$ of eager FP32 forward time) and sustaining
+section5_discussion.tex	11	159.0	ager FP32 forward time) and sustaining $159.0\text{ FPS}$ FP16 model+postpr
+section5_discussion.tex	11	6	e) and sustaining $159.0\text{ FPS}$ FP16 model+postprocess speed ($64.
+section5_discussion.tex	11	64.3	t{ FPS}$ FP16 model+postprocess speed ($64.3\text{ FPS}$ full $720\text{p}
+section5_discussion.tex	11	720	tprocess speed ($64.3\text{ FPS}$ full $720\text{p}$ CPU+H2D+GPU pipeline
+section5_discussion.tex	11	72.71	ance reflects single-task fine-tuning ($72.71\%$ F1) and multi-dataset co-t
+section5_discussion.tex	11	69.64	\%$ F1) and multi-dataset co-training ($69.64\%$ F1) rather than zero-shot
+section5_discussion.tex	11	00	$69.64\%$ F1) rather than zero-shot BDD100K-to-CULane inference, the \He
+section5_discussion.tex	17	2.5	ngs at narrow widths:} Decoding at $w{=}2.5\text{ px}$ elevates duplicate
+section5_discussion.tex	17	9.75	ate crossings along wide road stripes ($9.75\%$ raw, $7.44\%$  ) relative
+section5_discussion.tex	17	7.44	along wide road stripes ($9.75\%$ raw, $7.44\%$  ) relative to coarse $8\t
+section5_discussion.tex	17	8	%$ raw, $7.44\%$  ) relative to coarse $8\text{ px}$ masks ($1.08\%$--$
+section5_discussion.tex	17	1.08	elative to coarse $8\text{ px}$ masks ($1.08\%$--$1.25\%$); downstream pip
+section5_discussion.tex	17	1.25	coarse $8\text{ px}$ masks ($1.08\%$--$1.25\%$); downstream pipelines sen
+section5_discussion.tex	17	6.0	to duplicate skeletons can select $w{=}6.0\text{ px}$ ($2.89\%$) or merg
+section5_discussion.tex	17	2.89	letons can select $w{=}6.0\text{ px}$ ($2.89\%$) or merge nearby collinear
+section5_discussion.tex	18	2	sk capacity sharing:} Allocating stride-2 skip fusion on a shared $2.37
+section5_discussion.tex	18	2.37	ating stride-2 skip fusion on a shared $2.37\text{M}$ trunk incurs a minor
+section5_discussion.tex	18	39.27	gle-class vehicle detection trade-off ($39.27\%$ vs.\ $40.14\%$ AP for  ).
+section5_discussion.tex	18	40.14	le detection trade-off ($39.27\%$ vs.\ $40.14\%$ AP for  ).
+section5_discussion.tex	19	159.0	sktop profiling:} Reported throughput ($159.0\text{ FPS}$ FP16 model+postpr
+section5_discussion.tex	19	6	orted throughput ($159.0\text{ FPS}$ FP16 model+postprocess; $64.3\text
+section5_discussion.tex	19	64.3	.0\text{ FPS}$ FP16 model+postprocess; $64.3\text{ FPS}$ $720\text{p}$ pip
+section5_discussion.tex	19	720	6 model+postprocess; $64.3\text{ FPS}$ $720\text{p}$ pipeline) reflects s
+section5_discussion.tex	19	5000	frame execution on a desktop Quadro RTX~5000; multi-frame temporal filteri
+section5_discussion.tex	20	00	pervision and cross-dataset scope:} BDD100K $2\text{ px}$ targets were g
+section5_discussion.tex	20	2	sion and cross-dataset scope:} BDD100K $2\text{ px}$ targets were gener
+section5_discussion.tex	20	8	es as an evaluation protocol alongside $8\text{ px}$ masks, and CULane
+section5_discussion.tex	20	00	ed adaptation rather than zero-shot BDD100K-to-CULane transfer due to al
+section5_discussion.tex	21	11.09	ions, and curb shadows account for the $11.09\%$ low-IoU validation frames
+section5_discussion.tex	21	13.53	11.09\%$ low-IoU validation frames and $13.53\%$ empty-GT false fragments.
+section5_discussion.tex	26	2.37	ces fixed-width binary lane masks in a $2.37\text{M}$-parameter three-task
+section5_discussion.tex	26	19997	irectly from vector curves. Across the $19{,}997$-frame BDD100K locked test se
+section5_discussion.tex	26	00	curves. Across the $19{,}997$-frame BDD100K locked test set, one trained
+section5_discussion.tex	26	2	ed \ModelName{} checkpoint serves both $2\text{ px}$ and $8\text{ px}$
+section5_discussion.tex	26	8	eckpoint serves both $2\text{ px}$ and $8\text{ px}$ protocols via GPU
+section5_discussion.tex	26	159.0	rection NMS and multi-width rendering ($159.0\text{ FPS}$ FP16 model+postpr
+section5_discussion.tex	26	6	-width rendering ($159.0\text{ FPS}$ FP16 model+postprocess, $64.3\text
+section5_discussion.tex	26	64.3	.0\text{ FPS}$ FP16 model+postprocess, $64.3\text{ FPS}$ full $720\text{p}
+section5_discussion.tex	26	720	el+postprocess, $64.3\text{ FPS}$ full $720\text{p}$ pipeline), raising C
+section5_discussion.tex	26	2	0\text{p}$ pipeline), raising Chamfer-F@2px to $63.93\%$, calibrated Io
+section5_discussion.tex	26	63.93	}$ pipeline), raising Chamfer-F@2px to $63.93\%$, calibrated IoU@8px to $59
+section5_discussion.tex	26	8	mfer-F@2px to $63.93\%$, calibrated IoU@8px to $59.09\%$, calibrated Io
+section5_discussion.tex	26	59.09	px to $63.93\%$, calibrated IoU@8px to $59.09\%$, calibrated IoU@2px to $31
+section5_discussion.tex	26	2	ed IoU@8px to $59.09\%$, calibrated IoU@2px to $31.04\%$, and   double-
+section5_discussion.tex	26	31.04	px to $59.09\%$, calibrated IoU@2px to $31.04\%$, and   double-line separat
+section5_discussion.tex	26	43.48	04\%$, and   double-line separation to $43.48\%$, alongside $72.71\%$ singl
+section5_discussion.tex	26	72.71	ine separation to $43.48\%$, alongside $72.71\%$ single-task fine-tuned F1
 section6_appendix.tex	8	00	BDD100K lane annotations store mixed
 section6_appendix.tex	8	1	). Each cubic segment $\mathbf{B}(t) = (1-t)^3 \mathbf{p}_0 + 3(1-t)^2
 section6_appendix.tex	8	3	ch cubic segment $\mathbf{B}(t) = (1-t)^3 \mathbf{p}_0 + 3(1-t)^2 t \ma

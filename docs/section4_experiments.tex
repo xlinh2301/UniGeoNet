@@ -62,7 +62,7 @@ Output stride & $s = 2$ ($192 \times 320$ lattice) & Calibration split & First $
 Under matched $8$-epoch, $448{,}000$-sample training, three-seed \ModelName{} outperformed every same-split pixel and affinity baseline even when extended calibration searched down to $\tau{=}0.05$. Relative to three-seed \texttt{PixelHead-8ep}, \ModelName{} led by $+3.11$ IoU@2px points ($31.04\%$ vs.\ $27.93\%$), $+22.22$ IoU@8px points ($59.09\%$ vs.\ $36.87\%$), and $+6.67$ Chamfer-F@2px points ($63.93\%$ vs.\ $57.26\%$). \ModelName{} also outperformed the stronger pixel-tuned $3$-epoch control (\texttt{PixelHead}: $29.07\%$ IoU@2px, $46.35\%$ IoU@8px, $55.66\%$ Chamfer-F@2px), \texttt{TriLiteNet-2px-8ep} ($26.53\%$ / $46.51\%$ / $49.50\%$), and \texttt{LaneAF-MTL} ($21.04\%$ / $40.80\%$ / $39.25\%$) while preserving joint vehicle detection ($39.27\%$ single-class AP; $68.42\%\pm.02\%$ $\text{AP}_{50}$) and drivable-area mIoU ($92.15\%$). Session-clustered bootstrap tests across $11{,}679$ driving sessions confirmed consistent gains over \texttt{PixelHead-8ep}, \texttt{PixelHead} ($3\text{ ep}$), and \texttt{TriLiteNet-2px-8ep} on IoU@2px, IoU@8px, Chamfer-F@2px, and double-line separation (\ref{app:stats}, Table~\ref{tab:app_stats}; $p_{\text{Holm, boot}} < 0.01$, $p_{\text{Holm, }t} < 10^{-16}$).
 
 \paragraph{Public lightweight checkpoints and heavy scale context}
-Re-evaluated $8\text{ px}$ checkpoints in the second tier scored $21.87\%$--$22.74\%$ calibrated IoU@2px and $36.36\%$--$40.33\%$ Chamfer-F@2px on locked test. \ModelName{} ($2.37\text{M}$, $16.42\text{ GFLOPs}$) raised calibrated Chamfer-F@2px by $+23.60$ points over TwinLiteNet+-Large ($40.33\% \to 63.93\%$, $34.42\text{ GFLOPs}$) and raised calibrated IoU@8px by $+10.01$ points over TwinMixing-Large ($49.08\% \to 59.09\%$, $26.41\text{ GFLOPs}$) with $38\%$--$52\%$ fewer GFLOPs. In the heavy reference tier, our retrained $30.91\text{M}$-parameter RoadGraphFormer ($189.27\text{ GFLOPs}$, $2$-task $8\text{ px}$-trained without detection) reached $44.14\%$ Chamfer-F@2px and $46.84\%$ default / $53.49\%$ calibrated IoU@8px on the $19{,}997$-frame locked test ($25.95\%$ default at $2\text{ px}$); this differs from its original literature report ($34.5\%$ on BDD100K $10\text{k}$-val) due to full-$100\text{k}$ training ($69{,}978$ frames), locked-test split differences, and $8\text{ px}$ threshold calibration. Under its identical locked-test evaluation, \ModelName{} still led RoadGraphFormer by $+19.79$ Chamfer-F@2px points and $+5.60$ calibrated IoU@8px points at $13{\times}$ fewer parameters. Published $10\text{k}$-val three-task detectors ($7.9\text{M}$--$38.9\text{M}$) report multi-class vehicle $\text{AP}_{50}$ ($76.5\%$--$83.4\%$) rather than single-class COCO $\text{AP}@[.5:.95]$ alongside single-width val lane IoU, providing scale context rather than protocol-matched comparisons.
+Re-evaluated $8\text{ px}$ checkpoints in the second tier scored $21.87\%$--$22.74\%$ calibrated IoU@2px and $36.36\%$--$40.33\%$ Chamfer-F@2px on locked test. \ModelName{} ($2.37\text{M}$, $16.42\text{ GFLOPs}$) raised calibrated Chamfer-F@2px by $+23.60$ points over TwinLiteNet+-Large ($40.33\% \to 63.93\%$, $34.42\text{ GFLOPs}$) and raised calibrated IoU@8px by $+10.01$ points over TwinMixing-Large ($49.08\% \to 59.09\%$, $26.41\text{ GFLOPs}$) with $38\%$--$52\%$ fewer GFLOPs. In the heavy reference tier, our retrained $30.91\text{M}$-parameter RoadGraphFormer ($189.27\text{ GFLOPs}$, $2$-task $8\text{ px}$-trained without detection) reached $44.14\%$ Chamfer-F@2px and $46.84\%$ default / $53.49\%$ calibrated IoU@8px on the $19{,}997$-frame locked test ($25.95\%$ default at $2\text{ px}$); this differs from its original literature report ($34.5\%$ on BDD100K $10\text{k}$-val) due to full-$100\text{k}$ training ($69{,}978$ frames), locked-test split differences, and $8\text{ px}$ threshold calibration. Under its identical locked-test evaluation, \ModelName{} still led RoadGraphFormer by $+19.79$ Chamfer-F@2px points and $+5.60$ calibrated IoU@8px points at $13{\times}$ fewer parameters and $11.5{\times}$ fewer GFLOPs. Published $10\text{k}$-val three-task detectors ($7.9\text{M}$--$38.9\text{M}$) report multi-class vehicle $\text{AP}_{50}$ ($76.5\%$--$83.4\%$) rather than single-class COCO $\text{AP}@[.5:.95]$ alongside single-width val lane IoU, providing scale context rather than protocol-matched comparisons.
 
 \begin{table}[!t]
 \centering
@@ -227,39 +227,48 @@ TriLiteNet-2px-8ep (s42) & 32.61 & 32.35 & 35.91 & 37.25 & 30.13 & 8.04 \\
 \end{tabular}}
 \end{table}
 
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=0.98\linewidth]{figures/fig_width_tradeoff.pdf}
+    \caption{Width-selected topology operating trade-off from a single frozen \ModelName{} checkpoint. (a)~On $2{,}000$ BDD100K locked-test frames, decoding at $w{=}2.5\text{ px}$ maximizes close double-line separation ($45.58\%$), whereas $w{=}6.0\text{ px}$ improves connectivity ($77.13\%$), halves fragmentation ($12.52\%$), and cuts isolated duplicates ($2.89\%$). (b)~Centerline Chamfer-F@2px across $w \in [2.0, 8.0]\text{ px}$ on $400$ test frames ($70.11\% \to 52.35\%$).}
+    \label{fig:width_tradeoff}
+\end{figure}
+
 \subsection{Single-Checkpoint Width Flexibility and Inference Latency}
 \label{sec:width_latency}
 
-Sweeping decoding width $w \in [1.5, 8.0]\text{ px}$ and threshold $\tau$ on one trained \ModelName{} checkpoint across the $1{,}008$-frame validation subset peaked at $31.24\%$ on $2\text{ px}$ targets ($w{=}2.5$) and $58.23\%$ on $8\text{ px}$ targets ($w{=}6.0$), whereas fixed pixel classifiers remained bound to their training stroke width (Fig.~\ref{fig:width_adaptability}).
+Sweeping decoding width $w \in [1.5, 8.0]\text{ px}$ and threshold $\tau$ on one trained \ModelName{} checkpoint across the $1{,}008$-frame validation subset peaked at $31.24\%$ on $2\text{ px}$ targets ($w{=}2.5$) and $58.23\%$ on $8\text{ px}$ targets ($w{=}6.0$), whereas fixed pixel classifiers remained bound to their training stroke width (Fig.~\ref{fig:width_adaptability}). On locked-test topology (Fig.~\ref{fig:width_tradeoff}), $w$ acts as a runtime control lever trading close parallel separation ($w{=}2.5$) against smooth lane connectivity and low duplicate rate ($w{=}6.0$).
 
-At batch size $1$ ($384{\times}640$) on an idle NVIDIA Quadro RTX~5000 ($200$ runs after $30$ warm-up passes), vectorized GPU Normal-direction NMS added $0.894\text{ ms}$ ($6.1\%$ of eager FP32 runtime at $w{=}2.5$), and static TorchInductor FP16 compilation cut peak inference VRAM from $75.0\text{ MB}$ to $19.6\text{ MB}$, reaching $159.0\text{ FPS}$ on GPU and $64.3\text{ FPS}$ end-to-end on $720\text{p}$ input (Table~\ref{tab:latency}; module breakdown in \ref{app:stats}).
+At batch size $1$ ($384{\times}640$) on an idle NVIDIA Quadro RTX~5000, latency was timed using \texttt{torch.cuda.Event} barriers with explicit \texttt{torch.cuda.synchronize()} after $5$ TorchInductor graph-compilation passes, $30$ warm-up runs, and $150$--$200$ measured iterations (Table~\ref{tab:latency}; module breakdown in \ref{app:stats}). GPU-vectorized Normal-direction NMS added $0.894\text{ ms}$ mean latency ($0.890\text{ ms}$ $P_{50}$, $1.036\text{ ms}$ $P_{95}$, $6.1\%$ of eager FP32 runtime at $w{=}2.5$). Under static TorchInductor FP16 compilation (all three heads including YOLO box decoding and GPU lane NMS/rendering), model+postprocess latency dropped to $6.29\text{ ms}$ mean ($8.69\text{ ms}$ $P_{95}$, $159.0\text{ FPS}$) while cutting peak VRAM from $75.0\text{ MB}$ to $19.6\text{ MB}$. Including CPU $1280{\times}720$ bilinear resize, $12\text{ px}$ letterbox padding, ImageNet normalization, and host-to-device transfer ($9.27\text{ ms}$), full end-to-end $720\text{p}$ pipeline throughput reached $64.3\text{ FPS}$ ($15.56\text{ ms}$).
 
 \begin{table}[!t]
 \centering
-\caption{Latency and throughput on NVIDIA Quadro RTX~5000 ($384{\times}640$, batch size $1$). Full $720\text{p}$ pipeline includes $9.27\text{ ms}$ CPU $1280{\times}720$ resize and host-to-device transfer.}
+\caption{Latency, tail latency ($P_{50}$ / $P_{95}$), and throughput on NVIDIA Quadro RTX~5000 ($384{\times}640$, batch size $1$, synchronized CUDA events after warm-up). Full $720\text{p}$ pipeline includes $9.27\text{ ms}$ CPU $1280{\times}720$ resize, normalization, and H2D transfer alongside GPU Box NMS and Normal-direction NMS.}
 \label{tab:latency}
 \footnotesize
-\setlength{\tabcolsep}{7pt}
-\begin{tabular}{@{}lcccc@{}}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Model & Configuration & Precision & Latency (ms) & Throughput (FPS) \\
+Model & Scope / Configuration & Precision & Mean (ms) & $P_{50}$ / $P_{95}$ (ms) & Throughput (FPS) \\
 \midrule
-TriLiteNet-Base ($2.35\text{M}$) & Model + mask decode (Eager) & FP32 & 13.09 & 76.4 \\
-TriLiteNet-Base ($2.35\text{M}$) & Model + mask decode (Inductor) & FP16 & 6.62 & 151.1 \\
-TriLiteNet-Base ($2.35\text{M}$) & Full $720\text{p}$ pipeline (Inductor) & FP16 & 15.89 & 62.9 \\
+TriLiteNet-Base ($2.35\text{M}$) & Model + mask decode (Eager) & FP32 & 13.09 & 12.76 / 15.86 & 76.4 \\
+TriLiteNet-Base ($2.35\text{M}$) & Model + mask decode (Inductor) & FP16 & 6.62 & -- / 8.09 & 151.1 \\
+TriLiteNet-Base ($2.35\text{M}$) & Full $720\text{p}$ pipeline (Inductor) & FP16 & 15.89 & -- / -- & 62.9 \\
 \midrule
-\ModelName{} ($2.37\text{M}$) & Model forward pass (excl.\ NMS) & FP32 & 13.73 & 72.8 \\
-\ModelName{} ($2.37\text{M}$) & Model + Normal-direction NMS (Eager) & FP32 & 14.62 & 68.4 \\
-\ModelName{} ($2.37\text{M}$) & Model + Normal-direction NMS (Inductor) & FP16 & \textbf{6.29} & \textbf{159.0} \\
-\ModelName{} ($2.37\text{M}$) & Full $720\text{p}$ pipeline (Inductor) & FP16 & \textbf{15.56} & \textbf{64.3} \\
+\ModelName{} ($2.37\text{M}$) & Model forward pass (excl.\ NMS) & FP32 & 13.73 & -- / -- & 72.8 \\
+\ModelName{} ($2.37\text{M}$) & Model + Normal-dir.\ NMS (Eager) & FP32 & 14.62 & 14.28 / 17.22 & 68.4 \\
+\ModelName{} ($2.37\text{M}$) & Model + Normal-dir.\ NMS (Inductor) & FP16 & \textbf{6.29} & -- / \textbf{8.69} & \textbf{159.0} \\
+\ModelName{} ($2.37\text{M}$) & Full $720\text{p}$ pipeline (Inductor) & FP16 & \textbf{15.56} & -- / -- & \textbf{64.3} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Qualitative Comparison and Localization Diagnostics}
+\subsection{Qualitative Comparison, Failure Modes, and Localization Diagnostics}
 \label{sec:qualitative}
 
 On highway double lines and dense urban scenes, \ModelName{} separated parallel lines alongside drivable-area boundaries and vehicle boxes, whereas \texttt{TriLiteNet-Base} ($8\text{ px}$) merged double markings and \texttt{PixelHead} ($2\text{ px}$) fractured dashed lines (Fig.~\ref{fig:qualitative}). Across $200$ audited validation frames (\ref{app:ablations}, Fig.~\ref{fig:gradcam}), \ModelName{} retained $\hat{C} \ge 0.25$ over $94.50\%$ of ground-truth lane pixels ($93.59\%$ in adverse Night/Rainy subsets) versus $59.43\%$ for \texttt{PixelHead}, while $84.0\%$ of false positives fell within $2\text{ px}$ of ground truth across $500$ audited frames (\ref{app:ablations}).
+
+To inspect failure conditions (Fig.~\ref{fig:failure_cases}), we audited the full $9{,}996$-frame validation set: $13.53\%$ of empty ground-truth frames ($n{=}473$) produced short curb-shadow false fragments averaging $30.1\text{ px/frame}$, and $11.09\%$ of lane-bearing frames ($n{=}9{,}523$) scored below $15\%$ IoU@2px under unlit night glare, wet windshield reflections, or faded crosswalk paint, where stride-2 confidence maps still showed faint responses just below $\tau{=}0.55$.
 
 \begin{figure}[!t]
     \centering
@@ -268,12 +277,19 @@ On highway double lines and dense urban scenes, \ModelName{} separated parallel 
     \label{fig:qualitative}
 \end{figure}
 
-\subsection{Generalization to CULane Polyline Detection}
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=0.96\linewidth]{figures/fig_failure_cases.pdf}
+    \caption{Representative failure regimes on BDD100K validation ($n{=}9{,}996$): curb-shadow false positives on empty-GT frames ($13.53\%$ of $n{=}473$, $30.1\text{ px/frame}$) and missed detections ($<15\%$ IoU@2px on $11.09\%$ of $n{=}9{,}523$) under unlit night glare, rainy reflections, or worn crosswalk paint, alongside underlying stride-2 confidence maps $\hat{C}$.}
+    \label{fig:failure_cases}
+\end{figure}
+
+\subsection{Cross-Dataset Transfer to CULane Polyline Detection}
 \label{sec:culane}
 
-To test whether the \HeadName{} transfers beyond BDD100K's all-marking annotations to structured highway and crowded urban ego-lanes, we evaluate on the official CULane benchmark ($34{,}680$ test frames across nine scenarios) under $384{\times}640$ crop-letterbox inputs ($130\text{ px}$ top crop plus $12\text{ px}$ top/bottom letterbox padding). In every CULane run, scalar confidence thresholds are calibrated once on CULane \texttt{val\_gt.txt} ($9{,}675$ frames) and frozen for \texttt{test.txt}. Under three-task co-training (\ModelName{}-Dual, $2.38\text{M}$ parameters, $16.14\text{ GFLOPs}$, $5{\times}3{,}500$-step mix of $50\%$ BDD100K, $25\%$ CULane, and $25\%$ auxiliary CurveLanes training frames with separate all-marking $C_{\text{all}}$ and ego-lane $C_{\text{ego}}$ channels), three-seed \ModelName{}-Dual achieved $69.64\pm0.16\%$ CULane Test F1, outperforming co-trained spline-decoded \texttt{TriLiteNet-2px-CoTrain} ($41.15\%$, $+28.49\text{ F1}$) and \texttt{PixelHead-Dual} ($35.72\%$) at identical training budget and resolution (Table~\ref{tab:app_culane_cat}). Replacing spline decoding with directional ridge tracking (\texttt{Normal-direction NMS + Track}) drove $+13.70$ F1 points over Strong spline fitting ($56.04\% \to 69.74\%$ on seed $42$), whereas toggling the optional $4\text{D}$ embedding changed F1 by at most $0.01$ points (Table~\ref{tab:culane_decoder}).
+Cross-dataset evaluation on the official CULane benchmark ($34{,}680$ test frames across nine scenarios) requires separating three supervision regimes: (i)~single-target \emph{cross-dataset fine-tuning} (\ModelName{}-1T, $0.76\text{M}$, $12.54\text{ GFLOPs}$), warm-started on BDD100K lane weights and fine-tuned on CULane \texttt{train\_gt}; (ii)~three-task \emph{multi-dataset co-training} (\ModelName{}-Dual, $2.38\text{M}$, $16.14\text{ GFLOPs}$, $3$ seeds), trained across a $5{\times}3{,}500$-step mix ($50\%$ BDD100K, $25\%$ CULane, $25\%$ CurveLanes) with separate all-marking ($C_{\text{all}}$) and ego-lane ($C_{\text{ego}}$) channels; and (iii)~unsupervised \emph{zero-shot evaluation} from BDD100K directly to CULane, which we do not claim here. Under the official CULane protocol, images undergo a $130\text{ px}$ top crop and $12\text{ px}$ top/bottom letterbox padding to $384{\times}640$; scalar confidence thresholds ($\tau{=}0.35$ for Normal-direction NMS tracking) are frozen on CULane \texttt{val\_gt.txt} ($9{,}675$ frames), and predicted polylines are rasterized at $30\text{ px}$ width and matched to ground truth via Hungarian assignment at $\text{IoU} \ge 0.50$.
 
-Isolating the lane branch in single-task \ModelName{}-1T ($0.76\text{M}$ parameters, $12.54\text{ GFLOPs}$, warm-started on BDD100K lane weights and fine-tuned solely on CULane \texttt{train\_gt}) reached $72.71\%$ CULane Test F1 ($89.23\%$ Normal, $70.37\%$ Crowd, $69.02\%$ Shadow, $64.33\%$ Curve, $67.57\%$ Night; Table~\ref{tab:app_culane_cat}), surpassing pixel-wise specialist SCNN~\cite{pan2018scnn} ($71.60\%$) at compact capacity. We explicitly note protocol boundaries for cross-benchmark comparison: three-task \ModelName{}-Dual trails single-task \ModelName{}-1T by $3.07$ F1 points because trunk capacity is shared across vehicle detection, drivable-area segmentation, and all-marking BDD100K lanes, and both variants operate on general perspective-view $384{\times}640$ inputs without ego-lane row/line anchor priors used by heavier single-task CULane specialists ($74.4\%$--$81.49\%$ F1 in Table~\ref{tab:app_culane_cat}).
+Under multi-dataset co-training (Table~\ref{tab:app_culane_cat}), three-seed \ModelName{}-Dual reached $69.64\pm0.16\%$ Test F1 versus $41.15\%$ ($+28.49\text{ F1}$) for spline-decoded \texttt{TriLiteNet-2px-CoTrain} and $35.72\%$ for \texttt{PixelHead-Dual} under identical training budget and resolution. Replacing Strong spline decoding with \texttt{Normal-direction NMS + Track} drove $+13.70$ F1 points ($56.04\% \to 69.74\%$ on seed $42$), whereas toggling the optional $4\text{D}$ embedding altered F1 by at most $0.01$ points (Table~\ref{tab:culane_decoder}). Under cross-dataset fine-tuning, single-task \ModelName{}-1T reached $72.71\%$ Test F1 ($89.23\%$ Normal, $70.37\%$ Crowd, $69.02\%$ Shadow, $64.33\%$ Curve, $67.57\%$ Night), exceeding dense pixel specialist SCNN~\cite{pan2018scnn} ($71.60\%$) at $0.76\text{M}$ parameters. Single-task \ModelName{}-1T outperforms three-task \ModelName{}-Dual by $3.07$ F1 points because multi-task trunk capacity is shared with vehicle detection, drivable-area segmentation, and all-marking BDD100K lanes, while heavier anchor-based CULane specialists ($74.4\%$--$81.49\%$ F1 in Table~\ref{tab:app_culane_cat}) use full-resolution ego-lane anchor priors.
 
 \begin{table}[!t]
 \centering
