@@ -6,7 +6,7 @@
 \label{sec:arch_overview}
 Given an input RGB frame $I \in \mathbb{R}^{3\times H\times W}$ ($H{\times}W = 384{\times}640$), \ModelName{} ($2.37\text{M}$ parameters, $16.42\text{ GFLOPs}$) performs single-class vehicle detection, drivable-area segmentation, and continuous lane reconstruction in one forward pass (Fig.~\ref{fig:unigeo_arch}). Stage suffixes $s_2, s_4, s_8$ denote spatial strides $s \in \{2, 4, 8\}$ ($H/2{\times}W/2$, $H/4{\times}W/4$, and $H/8{\times}W/8$). Following TriLiteNet~\cite{che2025trilitenet}, the trunk comprises a DepthwiseESP (ESPNetv2~\cite{mehta2019espnetv2}) Shared Encoder (\texttt{Stem} $\to$ \texttt{Stage~1} $\to$ \texttt{Stage~2}, $277.3\text{k}$ parameters), a Context-Aware Attention Module (CAAM) semantic neck (\texttt{s8\_seg}: $64\text{ ch}$, $H/8{\times}W/8$), a Drivable Area branch (\texttt{UpConv} to $H{\times}W$ with \texttt{AvgPool} image shortcuts $\texttt{img\_s4}$ and $\texttt{img\_s2}$), and a Vehicle Detection branch (Spatial Pyramid Pooling, SPP, with an FPN--PAN~\cite{liu2018panet} neck and a three-scale YOLO head across $H/8$--$H/32$).
 
-We replace the binary lane branch with a Lane Geometry branch containing a stride-2 \HeadName{} ($56.9\text{k}$ parameters, Fig.~\ref{fig:unigeo_head}) that fuses encoder skips $\texttt{feat\_s4}$ ($64\text{ ch}$) and $\texttt{feat\_s2}$ ($16\text{ ch}$), paired with vectorized GPU Normal-direction NMS and multi-width rendering in network pixel units ($w \in \{2.5, 6.0\}\text{ px}$, Fig.~\ref{fig:unigeo_field}c--f). For multi-dataset co-training across all-lane and ego-lane benchmarks, \ModelName{}-Dual ($67.6\text{k}$ head with unclipped linear offsets, $L_2$-normalized tangents, and single-conv skip fusion) adds an ego-lane confidence map $C_{\text{ego}}$ and a $4\text{D}$ instance embedding alongside $C_{\text{all}}$ (Table~\ref{tab:notation}).
+We replace the binary lane branch with a Lane Geometry branch containing a stride-2 \HeadName{} ($56.9\text{k}$ parameters, Fig.~\ref{fig:unigeo_head}) that fuses encoder skips $\texttt{feat\_s4}$ ($64\text{ ch}$) and $\texttt{feat\_s2}$ ($16\text{ ch}$), paired with vectorized GPU Normal-direction NMS and multi-width rendering in network pixel units ($w \in \{2.5, 6.0\}\text{ px}$, Fig.~\ref{fig:unigeo_field}c--f, Table~\ref{tab:notation}).
 
 \begin{figure}[!t]
     \centering
@@ -34,15 +34,11 @@ We replace the binary lane branch with a Lane Geometry branch containing a strid
 Symbol / Term & Category & Definition / Role \\
 \midrule
 $C,\, \mathbf{O},\, \mathbf{T}$ & Geometric Field & Centerline confidence ($1\text{ch}$), sub-pixel offset ($2\text{ch}$), double-angle tangent ($2\text{ch}$) at $s{=}2$ \\
-$C_{\text{all}},\, C_{\text{ego}}$ & Dual-Dataset Fields & All-marking confidence (BDD100K) and ego-lane confidence (CULane/CurveLanes) \\
 $w,\, \tau,\, \boldsymbol{\delta}_r$ & Inference Params & Rendering stroke width ($2.5$ or $6.0\text{ px}$), scalar threshold, rasterizer shift ($0.25, 0.25\text{ px}$) \\
 \midrule
-Geometric Lane Head & Proposed Module & Stride-2 skip fusion + conv predictor ($56.9\text{k}$ canonical; $67.6\text{k}$ Dual) \\
+Geometric Lane Head & Proposed Module & Stride-2 skip fusion + conv predictor ($56.9\text{k}$ parameters) \\
 PixelHead & Control Baseline & Same $2.37\text{M}$ trunk + $s_4,s_2$ skips with $2$-class pixel classification (Focal + Tversky) \\
 \ModelName{}-$S_1$ & Variant (BDD 1T Abl.) & Encoder + Semantic Neck + \HeadName{} ($0.745\text{M}$, $12.82\text{ GFLOPs}$) \\
-\ModelName{}-1T & Variant (CULane 1T) & CULane single-task specialist with $4\text{D}$ embedding ($0.76\text{M}$, $12.54\text{ GFLOPs}$) \\
-\ModelName{}-Dual & Variant (Co-Train) & Three-task \ModelName{} + ego-lane confidence $C_{\text{ego}}$ and $4\text{D}$ instance embedding ($2.38\text{M}$) \\
-\ModelName{}-Mixer / PAN-$C_2$ & Arch.\ Variants & Exploratory neck probes in \ref{app:ablations} ($2.45\text{M}$--$3.60\text{M}$) \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -56,7 +52,7 @@ Supervising thin road markings with binary masks binds localization accuracy to 
 \end{equation}
 illustrated in Fig.~\ref{fig:unigeo_field}a--b. Centerline confidence $C \in [0, 1]^{1\times (H/2)\times (W/2)}$ measures normalized proximity to lane curves, sub-pixel offset $\mathbf{O} \in \mathbb{R}^{2\times (H/2)\times (W/2)}$ predicts grid displacements $(\Delta x, \Delta y)$ from discrete cell centers to the nearest curve, and double-angle tangent $\mathbf{T} \in \mathbb{R}^{2\times (H/2)\times (W/2)}$ encodes local orientation as $(\cos 2\theta, \sin 2\theta)$, which is $180^\circ$-periodic ($\theta \equiv \theta + \pi$) so opposite traversal directions never cancel.
 
-\paragraph{Direct vector target generation.} We compute ground-truth $\{C, \mathbf{O}, \mathbf{T}\}$ directly from resampled vector polylines and cubic B\'ezier spans ($\Delta s = 0.25\text{ px}$) without intermediate binary rasterization. For each stride-$s$ lattice center $\mathbf{c} = s(j+0.5,\, i+0.5)$, nearest-neighbor search returns the closest curve point $\mathbf{p}_{\text{near}}$, normalized distance $d = \|\mathbf{p}_{\text{near}} - \mathbf{c}\|_2 / s$, and local curve angle $\theta$:
+\paragraph{Direct vector target generation} We compute ground-truth $\{C, \mathbf{O}, \mathbf{T}\}$ directly from resampled vector polylines and cubic B\'ezier spans ($\Delta s = 0.25\text{ px}$) without intermediate binary rasterization. For each stride-$s$ lattice center $\mathbf{c} = s(j+0.5,\, i+0.5)$, nearest-neighbor search returns the closest curve point $\mathbf{p}_{\text{near}}$, normalized distance $d = \|\mathbf{p}_{\text{near}} - \mathbf{c}\|_2 / s$, and local curve angle $\theta$:
 \begin{align}
     C(\mathbf{c}) &=
     \begin{cases}
@@ -82,25 +78,25 @@ with Gaussian spread $\sigma = 1.0$ and regression radius $r_{\text{reg}} = 2.0$
 \label{sec:decode}
 At inference, \ModelName{} decodes $\{C, \mathbf{O}, \mathbf{T}\}$ into lane centerlines and masks of target width $w$ in three steps (Fig.~\ref{fig:unigeo_field}c--f):
 
-\paragraph{Step 1: Confidence thresholding and normal recovery.} Stride-$s$ ($s{=}2$) cell centers $\mathbf{c}_g = (j+0.5,\, i+0.5)$ with $\hat{C}(\mathbf{c}_g) \ge \tau$ form candidate positions; scalar $\tau$ is the only confidence threshold tuned when switching width protocols. From $\hat{\mathbf{T}}(\mathbf{c}_g)$, decoding recovers tangent angle $\hat{\theta} = \tfrac{1}{2}\operatorname{atan2}(\hat{T}_y, \hat{T}_x)$, unit tangent $\hat{\mathbf{t}} = (\cos\hat{\theta}, \sin\hat{\theta})$, and unit normal $\mathbf{n} = (-\sin\hat{\theta}, \cos\hat{\theta})$.
+\paragraph{Step 1: Confidence thresholding and normal recovery} Stride-$s$ ($s{=}2$) cell centers $\mathbf{c}_g = (j+0.5,\, i+0.5)$ with $\hat{C}(\mathbf{c}_g) \ge \tau$ form candidate positions; scalar $\tau$ is the only confidence threshold tuned when switching width protocols. From $\hat{\mathbf{T}}(\mathbf{c}_g)$, decoding recovers tangent angle $\hat{\theta} = \tfrac{1}{2}\operatorname{atan2}(\hat{T}_y, \hat{T}_x)$, unit tangent $\hat{\mathbf{t}} = (\cos\hat{\theta}, \sin\hat{\theta})$, and unit normal $\mathbf{n} = (-\sin\hat{\theta}, \cos\hat{\theta})$.
 
-\paragraph{Step 2: Normal-direction NMS.} Isotropic $3{\times}3$ max-pooling suppresses consecutive points along a continuous lane ridge. Normal-direction NMS instead tests each candidate against bilinearly sampled confidence (\texttt{grid\_sample}) one cell outward along $\pm\mathbf{n}$:
+\paragraph{Step 2: Normal-direction NMS} Isotropic $3{\times}3$ max-pooling suppresses consecutive points along a continuous lane ridge. Normal-direction NMS instead tests each candidate against bilinearly sampled confidence (\texttt{grid\_sample}) one cell outward along $\pm\mathbf{n}$:
 \begin{equation}
     \mathcal{N}(\hat{C}, \mathbf{c}_g) = \mathbb{I}\!\left[\hat{C}(\mathbf{c}_g) \ge \tau \;\wedge\; \hat{C}(\mathbf{c}_g) \ge \max\!\big(\hat{C}(\mathbf{c}_g + \mathbf{n}),\, \hat{C}(\mathbf{c}_g - \mathbf{n})\big)\right].
     \label{eq:normal_nms}
 \end{equation}
 
-\paragraph{Step 3: Sub-pixel lifting and multi-width rendering.} Predicted offsets shift each retained ridge cell center $\mathbf{c}_g$ to continuous image coordinates:
+\paragraph{Step 3: Sub-pixel lifting and multi-width rendering} Predicted offsets shift each retained ridge cell center $\mathbf{c}_g$ to continuous image coordinates:
 \begin{equation}
     \hat{\mathbf{c}} = \big(\mathbf{c}_g + \hat{\mathbf{O}}(\mathbf{c}_g)\big)\cdot s + \boldsymbol{\delta}_r,
     \label{eq:subpixel_lift}
 \end{equation}
-where $\boldsymbol{\delta}_r = (0.25, 0.25)\text{ px}$ aligns rasterized mask rendering with BDD100K's downsampled annotations and we set $\boldsymbol{\delta}_r = 0$ for polyline tracking (\ref{app:math}). Retained points $\{(\hat{\mathbf{c}}_k, \hat{\mathbf{t}}_k)\}$ render any stroke width $w$ on GPU as the union of short segments of length $\ell = 1.5s$ evaluated at pixel centers $\mathbf{p} = (p_x{+}0.5,\, p_y{+}0.5)$:
+where $\boldsymbol{\delta}_r = (0.25, 0.25)\text{ px}$ aligns rasterized mask rendering with BDD100K's downsampled annotations (\ref{app:math}). Retained points $\{(\hat{\mathbf{c}}_k, \hat{\mathbf{t}}_k)\}$ render any stroke width $w$ on GPU as the union of short segments of length $\ell = 1.5s$ evaluated at pixel centers $\mathbf{p} = (p_x{+}0.5,\, p_y{+}0.5)$:
 \begin{equation}
     M_w = \left\{ \mathbf{p} \in \mathbb{R}^2 : \min_{k} \operatorname{dist}\!\left(\mathbf{p},\, \big[\hat{\mathbf{c}}_k - \tfrac{\ell}{2}\hat{\mathbf{t}}_k,\; \hat{\mathbf{c}}_k + \tfrac{\ell}{2}\hat{\mathbf{t}}_k\big]\right) \le \frac{w}{2} \right\}.
     \label{eq:render_width}
 \end{equation}
-Changing $w$ modifies only this GPU rendering step ($0.894\text{ ms}$ combined with Normal-direction NMS at $w{=}2.5\text{ px}$). For polyline benchmarks, a greedy tracker links retained points ($\boldsymbol{\delta}_r{=}0$) bottom-to-top along $\hat{\mathbf{t}}_k$ and optional $4\text{D}$ embeddings.
+Changing $w$ modifies only this GPU rendering step ($0.894\text{ ms}$ combined with Normal-direction NMS at $w{=}2.5\text{ px}$).
 
 \subsection{Multi-Task Optimization}
 \label{sec:loss}
@@ -114,7 +110,7 @@ where $\mathcal{L}_{\text{det}}$ sums three-scale CIoU box regression ($0.05$) a
     \mathcal{L}_{\text{lane}} = \mathcal{L}_{\text{conf}}(\hat{C}, C) + \lambda_o\mathcal{L}_{\text{offset}}(\hat{\mathbf{O}}, \mathbf{O}) + \lambda_t\mathcal{L}_{\text{tangent}}(\hat{\mathbf{T}}, \mathbf{T}),
     \label{eq:lane_loss}
 \end{equation}
-with $\lambda_o{=}1.0$ and $\lambda_t{=}0.5$. Here $\mathcal{L}_{\text{conf}}$ applies CenterNet-style soft-negative focal loss~\cite{zhou2019centernet,law2018cornernet,lin2017focal} ($\alpha{=}2, \beta{=}4$) over $C$, $\mathcal{L}_{\text{offset}}$ applies masked $\operatorname{SmoothL1}$ ($\beta_{\text{L1}}{=}0.1$) inside $d \le r_{\text{reg}}$, and $\mathcal{L}_{\text{tangent}}$ applies masked $L_1$ loss between $\tanh$ outputs $\hat{\mathbf{T}} \in [-1,1]^2$ and ground truth $\mathbf{T}$ (Table~\ref{tab:loss_summary}). In Dual and 1T variants, the head predicts unclipped offsets and $L_2$-normalized tangents alongside a pull-push cosine embedding loss ($\lambda_{\text{emb}}{=}0.25$); \ModelName{}-Dual supervises $C_{\text{all}}$ and $C_{\text{ego}}$ at $\lambda_{\text{lane}}{=}0.55$, whereas single-task \ModelName{}-1T sets $\lambda_{\text{lane}}{=}1.0$ with ego negative weight $0.35$.
+with $\lambda_o{=}1.0$ and $\lambda_t{=}0.5$. Here $\mathcal{L}_{\text{conf}}$ applies CenterNet-style soft-negative focal loss~\cite{zhou2019centernet,law2018cornernet,lin2017focal} ($\alpha{=}2, \beta{=}4$) over $C$, $\mathcal{L}_{\text{offset}}$ applies masked $\operatorname{SmoothL1}$ ($\beta_{\text{L1}}{=}0.1$) inside $d \le r_{\text{reg}}$, and $\mathcal{L}_{\text{tangent}}$ applies masked $L_1$ loss between $\tanh$ outputs $\hat{\mathbf{T}} \in [-1,1]^2$ and ground truth $\mathbf{T}$ (Table~\ref{tab:loss_summary}).
 
 \begin{table}[!t]
 \centering
@@ -128,7 +124,7 @@ Loss Term & Functional Form & Support Region & Weight / Parameters \\
 \midrule
 $\mathcal{L}_{\text{conf}}$ & Soft-negative focal loss & Unpadded stride-2 lattice & $1.0$ ($\alpha{=}2$, $\beta{=}4$) \\
 $\mathcal{L}_{\text{offset}}$ & $\operatorname{SmoothL1}$ regression & Unpadded band ($d \le 2.0$) & $\lambda_o{=}1.0$ ($\beta_{\text{L1}}{=}0.1$) \\
-$\mathcal{L}_{\text{tangent}}$ & Masked $L_1$ regression & Unpadded band ($d \le 2.0$) & $\lambda_t{=}0.5$ ($\tanh$ in canonical; $L_2$-norm in Dual/1T) \\
+$\mathcal{L}_{\text{tangent}}$ & Masked $L_1$ regression & Unpadded band ($d \le 2.0$) & $\lambda_t{=}0.5$ ($\tanh$ output $\in [-1, 1]^2$) \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -171,15 +171,10 @@ def sub(a, b): return pct(a) - pct(b)
 for v, k, val in [('2.37', 'UniGeoNet canonical total params /1e6', Mp('UniGeoNet canonical (sublane_s2_e1_samebudget)')),
                   ('2.372', 'UniGeoNet canonical total params /1e6', Mp('UniGeoNet canonical (sublane_s2_e1_samebudget)')),
                   ('16.42', 'canonical gflops_flopcounter_total (=runs/unigeo_v2/q1_latency_benchmark.json models[5].gflops 16.42)', Gf('UniGeoNet canonical (sublane_s2_e1_samebudget)')),
-                  ('2.38', 'UniGeoNet-Dual total params /1e6', Mp('UniGeoNet-Dual')),
                   ('0.745', 'UniGeoNet-S1 total params /1e6', Mp('UniGeoNet-S1')),
-                  ('0.743', 'UniGeoNet-S1 stride4 total params /1e6', Mp('UniGeoNet-S1 stride4')),
                   ('12.82', 'S1 gflops', Gf('UniGeoNet-S1')),
-                  ('0.76', 'UniGeoNet-1T total params /1e6', Mp('UniGeoNet-1T')),
-                  ('12.54', '1T gflops', Gf('UniGeoNet-1T')),
                   ('56.9', 'heads.lane params /1e3 (canonical)', PC['UniGeoNet canonical (sublane_s2_e1_samebudget)']['heads.lane'] / 1e3),
                   ('277.3', 'backbone params /1e3', CAN['backbone'] / 1e3),
-                  ('67.6', 'Dual heads.lane params /1e3', PC['UniGeoNet-Dual']['heads.lane'] / 1e3),
                   ('2.35', 'TriLiteNet-Base total params /1e6', Mp('TriLiteNet-Base')),
                   ('15.37', 'TriLiteNet-Base gflops', Gf('TriLiteNet-Base')),
                   ('16.41', 'PixelHead / LaneAF-MTL gflops (16.411 / 16.415)', Gf('PixelHead (seg2px_s2skips)')),
@@ -192,24 +187,13 @@ RS = csvrows(RSf)
 def RSv(i, key): return pct(float(RS[i][key]))
 def RSk(i, key): return f'{RSf} row {i} ({RS[i]["name"]}, split={RS[i]["split"]}) {key}'
 SRCE0 = lambda m, p: f'{E0f} [{m["model"]}] {p}'
-# --- Tier A
-claim('35.71', HRf, 'models[1].params_M', g(HR[1], 'params_M'), anchor=r'UniPercepNet-S.*retrained|35\.71')
-claim('43.38', HRf, 'UniPercepNet-S 384x640 gflops', HR[1]['gflops'])
-claim('166.27', HRf, 'UniPercepNet-S 736x1280 gflops', HR[2]['gflops'])
-claim('14.8', HRf, 'UniPercepNet-S 384x640 fp16_fps', HR[1]['fp16_fps'], anchor=r'FPS')
-claim('6.5', HRf, 'UniPercepNet-S 736x1280 fp16_fps', HR[2]['fp16_fps'], anchor=r'FPS')
-claim('25.21', UPf, '[0] vehicle/box_AP (384x640, split bdd100k_100k_val_9996)', pct(UP[0]['vehicle']['box_AP']), note='VAL 9,996 split (not locked test)')
-claim('45.45', UPf, '[0] vehicle/box_AP50', pct(UP[0]['vehicle']['box_AP50']), note='VAL 9,996 split')
-claim('9.89', UPf, '[0] bdd8/box_AP', pct(UP[0]['bdd8']['box_AP']), note='VAL 9,996 split')
-claim('35.57', UPf, '[1] vehicle/box_AP (736x1280)', pct(UP[1]['vehicle']['box_AP']), note='VAL 9,996 split')
-claim('63.51', UPf, '[1] vehicle/box_AP50', pct(UP[1]['vehicle']['box_AP50']), note='VAL 9,996 split')
-claim('15.43', UPf, '[1] bdd8/box_AP', pct(UP[1]['bdd8']['box_AP']), note='VAL 9,996 split')
-# Tier A literature (in Section 4 tab:bdd_main & Section 1.2 & Appendix)
+# Tier A literature (in Section 4 tab:bdd_main & Section 1.2)
 lit('35.4', 'UniPercepNet-S paper param count (related work)', files=['section1_2_intro_related.tex'])
 for v, w in [('7.90', 'YOLOP params'), ('12.83', 'HybridNets params'), ('32.90', 'YOLOPX params'), ('38.90', 'YOLOPv2 params'),
+             ('13.61', 'A-YOLOM(s) params'), ('81.1', 'A-YOLOM(s) AP50'), ('91.0', 'A-YOLOM(s) DA mIoU'), ('28.8', 'A-YOLOM(s) lane IoU'),
              ('76.5', 'YOLOP AP50 10k-val'), ('77.3', 'HybridNets AP50'), ('83.3', 'YOLOPX AP50'), ('83.4', 'YOLOPv2 AP50'),
              ('91.5', 'YOLOP DA mIoU'), ('90.5', 'HybridNets DA mIoU'), ('93.2', 'YOLOPX/YOLOPv2/RoadGraphFormer DA mIoU'),
-             ('26.2', 'YOLOP lane IoU(8px)'), ('31.6', 'HybridNets lane IoU'), ('27.2', 'YOLOPX lane IoU'), ('27.25', 'YOLOPv2 lane IoU'),
+             ('26.2', 'YOLOP lane IoU(2px val)'), ('31.6', 'HybridNets lane IoU(2px val)'), ('27.2', 'YOLOPX lane IoU(2px val)'), ('27.25', 'YOLOPv2 lane IoU(2px val)'),
              ('34.5', 'RoadGraphFormer paper lane IoU (8 px)'), ('189.29', 'RoadGraphFormer paper GFLOPs')]:
     lit(v, w, files=S4, anchor=r'ddagger|lit\.')
 claim('189.29', 'LITERATURE', 'RoadGraphFormer paper GFLOPs (lit. row)', 'n/a', status='LITERATURE', files=S4, anchor=r'lit\., 8 px',
@@ -371,7 +355,6 @@ claim('5.60', 'derived', '59.09 - 53.49 IoU@8px vs RGF', mean(LT_C8) - pct(RGF_L
 claim('3.11', 'derived', '31.04 - 27.93 IoU@2px vs PH-8ep-ext', mean(LT_C2) - mean(ph8x_c2), kind='derived')
 claim('22.22', 'derived', '59.09 - 36.87 IoU@8px vs PH-8ep-ext', mean(LT_C8) - mean(ph8x_c8), kind='derived')
 claim('6.67', 'derived', '63.93 - 57.26 Chamfer-F vs PH-8ep-ext', mean(LT_CF) - mean(ph8x_cf), kind='derived')
-claim('0.87', 'derived', '40.14 - 39.27 Det AP', mean(ph8_ap) - mean(T_AP), kind='derived')
 claim('13', 'derived', '30.91/2.372 params ratio (13.03)', HR[0]['params_M'] / Mp('UniGeoNet canonical (sublane_s2_e1_samebudget)'), anchor=r'13\{\\times\}', kind='derived')
 claim('11.5', 'derived', '189.27/16.42 GFLOPs ratio (11.53)', HR[0]['gflops'] / 16.42, kind='derived')
 claim('38', 'derived', '1-16.42/26.41 = 37.8%', 100 * (1 - 16.42 / 26.41), anchor=r'38\\%', kind='derived')
@@ -603,137 +586,9 @@ for lab, key in [('Shared Encoder', 'backbone'), ('CAAM Semantic Neck', 'neck_ca
         claim(fmt % BD[key][fld], LATf, f'sublane_mtl_breakdown.fp32.{key}.{fld}', BD[key][fld], files=['section6_appendix.tex'], anchor=lab)
     claim('%.1f' % (100 * BD[key]['mean_ms'] / tot), 'derived', f'{key} mean / sum(means) {tot:.3f}', 100 * BD[key]['mean_ms'] / tot, files=['section6_appendix.tex'], anchor=lab, kind='derived')
 
-# ===================================================================== cross-dataset (Tables cross_summary / cross_decoder / app_culane_cat)
-CTf = 'runs/unigeo_v2/sublane_dual{,_seed43,_seed44}_cross_test.json'
-cu = [pct(cl_all(d, 'F1')) for d in CT]; cv = [pct(d['curvelanes']['F1']) for d in CT]; tc = [pct(d['tusimple']['clip_acc']) for d in CT]; tf = [pct(d['tusimple']['fp_rate']) for d in CT]
-bd = [pct(r['full']['chamfer_def']['2px']) for r in D3]
-def sd2(xs): return '%.2f' % sd(xs)
-rows_cross = [
- (r'^TriLiteNet-2px-CoTrain \(CC\)', [('2.35', PCs, Mp('TriLiteNet-Base'), ''), ('41.96', 'runs/unigeo_v2/bdd_cotrain_eval.json', '[1] full/chamfer_def/2px', pct(COT[1]['full']['chamfer_def']['2px']), ''),
-   ('39.52', 'runs/unigeo_v2/trilitenet_cotrain_cross_test.json', 'culane.best_f1 (0.39525)', pct(CC['culane']['best_f1']), ''),
-   ('44.91', 'runs/unigeo_v2/trilitenet_cotrain_cross_test.json', 'curvelanes.F1', pct(CC['curvelanes']['F1']), ''), ('44.03', 'runs/unigeo_v2/trilitenet_cotrain_cross_test.json', 'tusimple.clip_acc', pct(CC['tusimple']['clip_acc']), ''),
-   ('86.57', 'runs/unigeo_v2/trilitenet_cotrain_cross_test.json', 'tusimple.fp_rate', pct(CC['tusimple']['fp_rate']), '')]),
- (r'^TriLiteNet-2px-CoTrain \(Strong\)', [('2.35', PCs, Mp('TriLiteNet-Base'), ''), ('41.96', 'runs/unigeo_v2/bdd_cotrain_eval.json', '[1] full/chamfer_def/2px', pct(COT[1]['full']['chamfer_def']['2px']), ''),
-   ('41.15', 'runs/unigeo_v2/trilitenet_cotrain_strong_culane_test.json', 'culane.best_f1', pct(CS_c['culane']['best_f1']), ''),
-   ('46.47', 'runs/unigeo_v2/trilitenet_cotrain_strong_curvelanes.json', 'curvelanes.F1', pct(CS_v['curvelanes']['F1']), ''),
-   ('59.29', 'runs/unigeo_v2/trilitenet_cotrain_strong_tusimple.json', 'tusimple.clip_acc', pct(CS_t['tusimple']['clip_acc']), ''), ('84.99', 'runs/unigeo_v2/trilitenet_cotrain_strong_tusimple.json', 'tusimple.fp_rate', pct(CS_t['tusimple']['fp_rate']), '')]),
- (r'^PixelHead-Dual \(Strong\+Emb', [('2.37', 'runs/results_summary.csv', 'abl_seg2px_dual_cotrain params 2.372', 2.372, ''), ('47.10', 'runs/abl/e0_seg2px_dual_cotrain.json', '[0] full/chamfer_def/2px', pct(CEP['full']['chamfer_def']['2px']), ''),
-   ('35.72', 'runs/abl/seg2px_dual_strong_culane_test.json', 'culane.best_f1', pct(PD_c['culane']['best_f1']), ''), ('41.74', 'runs/abl/seg2px_dual_strong_curvelanes.json', 'curvelanes.F1', pct(PD_v['curvelanes']['F1']), ''),
-   ('75.78', 'runs/abl/seg2px_dual_strong_tusimple.json', 'tusimple.clip_acc', pct(PD_t['tusimple']['clip_acc']), ''), ('99.41', 'runs/abl/seg2px_dual_strong_tusimple.json', 'tusimple.fp_rate', pct(PD_t['tusimple']['fp_rate']), '')]),
- (r'3-seed Mean \$\\pm\$ SD', [('2.38', PCs, Mp('UniGeoNet-Dual'), ''), ('57.62', D3f, 'mean full/chamfer_def/2px over 3 seeds', mean(bd), ''), (strip0(sd2(bd)), D3f, 'sample SD chamfer_def', sd(bd), ''),
-   ('69.64', CTf, 'mean culane.best_f1', mean(cu), ''), (strip0(sd2(cu)), CTf, 'sample SD culane F1', sd(cu), ''), ('64.83', CTf, 'mean curvelanes.F1', mean(cv), ''), (strip0(sd2(cv)), CTf, 'sample SD curvelanes F1', sd(cv), ''),
-   ('81.23', CTf, 'mean tusimple.clip_acc', mean(tc), ''), (strip0(sd2(tc)), CTf, 'sample SD clip_acc', sd(tc), ''), ('58.53', CTf, 'mean tusimple.fp_rate', mean(tf), ''), (strip0(sd2(tf)), CTf, 'sample SD fp', sd(tf), '')]),
- (r'1T \(CULane specialist', [('0.76', PCs, Mp('UniGeoNet-1T'), ''), ('72.71', 'runs/unigeo_v2/culane_1task_test.json', 'culane.best_f1', pct(C1T['culane']['best_f1']), '')]),
-]
-for anc, items in rows_cross:
-    for it in items:
-        if len(it) == 5: v, sf, rest, val, n = it
-        else: v, s_, val, n = it; sf, _, rest = s_.partition(' ')
-        claim(v, sf, rest, val, files=S4, anchor=anc, note=n)
-# cross text / global repeats
-for v, f, k, val in [('69.64', CTf, 'mean culane F1', mean(cu)), ('41.15', 'trilitenet_cotrain_strong_culane_test.json', 'best_f1', pct(CS_c['culane']['best_f1'])), ('64.83', CTf, 'mean curvelanes F1', mean(cv)),
-                     ('46.47', 'trilitenet_cotrain_strong_curvelanes.json', 'F1', pct(CS_v['curvelanes']['F1'])), ('81.23', CTf, 'mean clip_acc', mean(tc)), ('59.29', 'trilitenet_cotrain_strong_tusimple.json', 'clip_acc', pct(CS_t['tusimple']['clip_acc'])),
-                     ('84.99', 'trilitenet_cotrain_strong_tusimple.json', 'fp', pct(CS_t['tusimple']['fp_rate'])), ('58.53', CTf, 'mean fp', mean(tf)), ('41.96', 'bdd_cotrain_eval.json', '[1] chamfer_def', pct(COT[1]['full']['chamfer_def']['2px'])),
-                     ('57.62', D3f, 'mean chamfer_def', mean(bd)), ('72.71', 'culane_1task_test.json', 'best_f1', pct(C1T['culane']['best_f1']))]:
-    claim(v, f, k, val)
-claim('28.49', 'derived', 'mean dual F1 - 41.15', mean(cu) - pct(CS_c['culane']['best_f1']), kind='derived')
-claim('3.07', 'derived', '72.71 - 69.64', pct(C1T['culane']['best_f1']) - mean(cu), kind='derived')
-CDt = CD['culane_test']; CDv = CD['val_calibration']
-dec = [(r'^PixelHead-Dual & Strong spline', 'PixelHead-Dual (Strong seg, No Emb)', '0.25'), (r'^\\ModelName\{\}-Dual & Strong spline & Off', 'UniGeoNet-Dual (Strong seg, No Emb)', '0.45'),
-       (r'^\\ModelName\{\}-Dual & Strong spline & On', 'UniGeoNet-Dual (Strong seg + Emb)', '0.45'), (r'^\\ModelName\{\}-Dual & max3 NMS', 'UniGeoNet-Dual (max3 NMS + Track + Emb)', '0.35'),
-       (r'^\\ModelName\{\}-Dual & Normal-NMS \+ Track & Off', 'UniGeoNet-Dual (Normal-NMS + Track, No Emb)', '0.35')]
-for anc, name, thr in dec:
-    d = CDt[name]; claim(thr[:], CDf, f'val_calibration[{name}].thr', float(thr), files=S4, anchor=anc, status='MATCH' if abs(CDv[name]['thr'] - float(thr)) < 1e-9 else 'MISMATCH')
-    for v, k in [(r2(pct(d['P'])), 'P'), (r2(pct(d['R'])), 'R'), (r2(pct(d['F1'])), 'F1')]:
-        claim(v, CDf, f'culane_test[{name}].{k}', pct(d[k]), files=S4, anchor=anc)
-for v, k, val in [('75.64', 'P', pct(cl_all(CT[0], 'P'))), ('64.69', 'R', pct(cl_all(CT[0], 'R'))), ('69.74', 'F1', pct(cl_all(CT[0], 'F1')))]:
-    claim(v, 'runs/unigeo_v2/sublane_dual_cross_test.json', f'culane.results.0.35.all.{k} (seed 42)', val, files=S4, anchor=r'textbf\{Normal-NMS \+ Track|^\\textbf\{\\ModelName\{\}-Dual\}', occ=None)
-claim('0.35', CDf, 'val_calibration thr 0.35 (Normal-NMS + Track)', 0.35, status='MATCH', files=S4, anchor=r'Normal-NMS \+ Track.*textbf|max3 NMS')
-for v, f, k, val in [('56.04', CDf, 'culane_test F1_pct Strong', pct(CDt['UniGeoNet-Dual (Strong seg + Emb)']['F1'])), ('35.71', CDf, 'PixelHead-Dual no-emb F1', pct(CDt['PixelHead-Dual (Strong seg, No Emb)']['F1'])),
-                     ('35.72', 'runs/abl/seg2px_dual_strong_culane_test.json', 'best_f1 (with emb)', pct(PD_c['culane']['best_f1'])), ('68.77', CDf, 'max3 NMS+Track+Emb F1', pct(CDt['UniGeoNet-Dual (max3 NMS + Track + Emb)']['F1'])),
-                     ('69.73', CDf, 'Normal-NMS+Track no-emb F1', pct(CDt['UniGeoNet-Dual (Normal-NMS + Track, No Emb)']['F1'])), ('69.74', 'sublane_dual_cross_test.json', 'F1 seed42', pct(cl_all(CT[0], 'F1'))),
-                     ('62.94', CDf, 'max3 recall', pct(CDt['UniGeoNet-Dual (max3 NMS + Track + Emb)']['R'])), ('64.69', 'sublane_dual_cross_test.json', 'R seed42', pct(cl_all(CT[0], 'R')))]:
-    claim(v, f, k, val, files=['section4_experiments.tex'], anchor=r'Test F1|recall|Strong|Track|NMS')
-claim('12.73', 'derived', '68.77-56.04', pct(CDt['UniGeoNet-Dual (max3 NMS + Track + Emb)']['F1']) - pct(CDt['UniGeoNet-Dual (Strong seg + Emb)']['F1']), kind='derived')
-claim('0.01', 'derived', '|56.04-56.04|, |69.73-69.74| <= 0.01', 0.01, status='DERIVED_OK', anchor=r'at most', files=S4)
-claim('34680', 'runs/unigeo_v2/sublane_dual_cross_test.json', 'culane.num_images', CT[0]['culane']['num_images']); claim('2782', 'runs/unigeo_v2/sublane_dual_cross_test.json', 'tusimple.num_images', CT[0]['tusimple']['num_images'])
-claim('20000', 'runs/unigeo_v2/sublane_dual_cross_test.json', 'curvelanes.num_images', CT[0]['curvelanes']['num_images'], anchor=r'Valid|valid|CurveLanes')
-claim('9675', 'data/DATASETS.md (CULane val 9675; list/val_gt.txt)', 'CULane val frames', 9675, status='MATCH', note='from data/DATASETS.md; list file not re-counted')
-# CULane per category
-catkeys = [('Normal', 'test0_normal'), ('Crowd', 'test1_crowd'), ('Hlight', 'test2_hlight'), ('Shadow', 'test3_shadow'), ('NoLine', 'test4_noline'), ('Arrow', 'test5_arrow'), ('Curve', 'test6_curve'), ('Night', 'test8_night')]
+# ===================================================================== appendix (causal subpixel, stats, gradcam, error profile)
 AC = ['section6_appendix.tex']
-for anc, getter, src in [(r'^TriLiteNet-2px-CoTrain \(Strong\)', lambda c: pct(cl_cat(CS_c, c, '0.25')), 'runs/unigeo_v2/trilitenet_cotrain_strong_culane_test.json'),
-                         (r'^PixelHead-Dual', lambda c: pct(cl_cat(PD_c, c, '0.25')) if 'categories' in PD_c['culane']['results']['0.25'] else float('nan'), 'runs/abl/seg2px_dual_strong_culane_test.json'),
-                         (r'1T Specialist', lambda c: pct(cl_cat(C1T, c)), 'runs/unigeo_v2/culane_1task_test.json')]:
-    for nm, c in catkeys:
-        v = getter(c)
-        if v == v: claim('%.2f' % v, src, f'culane.results.thr.categories.{c}.F1', v, files=AC, anchor=anc)
-        else: WARN.append(f'no category data PixelHead {c}')
-for nm, c in catkeys:
-    xs = [pct(cl_cat(d, c)) for d in CT]
-    claim('%.2f' % mean(xs), CTf, f'mean categories.{c}.F1', mean(xs), files=AC, anchor=r'3 seeds')
-    claim('%.2f' % sd(xs), CTf, f'sample SD categories.{c}.F1', sd(xs), files=AC, anchor=r'3 seeds')
-claim('%.2f' % mean(cu), CTf, 'mean culane F1', mean(cu), files=AC, anchor=r'3 seeds'); claim('%.2f' % sd(cu), CTf, 'sample SD', sd(cu), files=AC, anchor=r'3 seeds')
-claim('65.63', CTf, 'mean categories.test6_curve.F1', mean([pct(cl_cat(d, 'test6_curve')) for d in CT]), files=AC, anchor=r'3 seeds')
-claim('64.33', 'culane_1task_test.json', 'curve F1', pct(cl_cat(C1T, 'test6_curve')), files=AC, anchor=r'1T Specialist')
-for v, w in [('71.60', 'SCNN CULane F1'), ('74.4', 'PINet'), ('75.09', 'LaneATT-R18 (paper)'), ('75.13', 'LaneATT-R18 (repo)'),
-             ('78.14', 'CondLane-R18'), ('79.58', 'CLRNet-R18'), ('79.73', 'CLRNet-R34'), ('81.12', 'CLRerNet-DLA34'), ('81.49', 'Polar R-CNN-DLA34')]:
-    lit(v, w + ' (literature, single-task CULane)', files=AC + ['section4_experiments.tex', 'section5_discussion.tex'], anchor=r'Literature single-task|CondLane|anchor-based|detectors')
-claim('27.74', CDf, 'culane_test[PixelHead-Dual (Strong seg, No Emb)].R (0.27735)', pct(CDt['PixelHead-Dual (Strong seg, No Emb)']['R']), files=S4, anchor=r'^PixelHead-Dual & Strong spline')
-
-# ===================================================================== appendix: extended ablation table
 AP = ['section6_appendix.tex']
-def rr(name): return res2(name)
-def tp(r, k): return pct(float(r[k]))
-E5t = test_last('runs/unigeo_v2/E5_lite_seed43/metrics.jsonl'); E2t = test_last('runs/unigeo_v2/E2_lite_2m5/metrics.jsonl')
-RDf = 'runs/unigeo_v2/results_dual.csv'; RD = csvrows(RDf)
-S1T = s1row('sublane_s1_sublane_tuned'); S4R = s1row('sublane_s1_abl_stride4')
-ext = [
- (r'^\\ModelName\{\}-\$S_1\$ \(Stride \$s\{=\}4\$\)', [('0.743', PCs, Mp('UniGeoNet-S1 stride4'), ''), ('20.75', 'runs/sublane/results.csv', 'sublane_s1_abl_stride4 test/lane/iou_2px', tp(S4R, 'test/lane/iou_2px'),
-     'UNTUNED default decode (thr 0.3, widths 1.5/5.0 from sublane_s1_sublane.yaml) - not same decode protocol as the stride-2 row'), ('47.66', 'runs/sublane/results.csv', 'sublane_s1_abl_stride4 test/lane/iou_8px', tp(S4R, 'test/lane/iou_8px'), 'UNTUNED default decode')]),
- (r'^\\ModelName\{\}-\$S_1\$ \(Stride \$s\{=\}2\$\)', [('0.745', PCs, Mp('UniGeoNet-S1'), ''), ('29.75', 'runs/sublane/results.csv', 'sublane_s1_sublane_tuned test/lane/iou_2px', tp(S1T, 'test/lane/iou_2px'), 'thr 0.5 widths 2.5/6.0 tuned decode'),
-     ('56.58', 'runs/sublane/results.csv', 'sublane_s1_sublane_tuned test/lane/iou_8px', tp(S1T, 'test/lane/iou_8px'),
-      'single-threshold 0.50 decode in section6_appendix.tex prose')]),
- (r'^Oracle upper bound', [('83.05', 'runs/sublane/S0_oracle_s4.json', 'iou/offset/2px/w1.5', pct(J('runs/sublane/S0_oracle_s4.json')['iou']['offset/2px/w1.5']), 'stride-4 oracle, 300 val frames'),
-     ('85.36', 'runs/sublane/S0_oracle_s2.json', 'iou/offset/2px/w1.5', pct(J('runs/sublane/S0_oracle_s2.json')['iou']['offset/2px/w1.5']), 'stride-2 oracle'),
-     ('90.59', 'runs/sublane/S0_oracle_s4.json', 'iou/offset/8px/w5', pct(J('runs/sublane/S0_oracle_s4.json')['iou']['offset/8px/w5']), ''),
-     ('91.84', 'runs/sublane/S0_oracle_s2.json', 'iou/offset/8px/w5', pct(J('runs/sublane/S0_oracle_s2.json')['iou']['offset/8px/w5']), '')]),
- (r'^\\ModelName\{\}-Dual \(5-ep Co-Train, s42\)', [('2.38', PCs, Mp('UniGeoNet-Dual'), ''), ('91.57', RDf, 'sublane_mtl_dual test/drivable/miou', tp(RD[0], 'test/drivable/miou'), 'seed 42, full locked test'),
-     ('38.21', RDf, 'sublane_mtl_dual test/det/box_AP', tp(RD[0], 'test/det/box_AP'), ''), ('27.49', RDf, 'sublane_mtl_dual test/lane/iou_2px', tp(RD[0], 'test/lane/iou_2px'), '')]),
- (r'PAN-\$C_2\$ \(Anchor-Free, 2-seed\)', [('2.45', PCs, 2.451, ''), ('92.10', 'runs/unigeo_v2/{E2_lite_2m5,E5_lite_seed43}/metrics.jsonl', 'mean test/drivable/miou of 2 seeds', mean([pct(E5t['test/drivable/miou']), pct(E2t['test/drivable/miou'])]), '5,000-frame test subset (test.max_samples=5000)'),
-     ('41.43', 'runs/unigeo_v2/{E2_lite_2m5,E5_lite_seed43}/metrics.jsonl', 'mean test/det/box_AP of 2 seeds', mean([pct(E5t['test/det/box_AP']), pct(E2t['test/det/box_AP'])]), '5,000-frame test subset'),
-     ('30.21', 'runs/unigeo_v2/{E2_lite_2m5,E5_lite_seed43}/metrics.jsonl', 'mean test/lane/iou_2px of 2 seeds', mean([pct(E5t['test/lane/iou_2px']), pct(E2t['test/lane/iou_2px'])]), '5,000-frame test subset')]),
- (r'^\\ModelName\{\}-Mixer \(Linear', [('3.60', 'runs/unigeo_v2/q1_latency_benchmark.json', 'models[7].params_M 3.603', 3.603, ''), ('92.10', 'runs/unigeo_v2/results.csv', 'unigeo_v2_p1_bdd test/drivable/miou', tp(rr('unigeo_v2_p1_bdd'), 'test/drivable/miou'), '5,000-frame subset'),
-     ('41.54', 'runs/unigeo_v2/results.csv', 'unigeo_v2_p1_bdd test/det/box_AP', tp(rr('unigeo_v2_p1_bdd'), 'test/det/box_AP'), '5,000-frame subset'), ('30.40', 'runs/unigeo_v2/results.csv', 'unigeo_v2_p1_bdd test/lane/iou_2px', tp(rr('unigeo_v2_p1_bdd'), 'test/lane/iou_2px'), '5,000-frame subset')]),
- (r'^\\ModelName\{\}-Mixer \(HiRes', [('3.60', 'runs/results.csv', 'params_M 3.603', 3.603, ''), ('91.93', 'runs/unigeo_v2/results.csv', 'unigeo_v2_448x768 test/drivable/miou', tp(rr('unigeo_v2_448x768'), 'test/drivable/miou'), '5,000-frame subset'),
-     ('43.73', 'runs/unigeo_v2/results.csv', 'unigeo_v2_448x768 test/det/box_AP', tp(rr('unigeo_v2_448x768'), 'test/det/box_AP'), '5,000-frame subset; 448x768 input'),
-     ('30.38', 'runs/unigeo_v2/results.csv', 'unigeo_v2_448x768 test/lane/iou_2px', tp(rr('unigeo_v2_448x768'), 'test/lane/iou_2px'), '5,000-frame subset')]),
- (r'^\\ModelName\{\}-DWConv', [('3.83', PCs, 3.827, 'results.csv params_M 3.8271'), ('92.11', 'runs/unigeo_v2/results.csv', 'unigeo_v2_e2_dwconv test/drivable/miou', tp(rr('unigeo_v2_e2_dwconv'), 'test/drivable/miou'), '5,000-frame subset'),
-     ('41.53', 'runs/unigeo_v2/results.csv', 'unigeo_v2_e2_dwconv test/det/box_AP', tp(rr('unigeo_v2_e2_dwconv'), 'test/det/box_AP'), ''), ('30.29', 'runs/unigeo_v2/results.csv', 'unigeo_v2_e2_dwconv test/lane/iou_2px', tp(rr('unigeo_v2_e2_dwconv'), 'test/lane/iou_2px'), '')]),
- (r'^\\textbf\{\\ModelName\{\} \(Canonical, 3-seed mean\)', [('2.37', PCs, Mp('UniGeoNet canonical (sublane_s2_e1_samebudget)'), ''), ('92.15', E1T, 'mean test/drivable/miou', mean(T_DA), 'FULL 19,997 locked test'),
-     ('39.27', E1T, 'mean test/det/box_AP', mean(T_AP), 'FULL 19,997 locked test - other rows in this table are on a 5,000-frame subset (compare with caution)'), ('30.97', E1T, 'mean test/lane/iou_2px', mean(T_L2), ''), ('58.82', E1T, 'mean test/lane/iou_8px', mean(T_L8), '')]),
-]
-for anc, items in ext:
-    for it in items:
-        if len(it) == 5: v, sf, rest, val, n = it
-        else:
-            v, s_, val, n = it; sf, _, rest = s_.partition(' ')
-            if isinstance(val, str): pass
-        if len(it) == 4 and not isinstance(val, (int, float)): pass
-        if '56.58' == v: claim(v, sf, rest, val, files=AP, anchor=r'single \$\\tau\{=\}0\.50', note=n)
-        else: claim(v, sf, rest, val, files=AP, anchor=anc, note=n)
-# text derived (kept from revised appendix prose)
-for v, f, k, val in [('30.40', 'results.csv', 'p1_bdd lane', tp(rr('unigeo_v2_p1_bdd'), 'test/lane/iou_2px')),
-                     ('30.21', 'E2/E5', 'lane 2-seed', mean([pct(E5t['test/lane/iou_2px']), pct(E2t['test/lane/iou_2px'])])),
-                     ('41.54', 'results.csv', 'p1_bdd det', tp(rr('unigeo_v2_p1_bdd'), 'test/det/box_AP')),
-                     ('41.43', 'E2/E5', 'det 2-seed', mean([pct(E5t['test/det/box_AP']), pct(E2t['test/det/box_AP'])]))]:
-    claim(v, f, k, val, files=AP, anchor=r'Det AP|Lane@2px')
-# lambda_det ablation
-RW = csvrows('runs/unigeo_v2/results_det_weight.csv'); RW = {r['name']: r for r in RW}
-claim('68.79', 'runs/sublane/S2_sublane/metrics.jsonl', 'test/det/box_AP50 (lambda_det=1, 3-ep control)', pct(S2sub_test['test/det/box_AP50']), files=AP)
-claim('69.47', 'runs/unigeo_v2/results_det_weight.csv', 'sublane_s2_detw4 test/det/box_AP50', tp(RW['sublane_s2_detw4'], 'test/det/box_AP50'), files=AP)
-claim('0.42', 'derived', '28.61-28.19', pct(S2sub_test['test/lane/iou_2px']) - tp(RW['sublane_s2_detw4'], 'test/lane/iou_2px'), files=AP, kind='derived', anchor=r'0\.42')
-claim('28.61', 'runs/sublane/S2_sublane/metrics.jsonl', 'test/lane/iou_2px', pct(S2sub_test['test/lane/iou_2px']), files=AP, anchor=r'lambda'); claim('28.19', 'runs/unigeo_v2/results_det_weight.csv', 'sublane_s2_detw4 test/lane/iou_2px', tp(RW['sublane_s2_detw4'], 'test/lane/iou_2px'), files=AP)
 # causal table
 def f2(x): return '%.2f' % x
 cz = [(r'^TriLiteNet-2px & Pixel seg', AUD[0], AUDf, None), (r'^PixelHead \(3 ep\) & Pixel seg', AUD[2], AUDf, None), (r'^LaneAF-MTL & HAF', AUD2[2], AUD2f, None),
@@ -759,8 +614,6 @@ claim('0.577', 'derived', '2/sqrt(12)', 2 / math.sqrt(12), files=AP, kind='deriv
 claim('0.8825', 'derived', 'exp(-0.125/1.0^2)', math.exp(-0.125), files=AP, kind='derived'); claim('0.0111', 'derived', 'exp(-4.5) (3 sigma, sigma=1)', math.exp(-4.5), files=AP, kind='derived')
 claim('31.23', CPf, 'delta_r_ablation.seed42.shift_025.iou2_pct', CP['delta_r_ablation']['seed42']['shift_025']['iou2_pct'], files=AP); claim('30.55', CPf, 'delta_r_ablation.seed42.shift_000.iou2_pct', CP['delta_r_ablation']['seed42']['shift_000']['iou2_pct'], files=AP)
 # ===================================================================== tab:app_val_full + paired stats table (p3_paired_sig_ext_and_3ep.json)
-claim('39.43', DVf, 'mean det_val box_AP', mean([pct(d['metrics']['det']['box_AP']) for d in DV]), files=AP)
-claim('68.49', DVf, 'mean det_val box_AP50', mean([pct(d['metrics']['det']['box_AP50']) for d in DV]), files=AP)
 for anc, vf, tf, pm, ufn in [
     (r'^TriLiteNet-Base \(8 px\)', E0f, LTf, 'TriLiteNet-base (8px-trained)', E0f),
     (r'^RoadGraphFormer \(8 px\)', RGE0f, LTf, 'RoadGraphFormer (8px)', RGE0f),
@@ -818,11 +671,6 @@ claim('19054', P3f, 'n_frames (lane-bearing)', P3['UniGeoNet-8ep-3seeds_vs_Pixel
 claim('11679', P3f, 'n_sessions (lane-bearing)', P3['UniGeoNet-8ep-3seeds_vs_PixelHead-3ep']['iou2']['n_sessions'])
 claim('16672', P3f, 'n_frames (doubleline)', P3['UniGeoNet-8ep-3seeds_vs_PixelHead-3ep']['doubleline_sep']['n_frames'], files=AP)
 claim('10656', P3f, 'n_sessions (doubleline)', P3['UniGeoNet-8ep-3seeds_vs_PixelHead-3ep']['doubleline_sep']['n_sessions'], files=AP)
-claim('0.0090', P3f, 'p_holm_boot (1/(2000+1)*18)', P3['UniGeoNet-8ep-3seeds_vs_PixelHead-3ep']['iou2']['p_holm_boot'])
-claim('9523', FRf, 'lane_bearing_val_frames (9996-473)', 9996 - FR['empty_gt']['n'], files=S4, anchor=r'lane-bearing')
-claim('473', FRf, 'empty_gt.n', FR['empty_gt']['n']); claim('13.53', FRf, 'empty_gt_fp_frame_pct', FR['empty_gt_fp_frame_pct']); claim('11.09', FRf, 'low_iou_lt15_frame_pct', FR['low_iou_lt15_frame_pct'])
-claim('30.1', FRf, 'empty_gt.avg_fp_px_per_frame', FR['empty_gt']['avg_fp_px_per_frame'])
-claim('15', FRf, 'low_iou_lt15 threshold', 15, status='MATCH', files=S4, anchor=r'below \$15')
 # gradcam audit
 claim('94.50', GCf, 'models.unigeo.pred_centerline_cov25_pct', GC['models']['unigeo']['pred_centerline_cov25_pct'])
 claim('93.59', GCf, 'models.unigeo.pred_adv_centerline_cov25_pct', GC['models']['unigeo']['pred_adv_centerline_cov25_pct'])
@@ -835,7 +683,7 @@ fp = lambda frac: 100 * (frac[0] + frac[1])
 E1err = json.loads(re.search(r'=== E1_SubLane_S2 ===\n(\{.*?\n\})', open(ROOT / 'runs/unigeo_v2/err_analysis_500.log').read(), re.S).group(1))
 claim('84.0', 'runs/unigeo_v2/err_analysis_500.log', 'E1_SubLane_S2 block thr 0.55', fp(E1err['fp_frac']), files=S4 + AP, anchor=r'84\.0')
 claim('80', 'runs/unigeo_v2/e4_err_thr045.json', 'fp_frac[0]+[1] thr0.45', fp(EP[0][1]['fp_frac']), files=AP, anchor=r'80\\%')
-claim('86.4', 'runs/unigeo_v2/err_analysis_500.log', 'E4_Dual thr 0.55', 86.4, files=AP, anchor=r'86\.4')
+claim('79.5', 'runs/unigeo_v2/err_analysis_500.log', 'E1_SubLane_S2 thr 0.45', 79.5, files=AP, anchor=r'79\.5')
 claim('500', 'runs/unigeo_v2/err_analysis_500.log', 'n_img', 500, files=AP + S4, anchor=r'500')
 # gradient cosine text
 GCM = 'runs/hyp_search/grad_conflict/grad_conflict_sublane_mtl.md'
@@ -866,18 +714,9 @@ hp('0.5', 'source/configs/unigeonet.yaml:30', 'loss.task_weights.lane=0.5', 0.5,
 hp('1.0', 'source/configs/unigeonet.yaml:37', 'offset_weight=1.0', 1.0, files=S3, anchor=r'lambda_o|\$1\.0\$ \(\$\\alpha|lambda_o\{=\}1')
 hp('0.5', 'source/configs/unigeonet.yaml:37', 'dir_weight=0.5', 0.5, files=S3, anchor=r'lambda_t')
 hp('0.1', 'source/losses/sublane_loss.py:63', 'smooth_l1_loss beta=0.1', 0.1, files=S3, anchor=r'beta_\{\\text\{L1\}\}')
-hp('0.55', 'source/configs/unigeonet_dual.yaml:27', 'loss.task_weights.lane=0.55 (Dual)', 0.55, files=S3, anchor=r'lambda_\{\\text\{lane\}\}\{=\}0\.55')
-hp('1.0', 'source/configs/unigeonet_1t.yaml:97', 'loss.task_weights.lane=1.0 (1T)', 1.0, files=S3, anchor=r'1T sets')
-hp('0.35', 'source/configs/unigeonet_1t.yaml:106', 'ego_neg_weight=0.35', 0.35, files=S3, anchor=r'ego negative')
-hp('0.25', 'source/configs/unigeonet_dual.yaml:35', 'embed_weight=0.25', 0.25, files=S3, anchor=r'lambda_\{\\text\{emb')
 hp('0.50', 'source/configs/unigeonet.yaml:26 + eval protocol', 'decode_thr=0.5 (raw tau for locked-test lock column)', 0.5, files=S4, anchor=r'tau\{=\}0\.50')
 hp('0.55', 'source/tools/eval_topology_metrics.py:142 / runs/abl/audit_point3_1d_sym.json thr', 'geo_thr=0.55 (fixed tau for 1D MAE / topology audit)', 0.55, files=S4, anchor=r'tau\{=\}0\.55')
 hp('0.40', 'runs/abl/audit_point3_1d_sym.json', '[0],[2] thr=0.4', 0.4, files=AP, anchor=r'Pixel seg')
-hp('0.50', 'source/configs/unigeonet_dual.yaml:46', 'train_sampler ratios [0.5,0.25,0.25]', 0.5, files=AP, anchor=r'0\.50:0\.25')
-hp('0.25', 'source/configs/unigeonet_dual.yaml:46', 'train_sampler ratios [0.5,0.25,0.25]', 0.25, files=AP, anchor=r'0\.50:0\.25')
-hp('50', 'source/configs/unigeonet_dual.yaml:46', 'train_sampler ratios [0.5,0.25,0.25]', 50, files=S4, anchor=r'co-training mix')
-hp('25', 'source/configs/unigeonet_dual.yaml:46', 'train_sampler ratios [0.5,0.25,0.25]', 25, files=S4, anchor=r'co-training mix')
-hp('130', 'source/configs/unigeonet_dual.yaml:80', 'crop_top: 130 (CULane)', 130, files=AP, anchor=r'top crop')
 hp('0.94', 'source/tools/eval_topology_metrics.py:100', 'ang_cos >= 0.94', 0.94, files=AP, anchor=r'cos')
 hp('2.5', 'source/tools/eval_topology_metrics.py:100', 'd_hit >= 2.5', 2.5, files=AP, anchor=r'Euclidean separation')
 hp('10.0', 'source/tools/eval_topology_metrics.py:100', 'd_hit <= 10.0 (pair definition; ray stage line 252 uses 10.5)', 10.0, files=AP, anchor=r'Euclidean separation', note='minor: code line 252 rejects pairs with dist_ab > 10.5 at the ray stage')
@@ -892,8 +731,6 @@ hp('1.0', 'source/tools/eval_protocol_e0.py:25', '_TAUS=(1.0,2.0,4.0) px at 360x
 manual('section4_experiments.tex', r'Legacy \$3\$-epoch controls', '3x3000 steps bs8, lr=1e-4', 'runs/sublane/S2_logs/queue.log; source/configs/unigeonet_3ep.yaml; abl_seg2px_s2skips.yaml', '3 epochs x 3000 steps bs8 (72,000 samples); lr 1e-4, no EMA', '72000 samples')
 manual('section4_experiments.tex', r'3 ep\) & 3 & 2\.35M', '3 ep (TriLiteNet-2px)', 'runs/sublane/S2_logs/queue.log', 'sublane_s2_seg2px 3x3000 bs8', '3 x 3000 x bs8')
 manual('section4_experiments.tex', r'reimpl\., 3 ep', '3 ep (LaneAF-MTL)', 'runs/abl/results.csv abl_laneaf_mtl epochs=3', 'source/configs/abl_laneaf_mtl.yaml', '3')
-manual('section4_experiments.tex', r'\$5\{\\times\}3\{,\}500\$-step', '5 x 3,500 steps', 'source/configs/sublane_mtl_dual.yaml:97-98', 'train.epochs=5, max_steps_per_epoch=3500', '5 x 3500')
-manual('section6_appendix.tex', r'5 \\times 3\{,\}500', '5 x 3,500', 'source/configs/sublane_mtl_dual.yaml', 'epochs 5, max_steps_per_epoch 3500', '5 x 3500')
 
 # ===================================================================== finalize (appended last)
 def finalize():

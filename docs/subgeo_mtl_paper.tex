@@ -32,14 +32,14 @@
     country={Vietnam}}
 
 \begin{abstract}
-Lightweight multi-task driving networks predict lanes as fixed binary masks, tying localization accuracy to training stroke width so one checkpoint cannot serve both thin ($2\text{ px}$) and thick ($8\text{ px}$) protocols. We introduce \ModelName{}, a $2.37\text{M}$-parameter three-task perception network (single-class vehicle detection, drivable-area segmentation, and lane localization) supervised directly by vector curve annotations. Its \HeadName{} regresses a continuous five-channel field encoding centerline confidence, sub-pixel offsets, and $180^\circ$-periodic tangents, enabling GPU Normal-direction non-maximum suppression (NMS) and width-parameterized rendering at $159.0\text{ FPS}$ ($16.42\text{ GFLOPs}$). On the $19{,}997$-frame BDD100K locked test set under frozen validation thresholds, three-seed \ModelName{} raised centerline Chamfer-F@2px to $63.93\%$ ($57.26\%$ for matched $8$-epoch \texttt{PixelHead-8ep}), calibrated $8\text{ px}$ IoU to $59.09\%$ ($49.08\%$ for the strongest released lightweight baseline), and $2\text{ px}$ IoU to $31.04\%$ ($27.93\%$ for \texttt{PixelHead-8ep}). In the $2{,}000$-frame parallel-line audit, it separated close double markings at $45.58\%$ versus $10.80\%$ for $8\text{ px}$ \texttt{TriLiteNet-Base}, while co-trained \ModelName{}-Dual ($2.38\text{M}$) reached $69.64\%$ CULane test F1.
+Lightweight multi-task driving networks predict lanes as fixed binary masks, tying localization accuracy to training stroke width so one checkpoint cannot serve both thin ($2\text{ px}$) and thick ($8\text{ px}$) protocols. We introduce \ModelName{}, a $2.37\text{M}$-parameter three-task perception network (single-class vehicle detection, drivable-area segmentation, and lane localization) supervised directly from vector curves. Its \HeadName{} regresses a continuous five-channel field encoding centerline confidence, sub-pixel offsets, and $180^\circ$-periodic tangents, enabling GPU Normal-direction non-maximum suppression (NMS) and width-parameterized rendering at $159.0\text{ FPS}$ FP16 ($16.42\text{ GFLOPs}$). Across the $19{,}997$-frame BDD100K locked test set under frozen validation thresholds, three-seed \ModelName{} raised centerline Chamfer-F@2px to $63.93\%$, calibrated $8\text{ px}$ IoU to $59.09\%$, and $2\text{ px}$ IoU to $31.04\%$, outperforming released lightweight baselines ($36.36\%$--$40.33\%$ Chamfer-F@2px) and $30.91\text{M}$-parameter RoadGraphFormer ($44.14\%$). Under unified $2\text{ px}$ skeletonized thickness in the $2{,}000$-frame parallel-line audit, \ModelName{} separated $43.48\%$ of close double markings versus $11.06\%$ for \texttt{TriLiteNet-Base} and preserved $24.23\%$ separation when rendered at matched $6\text{ px}$ width.
 \end{abstract}
 
 \begin{highlights}
 \item Vector-supervised continuous lane field replaces fixed-width binary masks (2.37M).
 \item One checkpoint serves both 2 px (31.04\%) and 8 px (59.09\%) protocols on BDD100K.
-\item GPU Normal-direction NMS separates 45.58\% double lines in 0.894 ms (159.0 FPS).
-\item Three-seed gains over matched 8-epoch pixel controls hold at Holm $p \le 0.0090$.
+\item Normal-direction NMS separates 43.48\% parallel lines under unified 2 px thickness.
+\item Vectorized GPU rendering adds 0.894 ms for 159.0 FPS FP16 throughput (16.42 GFLOPs).
 \end{highlights}
 
 \begin{keyword}
@@ -72,7 +72,7 @@ The authors declare that they have no known competing financial interests or per
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Data availability}
-BDD100K, CULane, CurveLanes, and TuSimple are publicly distributed autonomous-driving benchmarks. Per-image JSON annotations for the $19{,}997$ BDD100K locked-test frames used in this evaluation originate from the archived \texttt{bdd100k\_labels.zip} package hosted on the Berkeley BDD100K mirror (\url{http://128.32.162.150/bdd100k/}). Deduplication manifests (\texttt{bdd100k\_100k\_manifest.csv} and \texttt{bdd100k\_100k.lock.json}, excluding $29$ duplicate or cross-split frames and flagging $1{,}466$ BDD100K 10k-overlapping training frames across $667$ clips), training and evaluation scripts, configurations, and trained checkpoints are available at \url{https://github.com/xlinh2301/UniGeoNet}.
+BDD100K is a publicly distributed autonomous-driving benchmark. Per-image JSON annotations for the $19{,}997$ BDD100K locked-test frames used in this study originate from the archived 2018 \texttt{bdd100k\_labels.zip} release hosted on the official UC Berkeley BDD100K server (\url{http://bdd1.ist.berkeley.edu/bdd100k/}). Deduplication manifests (\texttt{bdd100k\_100k\_manifest.csv} and \texttt{bdd100k\_100k.lock.json}, excluding $29$ duplicate or cross-split frames and locking identical splits across all evaluated models), training and evaluation scripts, configurations, and trained checkpoints are available at \url{https://github.com/xlinh2301/UniGeoNet}.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 During the preparation of this work the authors used generative AI coding and editing assistants for script scaffolding, boilerplate formatting, and language polishing. After using these tools, the authors audited all generated scripts, verified every experimental output directly against archived logs, and take full responsibility for the content of the published article.
@@ -109,7 +109,7 @@ Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``HSCM-Lane: A ResNet-Based Encoder-De
 Q.-T. Ton, K.-G. Luu, T.-H. Vu, T.~Le, and T.-N. Vu, ``UniPercepNet-S: A Lightweight Dual-Task Framework with Attention Mechanisms for Real-Time Object Detection and Instance Segmentation,'' \emph{Data Technologies and Applications}, vol.~60, no.~2, pp.~367--391, 2026.
 
 \bibitem{ton2027roadgraphformer}
-Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``RoadGraphFormer: Lane-Specific Local Graph Refinement for Joint Drivable-Area and Lane-Line Segmentation,'' \emph{Applied Soft Computing}, vol.~204, p.~116499, 2027.
+Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``RoadGraphFormer: Lane-Specific Local Graph Refinement for Joint Drivable-Area and Lane-Line Segmentation,'' \emph{Applied Soft Computing}, vol.~204, p.~116499, 2027, doi: \texttt{10.1016/j.asoc.2026.116499}.
 
 \bibitem{xu2022rclane}
 S.~Xu, X.~Cai, B.~Zhao, L.~Zhang, H.~Xu, Y.~Fu, and X.~Xue, ``RCLane: Relay Chain Prediction for Lane Detection,'' in \emph{ECCV}, pp.~461--477, 2022.
@@ -182,12 +182,6 @@ C.~Steger, ``An Unbiased Detector of Curvilinear Structures,'' \emph{IEEE Trans.
 
 \bibitem{canny1986edge}
 J.~Canny, ``A Computational Approach to Edge Detection,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
-
-\bibitem{xu2020curvelanes}
-H.~Xu, S.~Wang, X.~Cai, W.~Zhang, X.~Liang, and Z.~Li, ``CurveLane-NAS: Unifying Lane-Sensitive Architecture Search and Adaptive Point Blending,'' in \emph{ECCV}, pp.~689--704, 2020.
-
-\bibitem{tusimple2017}
-TuSimple, ``TuSimple Lane Detection Benchmark Challenge,'' 2017.
 
 \bibitem{mehta2018espnet}
 S.~Mehta, M.~Rastegari, A.~Caspi, L.~Shapiro, and H.~Hajishirzi, ``ESPNet: Efficient Spatial Pyramid of Dilated Convolutions for Semantic Segmentation,'' in \emph{ECCV}, pp.~552--568, 2018.

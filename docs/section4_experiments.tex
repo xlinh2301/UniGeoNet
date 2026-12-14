@@ -2,12 +2,12 @@
 \section{Experiments}
 \label{sec:experiments}
 
-We evaluate \ModelName{} on the deduplicated BDD100K locked test set against published multi-task models and matched-budget pixel controls, ablate geometric components and topology metrics under fair thickness normalization, measure multi-width throughput, and test multi-dataset transfer across CULane, CurveLanes, and zero-shot TuSimple.
+We evaluate \ModelName{} on the deduplicated BDD100K locked test set against published multi-task models and matched-budget pixel controls, ablate geometric components and topology metrics under fair thickness normalization, and benchmark multi-width inference throughput.
 
 \subsection{Experimental Setup and Protocols}
 \label{sec:setup}
 
-All BDD100K runs used a SHA-256-locked deduplicated manifest (\texttt{bdd100k\_100k.lock.json}) that excluded $29$ duplicate or cross-split frames ($4$ exact SHA-256 duplicates, $21$ perceptual \texttt{dhash} near-duplicates, and $4$ evaluation-clip overlaps; $0$ corrupt images) and flagged $1{,}466$ training frames ($667$ clip IDs) overlapping the BDD100K 10k evaluation set. Because all evaluated models shared the resulting $69{,}978$ training, $9{,}996$ validation, and $19{,}997$ locked-test splits without filtering those flagged training frames, training and test exposure was identical across comparisons. Per-image JSON annotations for the $19{,}997$ test frames originated from \texttt{bdd100k\_labels.zip} hosted on the Berkeley BDD100K mirror (see Declarations).
+All BDD100K runs used a SHA-256-locked deduplicated manifest (\texttt{bdd100k\_100k.lock.json}) that excluded $29$ duplicate or cross-split frames ($4$ exact SHA-256 duplicates, $21$ perceptual \texttt{dhash} near-duplicates, and $4$ evaluation-clip overlaps; $0$ corrupt images) and flagged $1{,}466$ training frames ($667$ clip IDs) overlapping the BDD100K 10k evaluation set. Because all evaluated models shared the resulting $69{,}978$ training, $9{,}996$ validation, and $19{,}997$ locked-test splits without filtering those flagged training frames, training and test exposure was identical across comparisons. Per-image JSON annotations for the $19{,}997$ test frames originated from \texttt{bdd100k\_labels.zip} hosted on the official UC Berkeley BDD100K server (see Declarations).
 
 Every primary benchmark table reports \textbf{locked test ($19{,}997$ frames)} with scalar thresholds $(\tau_2, \tau_8)$ and morphological dilation radii frozen once on the first $2{,}000$ validation frames (Table~\ref{tab:protocols}); full-validation ($9{,}996$) and unseen-validation ($7{,}996$) metrics appear in \ref{app:val_protocol}. Table~\ref{tab:exp_setup} details the canonical $8$-epoch schedule ($8{\times}3{,}500 = 28{,}000$ steps at batch size $16$, $448{,}000$ sample updates, AdamW $\text{lr}{=}2{\times}10^{-4}$, exponential moving average [EMA] $0.999$). Legacy $3$-epoch controls trained for $3{\times}3{,}000$ steps at batch size $8$ ($72{,}000$ samples, $\text{lr}{=}10^{-4}$, no EMA); to isolate representation effects from training budget, we trained matched $8$-epoch controls (\texttt{PixelHead-8ep}, $3$ seeds, and \texttt{TriLiteNet-2px-8ep}, seed $42$) under identical $448{,}000$-sample hyperparameters ($\lambda_{\text{lane}}{=}0.5$). Both $3$-epoch and $8$-epoch \texttt{TriLiteNet-2px} variants used the plain \texttt{UpConvSegHead} on \texttt{s8\_seg} without encoder skips. Because \texttt{PixelHead-8ep} and \texttt{TriLiteNet-2px-8ep} used Focal + Tversky ($\alpha{=}0.9, \beta{=}0.1$) loss under higher learning rate and EMA, validation IoU at fixed $\tau{=}0.50$ peaked at epoch $1$ before foreground probabilities shifted below $0.20$; we therefore report both the standard $\tau \ge 0.20$ grid and an extended $\tau \ge 0.05$ calibration grid on locked test so threshold clipping never penalizes pixel controls. \ref{app:metrics} defines Chamfer-F@2px, Double-Line Separation, Connectivity, Fragmentation, and Duplicate Rate.
 
@@ -53,15 +53,15 @@ Output stride & $s = 2$ ($192 \times 320$ lattice) & Calibration split & First $
 \subsection{Locked-Test Comparison Against Lightweight Multi-Task Baselines}
 \label{sec:main_cmp}
 
-\ModelName{} outperformed released $8\text{ px}$ lightweight checkpoints and matched $2\text{ px}$ pixel controls across geometric lane metrics on the $19{,}997$-frame BDD100K locked test set (Table~\ref{tab:bdd_main}, Fig.~\ref{fig:public_bars}). We compare models across three tiers: Tier~A lists heavy ($>5\text{M}$) literature references on $10\text{k}$-val alongside our retrained $2$-task $8\text{ px}$-supervised RoadGraphFormer~\cite{ton2027roadgraphformer} ($30.91\text{M}$ params, $189.27\text{ GFLOPs}$); Tier~B re-evaluates released $8\text{ px}$ lightweight checkpoints; and Tier~C evaluates $2\text{ px}$-supervised pixel and affinity baselines trained for $3$ and $8$ epochs on the identical trunk and split. Extended validation and UniPercepNet-S~\cite{ton2026unipercepnet} object-detection comparisons appear in \ref{app:val_protocol}.
+\ModelName{} outperformed released $8\text{ px}$ lightweight checkpoints and matched $2\text{ px}$ pixel controls across geometric lane metrics on the $19{,}997$-frame BDD100K locked test set (Table~\ref{tab:bdd_main}, Fig.~\ref{fig:public_bars}). We compare models across three tiers: Tier~A lists heavy ($>5\text{M}$) literature references on $10\text{k}$-val alongside our retrained $2$-task $8\text{ px}$-supervised RoadGraphFormer~\cite{ton2027roadgraphformer} ($30.91\text{M}$ params, $189.27\text{ GFLOPs}$); Tier~B re-evaluates released $8\text{ px}$ lightweight checkpoints; and Tier~C evaluates $2\text{ px}$-supervised pixel and affinity baselines trained for $3$ and $8$ epochs on the identical trunk and split. Extended validation and balanced accuracy (\texttt{accbal}) comparisons appear in \ref{app:val_protocol}.
 
-Released $8\text{ px}$ checkpoints in Tier~B scored $21.87\%$--$22.74\%$ calibrated IoU@2px and $36.36\%$--$40.33\%$ Chamfer-F@2px on locked test. \ModelName{} ($2.37\text{M}$, $16.42\text{ GFLOPs}$) raised calibrated Chamfer-F@2px by $+23.60$ points over TwinLiteNet+-Large ($40.33\% \to 63.93\%$, $34.42\text{ GFLOPs}$) and raised calibrated IoU@8px by $+10.01$ points over TwinMixing-Large ($49.08\% \to 59.09\%$, $26.41\text{ GFLOPs}$) with $38\%$--$52\%$ fewer GFLOPs. Against $30.91\text{M}$-parameter RoadGraphFormer ($44.14\%$ Chamfer-F@2px, $53.49\%$ calibrated IoU@8px), \ModelName{} led by $+19.79$ Chamfer-F@2px points and $+5.60$ calibrated IoU@8px points at $13{\times}$ fewer parameters.
+Released $8\text{ px}$ checkpoints in Tier~B scored $21.87\%$--$22.74\%$ calibrated IoU@2px and $36.36\%$--$40.33\%$ Chamfer-F@2px on locked test. \ModelName{} ($2.37\text{M}$, $16.42\text{ GFLOPs}$) raised calibrated Chamfer-F@2px by $+23.60$ points over TwinLiteNet+-Large ($40.33\% \to 63.93\%$, $34.42\text{ GFLOPs}$) and raised calibrated IoU@8px by $+10.01$ points over TwinMixing-Large ($49.08\% \to 59.09\%$, $26.41\text{ GFLOPs}$) with $38\%$--$52\%$ fewer GFLOPs. Against $30.91\text{M}$-parameter RoadGraphFormer ($44.14\%$ Chamfer-F@2px, $53.49\%$ calibrated IoU@8px), \ModelName{} led by $+19.79$ Chamfer-F@2px points and $+5.60$ calibrated IoU@8px points at $13{\times}$ fewer parameters. Note that Tier~A literature detectors report $\text{AP}_{50}$ on the $10\text{k}$-val split over all vehicle classes ($76.5\%$--$83.4\%$), whereas Tier~B/C models report single-class COCO Vehicle $\text{AP}@[.5:.95]$ ($39.27\%$ for \ModelName{}, corresponding to $68.42\%\pm.02\%$ $\text{AP}_{50}$ on locked test).
 
-Under matched $8$-epoch, $448{,}000$-sample training (Tier~C), \ModelName{} outperformed every matched pixel and affinity baseline across all geometric lane metrics. Even when calibration searched down to $\tau{=}0.05$ to prevent grid clipping, three-seed \ModelName{} led three-seed \texttt{PixelHead-8ep} by $+3.11$ IoU@2px points ($31.04\%$ vs.\ $27.93\%$), $+22.22$ IoU@8px points ($59.09\%$ vs.\ $36.87\%$), and $+6.67$ Chamfer-F@2px points ($63.93\%$ vs.\ $57.26\%$), while trailing slightly in Vehicle Det AP ($39.27\%$ vs.\ $40.14\%$) and DA mIoU ($92.15\%$ vs.\ $92.29\%$). \ModelName{} also led the strongest $3$-epoch baseline (\texttt{PixelHead-3ep}: $29.07\%$ IoU@2px, $46.35\%$ IoU@8px, $55.66\%$ Chamfer-F@2px). Session-clustered bootstrap tests across $11{,}679$ driving sessions confirmed statistically significant gains over \texttt{PixelHead-8ep}, \texttt{PixelHead-3ep}, and \texttt{TriLiteNet-2px-8ep} on IoU@2px, IoU@8px, Chamfer-F@2px, and double-line separation (\ref{app:stats}, Table~\ref{tab:app_stats}; all Holm-adjusted $p_{\text{boot}} \le 0.0090$).
+Under matched $8$-epoch, $448{,}000$-sample training (Tier~C), \ModelName{} outperformed every matched pixel and affinity baseline across all geometric lane metrics. Even when calibration searched down to $\tau{=}0.05$ to prevent grid clipping, three-seed \ModelName{} led three-seed \texttt{PixelHead-8ep} by $+3.11$ IoU@2px points ($31.04\%$ vs.\ $27.93\%$), $+22.22$ IoU@8px points ($59.09\%$ vs.\ $36.87\%$), and $+6.67$ Chamfer-F@2px points ($63.93\%$ vs.\ $57.26\%$). \ModelName{} also outperformed the stronger $3$-epoch baseline (\texttt{PixelHead-3ep}: $29.07\%$ IoU@2px, $46.35\%$ IoU@8px, $55.66\%$ Chamfer-F@2px). Session-clustered bootstrap tests across $11{,}679$ driving sessions confirmed statistically significant gains over \texttt{PixelHead-8ep}, \texttt{PixelHead-3ep}, and \texttt{TriLiteNet-2px-8ep} on IoU@2px, IoU@8px, Chamfer-F@2px, and double-line separation (\ref{app:stats}, Table~\ref{tab:app_stats}; $p_{\text{Holm, boot}} < 0.01$ bounded by $2{,}000$-resample granularity, $p_{\text{Holm, }t} < 10^{-16}$).
 
 \begin{table}[!t]
 \centering
-\caption{Main benchmark on BDD100K locked test ($19{,}997$ frames, $384{\times}640$). Tier~A shows $>5\text{M}$ literature references on $10\text{k}$-val ($^\ddagger$) alongside retrained $8\text{ px}$-supervised RoadGraphFormer ($2$ tasks, no Det head); Tier~B re-evaluates released $8\text{ px}$ lightweight checkpoints; Tier~C compares $2\text{ px}$ controls trained on identical deduplicated splits. Lane metrics (\%): def ($\tau{=}0.50$ / default), cal (frozen on $2{,}000$ val; $^*$clipped at $\tau{=}0.20$ floor; \texttt{ext} allows $\tau \ge 0.05$); 3-seed entries show mean $\pm$ SD ($n{=}3$). Det AP50: $68.42{\pm}.02\%$ (\ModelName{}), $69.27{\pm}.31\%$ (\texttt{PixelHead-8ep}), $69.50\%$ (\texttt{TriLiteNet-2px-3ep}), $68.88\%$ (\texttt{TriLiteNet-2px-8ep}).}
+\caption{Main benchmark on BDD100K locked test ($19{,}997$ frames, $384{\times}640$). Tier~A shows $>5\text{M}$ literature references on $10\text{k}$-val ($^\ddagger$: $\text{AP}_{50}$ for detection; YOLOP/HybridNets/YOLOPX/YOLOPv2/A-YOLOM train on $8\text{ px}$ masks and evaluate val at $2\text{ px}$ GT, whereas RoadGraphFormer reports $8\text{ px}$ val lane IoU) alongside retrained $8\text{ px}$-supervised RoadGraphFormer ($2$ tasks, no Det head); Tier~B re-evaluates released $8\text{ px}$ lightweight checkpoints; Tier~C compares $2\text{ px}$ controls trained on identical deduplicated splits. Lane metrics (\%): def ($\tau{=}0.50$ / default), cal (frozen on $2{,}000$ val; $^*$clipped at $\tau{=}0.20$ floor; \texttt{ext} allows $\tau \ge 0.05$); 3-seed entries show mean $\pm$ SD ($n{=}3$). Det $\text{AP}_{50}$: $68.42{\pm}.02\%$ (\ModelName{}), $69.27{\pm}.31\%$ (\texttt{PixelHead-8ep}), $69.50\%$ (\texttt{TriLiteNet-2px-3ep}), $68.88\%$ (\texttt{TriLiteNet-2px-8ep}).}
 \label{tab:bdd_main}
 \footnotesize
 \setlength{\tabcolsep}{3.8pt}
@@ -71,11 +71,12 @@ Under matched $8$-epoch, $448{,}000$-sample training (Tier~C), \ModelName{} outp
 Model & Tasks & Params & GFLOPs & Det AP & DA mIoU & Lane@2px (def / cal) & Lane@8px (def / cal) & Chamfer-F@2px (cal) \\
 \midrule
 \multicolumn{9}{@{}l}{\textit{Tier A: Heavy ($>5\text{M}$) Literature References ($10\text{k}$-Val$^\ddagger$) and Retrained $8\text{ px}$ Reference}} \\
-YOLOP~\cite{wu2022yolop} & 3 & 7.90M & -- & 76.5$^\ddagger$ (AP50) & 91.5$^\ddagger$ & -- & 26.2$^\ddagger$ & -- \\
-HybridNets~\cite{vu2022hybridnets} & 3 & 12.83M & -- & 77.3$^\ddagger$ (AP50) & 90.5$^\ddagger$ & -- & 31.6$^\ddagger$ & -- \\
-YOLOPX~\cite{zhan2024yolopx} & 3 & 32.90M & -- & 83.3$^\ddagger$ (AP50) & 93.2$^\ddagger$ & -- & 27.2$^\ddagger$ & -- \\
-YOLOPv2~\cite{han2022yolopv2} & 3 & 38.90M & -- & 83.4$^\ddagger$ (AP50) & 93.2$^\ddagger$ & -- & 27.25$^\ddagger$ & -- \\
-RoadGraphFormer~\cite{ton2027roadgraphformer} (lit., 8 px) & 2 (D+L) & 30.91M & 189.29 & -- & 93.2$^\ddagger$ & -- & 34.5$^\ddagger$ & -- \\
+YOLOP~\cite{wu2022yolop} & 3 & 7.90M & -- & 76.5$^\ddagger$ (AP50) & 91.5$^\ddagger$ & 26.2$^\ddagger$ / -- & -- & -- \\
+HybridNets~\cite{vu2022hybridnets} & 3 & 12.83M & -- & 77.3$^\ddagger$ (AP50) & 90.5$^\ddagger$ & 31.6$^\ddagger$ / -- & -- & -- \\
+YOLOPX~\cite{zhan2024yolopx} & 3 & 32.90M & -- & 83.3$^\ddagger$ (AP50) & 93.2$^\ddagger$ & 27.2$^\ddagger$ / -- & -- & -- \\
+YOLOPv2~\cite{han2022yolopv2} & 3 & 38.90M & -- & 83.4$^\ddagger$ (AP50) & 93.2$^\ddagger$ & 27.25$^\ddagger$ / -- & -- & -- \\
+A-YOLOM(s)~\cite{wang2024ayolom} & 3 & 13.61M & -- & 81.1$^\ddagger$ (AP50) & 91.0$^\ddagger$ & 28.8$^\ddagger$ / -- & -- & -- \\
+RoadGraphFormer~\cite{ton2027roadgraphformer} (lit., 8 px) & 2 (D+L) & 30.91M & 189.29 & -- & 93.2$^\ddagger$ & -- & 34.5$^\ddagger$ / -- & -- \\
 RoadGraphFormer~\cite{ton2027roadgraphformer} (retrained, 8 px) & 2 (D+L) & 30.91M & 189.27 & -- & 92.24 & 25.95 / 26.04 & 46.84 / 53.49 & 44.14 \\
 \midrule
 \multicolumn{9}{@{}l}{\textit{Tier B: Released Public $8\text{ px}$ Checkpoints Re-Evaluated on Locked Test}} \\
@@ -165,9 +166,9 @@ Step & Configuration & GFLOPs & IoU@2px (def / cal) & cal IoU@8px & Chamfer-F@2p
     \label{fig:waterfall}
 \end{figure}
 
-Across the first $2{,}000$ locked test frames ($13{,}815$ ground-truth [GT] polylines, $92{,}332$ parallel rays, $134{,}033$ junction pixels), three-seed \ModelName{} achieved $45.58\pm0.42\%$ raw double-line separation ($70.87\%$ connectivity, $23.68\%$ fragmentation), compared with $27.52\pm0.59\%$ for \texttt{PixelHead-8ep}, $30.57\%$ for \texttt{PixelHead-3ep}, $32.61\%$ for \texttt{TriLiteNet-2px-8ep}, and $10.80\%$--$14.82\%$ for $8\text{ px}$ baselines (Tables~\ref{tab:topology}--\ref{tab:doubleline_fair}). Rendering the same \ModelName{} checkpoint at $w{=}6.0\text{ px}$ raised connectivity ($77.13\%$), halved fragmentation ($12.52\%$), and cut duplicate crossings ($2.89\%$), while dropping double-line separation to $24.23\%$ because wider strokes merged adjacent lanes. Suppressing lateral merging at $w{=}2.5\text{ px}$ introduced a trade-off: \ModelName{} recorded $9.75\%$ isolated duplicate rate (vs.\ $5.72\%$ for \texttt{PixelHead-3ep} and $1.08\%$--$2.74\%$ for $8\text{ px}$ models), whereas \texttt{PixelHead+clDice} attained the highest connectivity ($80.28\%$) and lowest fragmentation ($8.17\%$) at the cost of collapsing double-line separation ($6.57\%$).
+Across the first $2{,}000$ locked test frames ($13{,}815$ ground-truth [GT] polylines, $92{,}332$ parallel rays, $134{,}033$ junction pixels), three-seed \ModelName{} achieved $45.58\pm0.42\%$ raw double-line separation ($70.87\%$ connectivity, $23.68\%$ fragmentation), compared with $27.52\pm0.59\%$ for \texttt{PixelHead-8ep}, $30.57\%$ for \texttt{PixelHead-3ep}, $32.61\%$ for \texttt{TriLiteNet-2px-8ep}, and $10.80\%$--$14.82\%$ for $8\text{ px}$ baselines (Tables~\ref{tab:topology}--\ref{tab:doubleline_fair}). Because lateral boundaries remain unmerged at $w{=}2.5\text{ px}$, isolated wide markings show $9.75\%$ duplicate crossings ($7.44\%$ under \texttt{skel2}); shifting the same checkpoint to $w{=}6.0\text{ px}$ merges those edges to cut duplicate crossings to $2.89\%$, raise connectivity to $77.13\%$, and halve fragmentation ($12.52\%$) while retaining $24.23\%$ double-line separation (roughly double $8\text{ px}$ baselines). Conversely, \texttt{PixelHead+clDice} reached $80.28\%$ connectivity and $8.17\%$ fragmentation while merging parallel lines to $6.57\%$.
 
-To verify that thin-stroke separation gains were not artifacts of output mask thickness or ray tolerance, we normalized all models to a common $2\text{ px}$ skeletonized thickness (\texttt{skel2}) and swept pair spacing $d \in [2.5,10], [4,12], [6,16]\text{ px}$ and tangent alignment $|\cos\Delta\theta| \in \{0.90, 0.94, 0.97\}$ (Table~\ref{tab:doubleline_fair}). Under \texttt{skel2}, three-seed \ModelName{} maintained $43.48\pm0.48\%$ separation ($|\cos\Delta\theta|{\ge}0.94$, $d \in [2.5,10]$) and led \texttt{TriLiteNet-2px-8ep} ($32.35\%$) and \texttt{PixelHead-3ep} ($31.13\%$) across every distance and cosine cell.
+To verify that thin-stroke separation gains were not artifacts of output mask thickness or ray tolerance, we normalized all models to a common $2\text{ px}$ skeletonized thickness (\texttt{skel2}) and swept pair spacing $d \in [2.5,10], [4,12], [6,16]\text{ px}$ and tangent alignment $|\cos\Delta\theta| \in \{0.90, 0.94, 0.97\}$ (Table~\ref{tab:doubleline_fair}). Under \texttt{skel2}, three-seed \ModelName{} maintained $43.48\pm0.48\%$ separation ($|\cos\Delta\theta|{\ge}0.94$, $d \in [2.5,10]$) and led \texttt{TriLiteNet-2px-8ep} ($32.35\%$), \texttt{PixelHead-3ep} ($31.13\%$), and \texttt{TriLiteNet-Base} ($11.06\%$) across every distance and cosine cell.
 
 \begin{table}[!t]
 \centering
@@ -224,7 +225,7 @@ TriLiteNet-2px-8ep (s42) & 32.61 & 32.35 & 35.91 & 37.25 & 30.13 & 8.04 \\
 \subsection{Single-Checkpoint Width Flexibility and Inference Latency}
 \label{sec:width_latency}
 
-Sweeping decoding width $w \in [1.5, 8.0]\text{ px}$ and threshold $\tau$ on one trained \ModelName{} checkpoint peaked at $31.24\%$ on $2\text{ px}$ targets ($w{=}2.5$) and $58.23\%$ on $8\text{ px}$ targets ($w{=}6.0$) across $1{,}008$ validation frames, whereas fixed pixel classifiers remained bound to their training stroke width (Fig.~\ref{fig:width_adaptability}).
+Sweeping decoding width $w \in [1.5, 8.0]\text{ px}$ and threshold $\tau$ on one trained \ModelName{} checkpoint across the $1{,}008$-frame validation subset peaked at $31.24\%$ on $2\text{ px}$ targets ($w{=}2.5$) and $58.23\%$ on $8\text{ px}$ targets ($w{=}6.0$), whereas fixed pixel classifiers remained bound to their training stroke width (Fig.~\ref{fig:width_adaptability}).
 
 At batch size $1$ ($384{\times}640$) on an idle NVIDIA Quadro RTX~5000 ($200$ runs after $30$ warm-up passes), vectorized GPU Normal-direction NMS added $0.894\text{ ms}$ ($6.1\%$ of eager FP32 runtime at $w{=}2.5$), and static TorchInductor FP16 compilation cut peak inference VRAM from $75.0\text{ MB}$ to $19.6\text{ MB}$, reaching $159.0\text{ FPS}$ on GPU and $64.3\text{ FPS}$ end-to-end on $720\text{p}$ input (Table~\ref{tab:latency}; module breakdown in \ref{app:stats}).
 
@@ -250,70 +251,14 @@ TriLiteNet-Base ($2.35\text{M}$) & Full $720\text{p}$ pipeline (Inductor) & FP16
 \end{tabular}
 \end{table}
 
-\subsection{Multi-Dataset Transfer Across Ego-Lane Benchmarks}
-\label{sec:cross}
-
-We evaluated multi-dataset transfer under a matched $5{\times}3{,}500$-step co-training mix ($50\%$ BDD100K, $25\%$ cropped CULane, $25\%$ CurveLanes~\cite{xu2020curvelanes}), holding TuSimple~\cite{tusimple2017} out for zero-shot evaluation. Dual-channel models supervised BDD100K via $C_{\text{all}}$ and ego-lane datasets via $C_{\text{ego}}$, calibrating scalar confidence thresholds once on CULane \texttt{val\_gt.txt} ($9{,}675$ frames) and freezing them across CULane Test ($34{,}680$), CurveLanes Valid ($20{,}000$), and TuSimple ($2{,}782$; \ref{app:val_protocol}, Table~\ref{tab:cross_protocol}).
-
-Three-seed \ModelName{}-Dual ($2.38\text{M}$) reached $69.64\%$ CULane Test F1, $64.83\%$ CurveLanes Valid F1, and $81.23\%$ zero-shot TuSimple ClipAcc ($58.53\%$ FP), outperforming spline-decoded \texttt{TriLiteNet-2px-CoTrain} (Strong) by $+28.49$ CULane F1 points and raising BDD100K Chamfer-F@2px from $41.96\%$ to $57.62\%$ (Table~\ref{tab:cross_summary}). Three-task \ModelName{}-Dual trailed single-task \ModelName{}-1T ($72.71\%$) by $3.07$ F1 points on CULane and trailed anchor-based single-task CULane specialists ($74.4\%$--$81.49\%$; \ref{app:ablations}, Table~\ref{tab:app_culane_cat}); decoder ablations in Table~\ref{tab:cross_decoder} confirmed that directional ridge tracking drove these gains ($+12.73$ F1 over Strong spline decoding), whereas disabling the $4\text{D}$ embedding altered F1 by at most $0.01$ points.
-
-\begin{table}[!t]
-\centering
-\caption{Cross-dataset generalization under matched $2.35$--$2.38\text{M}$ three-task co-training ($5$ epochs) and single-task specialist reference. BDD Ch-F: BDD100K default Chamfer-F@2px (\%); per-category CULane results appear in \ref{app:ablations}.}
-\label{tab:cross_summary}
-\footnotesize
-\setlength{\tabcolsep}{5pt}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-Model & Params & BDD100K (Ch-F) & CULane (Test F1) & CurveLanes (Valid F1) & TuSimple (ClipAcc / FP) \\
-\midrule
-TriLiteNet-2px-CoTrain (CC) & 2.35M & 41.96 & 39.52 & 44.91 & 44.03 / 86.57 \\
-TriLiteNet-2px-CoTrain (Strong) & 2.35M & 41.96 & 41.15 & 46.47 & 59.29 / 84.99 \\
-PixelHead-Dual (Strong+Emb, abl.) & 2.37M & 47.10 & 35.72 & 41.74 & 75.78 / 99.41 \\
-\textbf{\ModelName{}-Dual (3-seed Mean $\pm$ SD)} & 2.38M & \textbf{57.62$\pm$.22} & \textbf{69.64$\pm$.16} & \textbf{64.83$\pm$.81} & \textbf{81.23$\pm$.37 / 58.53$\pm$.77} \\
-\ModelName{}-1T (CULane specialist, 1T) & 0.76M & -- & \textbf{72.71} & -- & -- \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{table}[!t]
-\centering
-\caption{Cross-dataset decoder and embedding disentanglement on CULane Test ($34{,}680$ frames, seed $42$, $\tau$ frozen on CULane Val $9{,}675$).}
-\label{tab:cross_decoder}
-\footnotesize
-\setlength{\tabcolsep}{6pt}
-\begin{tabular}{@{}llccccc@{}}
-\toprule
-Model & Decoder & 4D Emb. & Cal.\ $\tau$ & Test P (\%) & Test R (\%) & Test F1 (\%) \\
-\midrule
-PixelHead-Dual & Strong spline & Off & 0.25 & 50.13 & 27.74 & 35.71 \\
-\ModelName{}-Dual & Strong spline & Off & 0.45 & 63.24 & 50.30 & 56.04 \\
-\ModelName{}-Dual & Strong spline & On & 0.45 & 63.22 & 50.32 & 56.04 \\
-\ModelName{}-Dual & max3 NMS + Track & On & 0.35 & 75.79 & 62.94 & 68.77 \\
-\ModelName{}-Dual & Normal-NMS + Track & Off & 0.35 & 75.68 & 64.65 & 69.73 \\
-\textbf{\ModelName{}-Dual} & \textbf{Normal-NMS + Track} & \textbf{On} & \textbf{0.35} & \textbf{75.64} & \textbf{64.69} & \textbf{69.74} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Qualitative Audits and Failure Modes}
+\subsection{Qualitative Comparison and Localization Diagnostics}
 \label{sec:qualitative}
 
-On highway double lines and dense urban scenes, \ModelName{} separated parallel lines alongside drivable-area boundaries and vehicle boxes, whereas \texttt{TriLiteNet-Base} ($8\text{ px}$) merged double markings and \texttt{PixelHead} ($2\text{ px}$) fractured dashed lines (Fig.~\ref{fig:qualitative}). Across $200$ audited validation frames (\ref{app:ablations}, Figs.~\ref{fig:error_profile}--\ref{fig:gradcam}), \ModelName{} retained $\hat{C} \ge 0.25$ over $94.50\%$ of ground-truth lane pixels ($93.59\%$ in adverse Night/Rainy subsets) versus $59.43\%$ for \texttt{PixelHead}, while $84.0\%$ of false positives fell within $2\text{ px}$ of ground truth.
-
-Two main failure modes appeared on validation (Fig.~\ref{fig:failure_cases}): $13.53\%$ of empty-GT frames ($n{=}473$) yielded curb-shadow fragments ($30.1\text{ px/frame}$), and $11.09\%$ of lane-bearing frames ($n{=}9{,}523$) fell below $15\%$ IoU@2px under wet glare, unlit borders, or worn paint, where $\hat{C}$ still exhibited faint ridges below $\tau{=}0.55$.
+On highway double lines and dense urban scenes, \ModelName{} separated parallel lines alongside drivable-area boundaries and vehicle boxes, whereas \texttt{TriLiteNet-Base} ($8\text{ px}$) merged double markings and \texttt{PixelHead} ($2\text{ px}$) fractured dashed lines (Fig.~\ref{fig:qualitative}). Across $200$ audited validation frames (\ref{app:ablations}, Fig.~\ref{fig:gradcam}), \ModelName{} retained $\hat{C} \ge 0.25$ over $94.50\%$ of ground-truth lane pixels ($93.59\%$ in adverse Night/Rainy subsets) versus $59.43\%$ for \texttt{PixelHead}, while $84.0\%$ of false positives fell within $2\text{ px}$ of ground truth across $500$ audited frames (\ref{app:ablations}).
 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=0.98\linewidth]{figures/fig_qualitative_overlays.pdf}
     \caption{Qualitative multi-task predictions on Daytime Highway and Dense Multi-Lane scenes with zoomed insets: public TriLiteNet-Base ($8\text{ px}$) merges parallel markings and PixelHead ($2\text{ px}$ skips) fractures dashes, whereas \ModelName{} preserves separated centerlines.}
     \label{fig:qualitative}
-\end{figure}
-
-\begin{figure}[!t]
-    \centering
-    \includegraphics[width=0.98\linewidth]{figures/fig_failure_cases.pdf}
-    \caption{Failure-case overlays and internal diagnostics on BDD100K validation. Top: True Positives (green), False Positives (red), and Missed GT (amber). Bottom: stride-2 centerline confidence $\hat{C}$ and Grad-CAM maps revealing sub-threshold ridges on night and wet lanes.}
-    \label{fig:failure_cases}
 \end{figure}
