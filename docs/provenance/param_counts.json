@@ -1,0 +1,141 @@
+{
+ "UniGeoNet canonical (sublane_s2_e1_samebudget)": {
+  "total": 2371949,
+  "backbone": 277290,
+  "neck.0": 411282,
+  "neck.1": 1584384,
+  "heads.det": 6966,
+  "heads.drivable": 35142,
+  "heads.lane": 56885,
+  "gflops_flopcounter_total": 16.416935936
+ },
+ "UniGeoNet canonical (unigeonet.yaml)": {
+  "total": 2371949,
+  "backbone": 277290,
+  "neck.0": 411282,
+  "neck.1": 1584384,
+  "heads.det": 6966,
+  "heads.drivable": 35142,
+  "heads.lane": 56885,
+  "gflops_flopcounter_total": 16.416935936
+ },
+ "UniGeoNet-S1": {
+  "total": 745457,
+  "backbone": 277290,
+  "neck": 411282,
+  "heads.lane": 56885,
+  "gflops_flopcounter_total": 12.819931136
+ },
+ "UniGeoNet-S1 stride4": {
+  "total": 743393,
+  "backbone": 277290,
+  "neck": 411282,
+  "heads.lane": 54821,
+  "gflops_flopcounter_total": 11.902754816
+ },
+ "UniGeoNet-Dual": {
+  "total": 2382642,
+  "backbone": 277290,
+  "neck.0": 411282,
+  "neck.1": 1584384,
+  "heads.det": 6966,
+  "heads.drivable": 35142,
+  "heads.lane": 67578,
+  "gflops_flopcounter_total": 16.143650816
+ },
+ "UniGeoNet-1T": {
+  "total": 756133,
+  "backbone": 277290,
+  "neck": 411282,
+  "heads.lane": 67561,
+  "gflops_flopcounter_total": 12.544679936
+ },
+ "PixelHead (seg2px_s2skips)": {
+  "total": 2371898,
+  "backbone": 277290,
+  "neck.0": 411282,
+  "neck.1": 1584384,
+  "heads.det": 6966,
+  "heads.drivable": 35142,
+  "heads.lane": 56834,
+  "gflops_flopcounter_total": 16.411037696
+ },
+ "TriLiteNet-Base": {
+  "total": 2350206,
+  "backbone": 277290,
+  "neck.0": 411282,
+  "neck.1": 1584384,
+  "heads.det": 6966,
+  "heads.drivable": 35142,
+  "heads.lane": 35142,
+  "gflops_flopcounter_total": 15.369998336
+ },
+ "TriLiteNet-Small": {
+  "total": 592338,
+  "backbone": 68062,
+  "neck.0": 103282,
+  "neck.1": 398976,
+  "heads.det": 3510,
+  "heads.drivable": 9254,
+  "heads.lane": 9254,
+  "gflops_flopcounter_total": 3.89558272
+ },
+ "TriLiteNet-Nano": {
+  "total": 151413,
+  "backbone": 17265,
+  "neck.0": 26082,
+  "neck.1": 101184,
+  "heads.det": 1782,
+  "heads.drivable": 2550,
+  "heads.lane": 2550,
+  "gflops_flopcounter_total": 1.034427392
+ },
+ "TwinLiteNet+-Medium": {
+  "total": 478876,
+  "backbone": 424938,
+  "neck": 35346,
+  "heads.drivable": 9296,
+  "heads.lane": 9296,
+  "gflops_flopcounter_total": 8.896028672
+ },
+ "TwinLiteNet+-Large": {
+  "total": 1943911,
+  "backbone": 1742965,
+  "neck": 140242,
+  "heads.drivable": 30352,
+  "heads.lane": 30352,
+  "gflops_flopcounter_total": 34.41942016
+ },
+ "TwinMixing-Large": {
+  "total": 1501681,
+  "backbone": 1069391,
+  "neck": 265298,
+  "heads.drivable": 83496,
+  "heads.lane": 83496,
+  "gflops_flopcounter_total": 26.414375936
+ },
+ "HSCM-Lane-S": {
+  "total": 5168706,
+  "backbone": 2782784,
+  "neck": 2076032,
+  "heads.lane": 309890,
+  "gflops_flopcounter_total": 34.50863616
+ },
+ "LaneAF-MTL": {
+  "total": 2371932,
+  "backbone": 277290,
+  "neck.0": 411282,
+  "neck.1": 1584384,
+  "heads.det": 6966,
+  "heads.drivable": 35142,
+  "heads.lane": 56868,
+  "gflops_flopcounter_total": 16.414969856
+ },
+ "RoadGraphFormer": {
+  "total": 30913482,
+  "backbone": 24196288,
+  "heads.drivable": 3151874,
+  "heads.lane": 3565320,
+  "gflops_flopcounter_total": 182.42813952
+ }
+}

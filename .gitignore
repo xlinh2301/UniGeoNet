@@ -53,6 +53,8 @@ source/configs/*
 !source/configs/roadgraphformer_*.yaml
 !source/configs/unipercepnet_s.yaml
 !source/configs/unipercepnet_s_bdd10k.yaml
+!source/configs/rev/
+!source/configs/rev/*.yaml
 
 # Ignore legacy/helper scripts not part of UniGeoNet release
 source/models/backbones/unigeo_v2_backbone.py
@@ -83,6 +85,7 @@ source/texput.log
 docs/*.aux
 docs/*.log
 docs/*.out
+docs/*.spl
 docs/hypothesis_search.md
 docs/proposal_*
 docs/report_*

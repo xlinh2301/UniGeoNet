@@ -35,18 +35,19 @@ def style_ax(ax, grid_axis="x"):
 
 
 def plot_fig3_public_comparison():
-    """Clean Pareto Frontier (Chamfer-F@2px vs. GFLOPs) with Okabe-Ito #009E73 highlight."""
-    fig, ax = plt.subplots(figsize=(7.6, 3.85))
+    """Clean Pareto Frontier (Locked-Test Chamfer-F@2px vs. GFLOPs) with Okabe-Ito #009E73 highlight."""
+    fig, ax = plt.subplots(figsize=(7.8, 3.95))
 
-    # (label, gflops, params_M, chamfer_f_2px, color, marker, text_offset)
+    # (label, gflops, params_M, chamfer_f_2px_locked_test_cal, color, marker, text_offset)
     pts = [
-        ("TriLiteNet-Base (2.35M)", 15.37, 2.350, 36.67, "#7F7F7F", "D", (10, -12)),
-        ("TwinMixing-Large (1.50M)", 26.41, 1.502, 37.80, "#E69F00", "^", (-30, -19)),
-        ("LaneAF-MTL (2.37M, reimpl.)", 16.41, 2.372, 39.69, "#CC79A7", "P", (10, 6)),
-        ("TwinLiteNet+-Large (1.94M)", 34.42, 1.944, 40.34, "#D55E00", "v", (-125, 11)),
-        ("TriLiteNet-2px (2.35M)", 15.37, 2.350, 53.63, "#56B4E9", "o", (-40, -21)),
-        ("UniGeoNet-S1 (0.75M)", 12.82, 0.745, 62.62, "#0072B2", "s", (10, -10)),
-        ("UniGeoNet (2.37M, 16.4 GFLOPs, 64.9%)", 16.42, 2.372, 64.89, "#009E73", "*", (12, -5)),
+        ("TriLiteNet-Base (2.35M)", 15.37, 2.350, 36.36, "#7F7F7F", "D", (10, -11)),
+        ("TwinMixing-Large (1.50M)", 26.41, 1.502, 37.87, "#E69F00", "^", (-25, -18)),
+        ("LaneAF-MTL (2.37M, reimpl.)", 16.41, 2.372, 39.25, "#CC79A7", "P", (10, 5)),
+        ("TwinLiteNet+-Large (1.94M)", 34.42, 1.944, 40.33, "#D55E00", "v", (-125, 11)),
+        ("TriLiteNet-2px-8ep (2.35M)", 15.37, 2.350, 49.50, "#56B4E9", "o", (-32, -19)),
+        ("PixelHead-8ep (2.37M, cal)", 16.41, 2.372, 57.26, "#882255", "X", (-135, -3)),
+        ("UniGeoNet-S1 (0.75M)", 12.82, 0.745, 62.12, "#0072B2", "s", (10, -10)),
+        ("UniGeoNet (2.37M, 16.4 GFLOPs, 63.9%)", 16.42, 2.372, 63.93, "#009E73", "*", (12, -4)),
     ]
 
     for label, gf, pm, ch, col, mk, off in pts:
@@ -55,24 +56,24 @@ def plot_fig3_public_comparison():
         ax.scatter(gf, ch, c=col, marker=mk, s=ms, edgecolors="black", linewidths=0.85, zorder=5 if is_main else 4)
         ax.annotate(
             label, (gf, ch), xytext=off, textcoords="offset points",
-            fontsize=10.2 if is_main else 9.6, fontweight="bold" if is_main else "normal",
+            fontsize=10.0 if is_main else 9.3, fontweight="bold" if is_main else "normal",
             color="#006B4E" if is_main else col,
         )
 
     ax.set_xlim(9.5, 38.2)
-    ax.set_ylim(31.5, 70.0)
+    ax.set_ylim(31.5, 69.5)
     ax.annotate(
-        "Tier-A Heavy Ref. (off-scale):\nRoadGraphFormer (30.91M, 189.3 GFLOPs) -> 44.71% Ch-F",
-        xy=(37.9, 44.71),
-        xytext=(20.8, 52.8),
-        fontsize=8.3,
+        "Heavy Ref. (off-scale):\nRoadGraphFormer (30.91M, 189.3 GFLOPs) -> 44.14% Ch-F",
+        xy=(37.9, 44.14),
+        xytext=(19.8, 50.8),
+        fontsize=8.2,
         color="#444444",
         bbox=dict(boxstyle="round,pad=0.35", facecolor="#F7F7F7", edgecolor="#BBBBBB", linewidth=0.7),
         arrowprops=dict(arrowstyle="->", color="#666666", lw=1.0, shrinkA=2, shrinkB=2, connectionstyle="arc3,rad=-0.08"),
     )
     ax.set_xlabel("Compute at 384 x 640 (GFLOPs)")
-    ax.set_ylabel("Centerline Chamfer-F@2px (%) — Full Val")
-    ax.set_title("Centerline Accuracy vs. Compute Pareto Frontier on BDD100K")
+    ax.set_ylabel("Calibrated Chamfer-F@2px (%) — Locked Test")
+    ax.set_title("Centerline Accuracy vs. Compute on BDD100K Locked Test (19,997 Frames)")
     ax.grid(True, linestyle="--", alpha=0.35, linewidth=0.6)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)

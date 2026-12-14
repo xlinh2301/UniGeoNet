@@ -1,35 +1,14 @@
-\documentclass[11pt]{article}
-\usepackage[top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
-\usepackage{mathptmx}
+\documentclass[preprint,3p,times]{elsarticle}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{pifont}
 \usepackage{placeins}
-\usepackage{titlesec}
-\usepackage{fancyhdr}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 
-% Generic single-column engineering journal typography
-\raggedbottom
-\linespread{1.06}
-\setlength{\parindent}{1.2em}
-\setlength{\parskip}{2pt plus 1pt}
-\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
-\titleformat{\subsubsection}{\normalsize\itshape\bfseries}{\thesubsubsection}{0.5em}{}
-\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt plus 1pt}
-\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{4pt plus 1pt}
-\titlespacing*{\subsubsection}{0pt}{7pt plus 1pt minus 1pt}{3pt plus 1pt}
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize\textit{UniGeoNet: Continuous Geometric Lane Representation for Lightweight Multi-Task Driving Perception}}
-\fancyhead[R]{\footnotesize\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\journal{Engineering Applications of Artificial Intelligence}
 
 \newcommand{\ModelName}{UniGeoNet}
 \newcommand{\HeadName}{Geometric Lane Head}
@@ -37,36 +16,42 @@
 
 \begin{document}
 
-\begin{center}
-{\Large\bfseries \ModelName: Continuous Geometric Lane Representation for Lightweight Multi-Task Driving Perception \par}
-\vspace{8pt}
-{\normalsize Linh Xuan Nguyen, Tuong Le$^{*}$ \par}
-\vspace{3pt}
-{\small Faculty of Information Technology, HUTECH University, Ho Chi Minh City, Vietnam \par}
-{\small \texttt{nxlinh2301@gmail.com}, \texttt{lc.tuong@hutech.edu.vn} \par}
-\vspace{2pt}
-{\small $^{*}$Corresponding author: Tuong Le. Email: \texttt{lc.tuong@hutech.edu.vn}. \par}
-\vspace{10pt}
-\end{center}
+\begin{frontmatter}
 
-\noindent\rule{\textwidth}{0.6pt}\par
-\vspace{4pt}
-\begingroup\small
-\noindent\textbf{Abstract}\par\vspace{3pt}
-\noindent Lightweight multi-task driving networks predict lanes as fixed binary masks, which binds localization to the training stroke width so one checkpoint cannot serve both $2\text{ px}$ and $8\text{ px}$ protocols. We present \ModelName{}, a $2.37\text{M}$-parameter three-task network supervised directly by vector annotations to regress a continuous lane field (centerline confidence, sub-pixel offset, and $180^\circ$-periodic tangent) and render lanes at any width from one checkpoint via normal-direction suppression. On the deduplicated BDD100K validation set ($9{,}996$ frames, with scalar threshold calibration on the first $2{,}000$ validation frames), \ModelName{} raises default-threshold centerline Chamfer F-score from $40.1\%$ to $64.9\%$ ($40.3\%$ to $64.2\%$ calibrated) and calibrated $8\text{ px}$ lane IoU from $49.3\%$ to $59.4\%$ over the best released lightweight models. In the $1{,}000$-frame topology audit, it separates close double lines $4.3{\times}$ more often than $8\text{ px}$ TriLiteNet-Base ($47.7\%$ vs.\ $11.0\%$, and $2.9{\times}$ over TwinLiteNet+-Large). Controlled $3$-epoch ablations at matched $2.37\text{M}$ capacity show that $2\text{ px}$ supervision and encoder skips drive $2\text{ px}$ overlap gains, while the geometric field adds width flexibility and centerline continuity. Under multi-dataset co-training, dual-channel \ModelName{}-Dual ($2.38\text{M}$ parameters) reaches $69.6\%$ test F1 on CULane.\par
+\title{\ModelName: Continuous Geometric Lane Representation for Lightweight Multi-Task Driving Perception}
 
-\vspace{5pt}
-\noindent\textbf{Keywords:} Multi-task perception; lane detection; continuous geometric field; sub-pixel reconstruction; lightweight networks.\par
-\endgroup
-\vspace{2pt}
-\noindent\rule{\textwidth}{0.6pt}\par
-\vspace{8pt}
-\thispagestyle{plain}
+\author[1]{Linh Xuan Nguyen}
+\ead{nxlinh2301@gmail.com}
 
-\begin{figure}[!b]
+\author[1]{Tuong Le\corref{cor1}}
+\ead{lc.tuong@hutech.edu.vn}
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[1]{organization={Faculty of Information Technology, HUTECH University},
+    city={Ho Chi Minh City},
+    country={Vietnam}}
+
+\begin{abstract}
+Lightweight multi-task driving networks predict lanes as fixed binary masks, tying localization accuracy to training stroke width so one checkpoint cannot serve both thin ($2\text{ px}$) and thick ($8\text{ px}$) protocols. We introduce \ModelName{}, a $2.37\text{M}$-parameter three-task perception network (single-class vehicle detection, drivable-area segmentation, and lane localization) supervised directly by vector curve annotations. Its \HeadName{} regresses a continuous five-channel field encoding centerline confidence, sub-pixel offsets, and $180^\circ$-periodic tangents, enabling GPU Normal-direction non-maximum suppression (NMS) and width-parameterized rendering at $159.0\text{ FPS}$ ($16.42\text{ GFLOPs}$). On the $19{,}997$-frame BDD100K locked test set under frozen validation thresholds, three-seed \ModelName{} raised centerline Chamfer-F@2px to $63.93\%$ ($57.26\%$ for matched $8$-epoch \texttt{PixelHead-8ep}), calibrated $8\text{ px}$ IoU to $59.09\%$ ($49.08\%$ for the strongest released lightweight baseline), and $2\text{ px}$ IoU to $31.04\%$ ($27.93\%$ for \texttt{PixelHead-8ep}). In the $2{,}000$-frame parallel-line audit, it separated close double markings at $45.58\%$ versus $10.80\%$ for $8\text{ px}$ \texttt{TriLiteNet-Base}, while co-trained \ModelName{}-Dual ($2.38\text{M}$) reached $69.64\%$ CULane test F1.
+\end{abstract}
+
+\begin{highlights}
+\item Vector-supervised continuous lane field replaces fixed-width binary masks (2.37M).
+\item One checkpoint serves both 2 px (31.04\%) and 8 px (59.09\%) protocols on BDD100K.
+\item GPU Normal-direction NMS separates 45.58\% double lines in 0.894 ms (159.0 FPS).
+\item Three-seed gains over matched 8-epoch pixel controls hold at Holm $p \le 0.0090$.
+\end{highlights}
+
+\begin{keyword}
+Multi-task driving perception \sep Lane detection \sep Continuous geometric field \sep Sub-pixel reconstruction \sep Lightweight networks
+\end{keyword}
+
+\end{frontmatter}
+
+\begin{figure}[!t]
     \centering
     \includegraphics[width=0.96\linewidth]{figures/fig_teaser.pdf}
-    \caption{On a BDD100K scene with parallel double markings (a), released $8\text{ px}$ segmentation (TriLiteNet-Base, b) merges double stripes into one band, and retrained $2\text{ px}$ segmentation (TriLiteNet-2px, c) fragments them. From one trained checkpoint ($2.37\text{M}$ parameters, d), \ModelName{} separates double lines at $w{=}2.5\text{ px}$ (left) and matches $8\text{ px}$ mask thickness at $w{=}6.0\text{ px}$ (right).}
+    \caption{On a BDD100K scene with parallel double markings (a), released $8\text{ px}$ segmentation (\texttt{TriLiteNet-Base}, b) merges double stripes into one band, and retrained $2\text{ px}$ segmentation (\texttt{TriLiteNet-2px}, c) fragments them. From one trained checkpoint ($2.37\text{M}$ parameters, d), \ModelName{} separates double lines at $w{=}2.5\text{ px}$ (left) and matches $8\text{ px}$ mask thickness at $w{=}6.0\text{ px}$ (right).}
     \label{fig:teaser}
 \end{figure}
 
@@ -74,10 +59,25 @@
 \input{section3_method.tex}
 \input{section4_experiments.tex}
 \input{section5_discussion.tex}
-\input{section6_appendix.tex}
 
 \FloatBarrier
-\vspace{6pt}
+\section*{CRediT authorship contribution statement}
+\noindent\textbf{Linh Xuan Nguyen:} Conceptualization, Methodology, Visualization, Writing -- original draft.\\
+\noindent\textbf{Tuong Le:} Supervision, Validation, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data availability}
+BDD100K, CULane, CurveLanes, and TuSimple are publicly distributed autonomous-driving benchmarks. Per-image JSON annotations for the $19{,}997$ BDD100K locked-test frames used in this evaluation originate from the archived \texttt{bdd100k\_labels.zip} package hosted on the Berkeley BDD100K mirror (\url{http://128.32.162.150/bdd100k/}). Deduplication manifests (\texttt{bdd100k\_100k\_manifest.csv} and \texttt{bdd100k\_100k.lock.json}, excluding $29$ duplicate or cross-split frames and flagging $1{,}466$ BDD100K 10k-overlapping training frames across $667$ clips), training and evaluation scripts, configurations, and trained checkpoints are available at \url{https://github.com/xlinh2301/UniGeoNet}.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used generative AI coding and editing assistants for script scaffolding, boilerplate formatting, and language polishing. After using these tools, the authors audited all generated scripts, verified every experimental output directly against archived logs, and take full responsibility for the content of the published article.
+
+\FloatBarrier
 \begingroup\small
 \begin{thebibliography}{99}
 \setlength{\itemsep}{3pt plus 1pt}
@@ -100,16 +100,16 @@ Q.-H. Che, D.-P. Nguyen, M.-Q. Pham, and D.-K. Lam, ``TwinLiteNet: An Efficient 
 Q.-H. Che, D.-T. Le, M.-Q. Pham, V.-T. Nguyen, and D.-K. Lam, ``TwinLiteNet+: A Stronger Model for Real-Time Drivable Area and Lane Segmentation,'' \emph{Computers and Electrical Engineering}, vol.~128, p.~110694, 2025.
 
 \bibitem{do2026twinmixing}
-M.-K. Do, Q.-H. Che, D.-D. Phan, D.-K. Lam, and D.-L. Vu, ``TwinMixing: A Shuffle-Aware Feature Interaction Model for Multi-Task Segmentation,'' \emph{Results in Engineering}, vol.~30, p.~109982, 2026.
+M.-K. Do, Q.-H. Che, D.-D. Phan, D.-L. Vu, and D.-K. Lam, ``TwinMixing: A Shuffle-Aware Feature Interaction Model for Multi-Task Segmentation,'' \emph{Results in Engineering}, vol.~30, p.~109982, 2026.
 
 \bibitem{ton2026hscmlane}
-Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``HSCM-Lane: A ResNet-Based Encoder-Decoder Architecture with Multi-Level Shifted-Window Context Modeling for Pixel-Wise Lane Segmentation,'' \emph{PLOS ONE}, 2026.
+Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``HSCM-Lane: A ResNet-Based Encoder-Decoder Architecture with Multi-Level Shifted-Window Context Modeling for Pixel-Wise Lane Segmentation,'' \emph{PLOS ONE}, vol.~21, no.~10, p.~e0359959, 2026.
 
 \bibitem{ton2026unipercepnet}
 Q.-T. Ton, K.-G. Luu, T.-H. Vu, T.~Le, and T.-N. Vu, ``UniPercepNet-S: A Lightweight Dual-Task Framework with Attention Mechanisms for Real-Time Object Detection and Instance Segmentation,'' \emph{Data Technologies and Applications}, vol.~60, no.~2, pp.~367--391, 2026.
 
 \bibitem{ton2027roadgraphformer}
-Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``RoadGraphFormer: Lane-Specific Local Graph Refinement for Joint Drivable-Area and Lane-Line Segmentation,'' \emph{Applied Soft Computing}, vol.~204, Part~B, p.~116499, 2027.
+Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``RoadGraphFormer: Lane-Specific Local Graph Refinement for Joint Drivable-Area and Lane-Line Segmentation,'' \emph{Applied Soft Computing}, vol.~204, p.~116499, 2027.
 
 \bibitem{xu2022rclane}
 S.~Xu, X.~Cai, B.~Zhao, L.~Zhang, H.~Xu, Y.~Fu, and X.~Xue, ``RCLane: Relay Chain Prediction for Lane Detection,'' in \emph{ECCV}, pp.~461--477, 2022.
@@ -212,7 +212,52 @@ T.-Y. Lin, P.~Goyal, R.~Girshick, K.~He, and P.~Doll\'ar, ``Focal Loss for Dense
 
 \bibitem{salehi2017tversky}
 S.~S.~M. Salehi, D.~Erdogmus, and A.~Gholipour, ``Tversky Loss Function for Image Segmentation Using 3D Fully Convolutional Deep Networks,'' in \emph{MLMI}, pp.~379--387, 2017.
+
+\bibitem{batra2019orientation}
+A.~Batra, S.~Singh, G.~Pang, S.~Basu, C.~V. Jawahar, and M.~Paluri, ``Improved Road Connectivity by Joint Learning of Orientation and Segmentation,'' in \emph{CVPR}, pp.~10385--10393, 2019.
+
+\bibitem{he2020sat2graph}
+S.~He, F.~Bastani, S.~Jagwani, M.~Alizadeh, H.~Balakrishnan, S.~Chawla, M.~M. Elshrif, S.~Madden, and A.~Sadeghi, ``Sat2Graph: Road Graph Extraction Through Graph-Tensor Encoding,'' in \emph{ECCV}, pp.~51--67, 2020.
+
+\bibitem{nibali2018dsnt}
+A.~Nibali, Z.~He, S.~Morgan, and L.~Prendergast, ``Numerical Coordinate Regression with Convolutional Neural Networks,'' \emph{arXiv preprint arXiv:1801.07372}, 2018.
+
+\bibitem{yang2020csl}
+X.~Yang and J.~Yan, ``Arbitrary-Oriented Object Detection with Circular Smooth Label,'' in \emph{ECCV}, pp.~677--694, 2020.
+
+\bibitem{yu2023psc}
+Y.~Yu and F.~Da, ``Phase-Shifting Coder: Predicting Accurate Orientation in Oriented Object Detection,'' in \emph{CVPR}, pp.~13354--13363, 2023.
+
+\bibitem{zhou2019continuity}
+Y.~Zhou, C.~Barnes, J.~Lu, J.~Yang, and H.~Li, ``On the Continuity of Rotation Representations in Neural Networks,'' in \emph{CVPR}, pp.~5745--5753, 2019.
+
+\bibitem{li2022hdmapnet}
+Q.~Li, Y.~Wang, Y.~Wang, and H.~Zhao, ``HDMapNet: An Online HD Map Construction and Evaluation Framework,'' in \emph{ICRA}, pp.~4628--4634, 2022.
+
+\bibitem{liao2023maptr}
+B.~Liao, S.~Chen, X.~Wang, T.~Cheng, Q.~Zhang, W.~Liu, and C.~Huang, ``MapTR: Structured Modeling and Learning for Online Vectorized HD Map Construction,'' in \emph{ICLR}, 2023.
+
+\bibitem{li2023toponet}
+T.~Li, L.~Chen, H.~Wang, Y.~Li, J.~Yang, X.~Geng, S.~Jiang, Y.~Wang, H.~Xu, C.~Xu, J.~Yan, P.~Luo, and H.~Li, ``Graph-Based Topology Reasoning for Driving Scenes,'' \emph{arXiv preprint arXiv:2304.05277}, 2023.
+
+\bibitem{wang2023openlanev2}
+H.~Wang et~al., ``OpenLane-V2: A Topology Reasoning Benchmark for Unified 3D HD Mapping,'' in \emph{NeurIPS Datasets and Benchmarks Track}, vol.~36, pp.~18873--18884, 2023.
+
+\bibitem{honda2024clrernet}
+H.~Honda and Y.~Uchida, ``CLRerNet: Improving Confidence of Lane Detection With LaneIoU,'' in \emph{WACV}, pp.~1165--1174, 2024.
+
+\bibitem{qi2024clrkdnet}
+W.~Qi, G.~Zhao, F.~Ma, L.~Zheng, J.~Ma, and M.~Liu, ``CLRKDNet: Speeding Up Lane Detection With Knowledge Distillation,'' in \emph{IEEE ITSC}, pp.~679--686, 2024.
+
+\bibitem{wang2025polarrcnn}
+S.~Wang, J.~Liu, X.~Cao, Z.~Song, and K.~Sun, ``Polar R-CNN: End-to-End Lane Detection With Fewer Anchors,'' \emph{IEEE Trans. Intell. Transp. Syst.}, vol.~26, no.~9, pp.~13967--13979, 2025.
+
+\bibitem{wang2024ayolom}
+J.~Wang, Q.~M.~J. Wu, and N.~Zhang, ``You Only Look Once for Real-Time and Generic Multi-Task,'' \emph{IEEE Trans. Veh. Technol.}, vol.~73, no.~9, pp.~12625--12637, 2024.
 \end{thebibliography}
 \endgroup
+
+\FloatBarrier
+\input{section6_appendix.tex}
 
 \end{document}

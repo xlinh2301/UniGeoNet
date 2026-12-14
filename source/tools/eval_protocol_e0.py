@@ -3,7 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import copy
+import datetime as _dt
 import json
+import shlex
+import subprocess
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -60,9 +65,16 @@ def _eval_model(
     max_val: int | None = None,
     pool: ProcessPoolExecutor | None = None,
     batch_size: int = 12,
+    split: str = "val",
+    frozen: dict[str, Any] | None = None,
+    num_workers: int = 4,
+    n_imgs: int | None = None,
+    min_seg_thr: float = 0.20,
 ) -> dict[str, Any]:
+    """``split="test"`` / ``frozen`` (best2/best8 taken from a val calibration JSON) are revision-protocol
+    additions; with defaults (split="val", frozen=None) behaviour is unchanged."""
     overrides = [
-        "dataset.num_workers=4",
+        f"dataset.num_workers={num_workers}",
         "dataset.val.params.lane_mask8=true",
         "dataset.val.params.lane_thickness=2",
     ]
@@ -82,7 +94,16 @@ def _eval_model(
     if is_geo and hasattr(model, "heads") and "lane" in model.heads and hasattr(model.heads["lane"], "decode_on_eval"):
         model.heads["lane"].decode_on_eval = False
 
-    dl = build_dataloader(cfg.dataset, split="val", expected_tasks=("lane",), batch_size_override=batch_size)
+    if split == "test":
+        # Re-use the exact val dataset params (lane_mask8, thickness, sublane, tasks) on the locked test split.
+        cfg.dataset.test = copy.deepcopy(cfg.dataset.val)
+        cfg.dataset.test.params["split"] = "test"
+        cfg.dataset.test.params["max_samples"] = n_imgs
+    elif n_imgs is not None:
+        cfg.dataset.val.params["max_samples"] = n_imgs
+    dl = build_dataloader(cfg.dataset, split=split, expected_tasks=("lane",), batch_size_override=batch_size)
+    # Calibration frames are the first n_calib *val* frames; on test every frame is unseen.
+    n_calib_eff = n_calib if split == "val" else 0
 
     if is_geo:
         thrs = [0.30, 0.35, 0.40, 0.45, 0.50, 0.55]
@@ -92,7 +113,7 @@ def _eval_model(
         cands_8 = [(t, w) for t in thrs for w in w8_cands]
         def2, def8 = (0.50, 2.5), (0.50, 6.0)
     else:
-        thrs = [0.20, 0.30, 0.40, 0.50, 0.60, 0.70]
+        thrs = [t for t in [0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70] if t >= min_seg_thr - 1e-9]
         cands_2 = [(t, d) for t in thrs for d in [0, 1]]
         cands_8 = [(t, d) for t in thrs for d in [0, 1, 2, 3]]
         def2, def8 = (0.50, 0), (0.50, 0)
@@ -102,7 +123,7 @@ def _eval_model(
 
     seen = 0
     with torch.no_grad():
-        for b in dl:
+        for b in (dl if frozen is None else []):
             imgs = b.images.cuda()
             with torch.amp.autocast("cuda", dtype=torch.float16):
                 out = model(imgs)["lane"]
@@ -161,8 +182,12 @@ def _eval_model(
             if seen >= n_calib:
                 break
 
-    best2 = max(acc2_cal, key=lambda k: acc2_cal[k][0] / max(1, sum(acc2_cal[k])))
-    best8 = max(acc8_cal, key=lambda k: acc8_cal[k][0] / max(1, sum(acc8_cal[k])))
+    if frozen is not None:
+        best2 = (float(frozen["best2"][0]), type(cands_2[0][1])(frozen["best2"][1]))
+        best8 = (float(frozen["best8"][0]), type(cands_8[0][1])(frozen["best8"][1]))
+    else:
+        best2 = max(acc2_cal, key=lambda k: acc2_cal[k][0] / max(1, sum(acc2_cal[k])))
+        best8 = max(acc8_cal, key=lambda k: acc8_cal[k][0] / max(1, sum(acc8_cal[k])))
 
     metrics_split = {}
     for split_name in ("unseen", "full", "night", "rainy"):
@@ -171,7 +196,7 @@ def _eval_model(
             "def8": [0, 0, 0], "cal8": [0, 0, 0],
             "chamfer_def": {t: [0, 0, 0, 0] for t in _TAUS},
             "chamfer_cal": {t: [0, 0, 0, 0] for t in _TAUS},
-            "n": 0,
+            "n": 0, "npix": 0,
         }
 
     samples_meta = getattr(dl.dataset, "samples", [])
@@ -228,7 +253,7 @@ def _eval_model(
                 p_def2, p_def8, p_cal2, p_cal8 = _mk(def2), _mk(def8), _mk(best2), _mk(best8)
 
             # GPU vectorized IoU split accumulation
-            unseen_mask = torch.arange(idx_tot, idx_tot + bsz, device=imgs.device) >= n_calib
+            unseen_mask = torch.arange(idx_tot, idx_tot + bsz, device=imgs.device) >= n_calib_eff
             night_flags = [idx_tot + i < len(samples_meta) and samples_meta[idx_tot + i][5] == "night" for i in range(bsz)]
             rainy_flags = [idx_tot + i < len(samples_meta) and samples_meta[idx_tot + i][4] == "rainy" for i in range(bsz)]
             night_mask = torch.tensor(night_flags, dtype=torch.bool, device=imgs.device)
@@ -243,6 +268,7 @@ def _eval_model(
                     continue
                 ms = metrics_split[sp]
                 ms["n"] += int(sp_mask.sum())
+                ms["npix"] += int(sp_mask.sum()) * int(gt2[0].numel())
                 for k_n, pred_t, gt_t in [
                     ("def2", p_def2[sp_mask], gt2[sp_mask]),
                     ("cal2", p_cal2[sp_mask], gt2[sp_mask]),
@@ -266,7 +292,7 @@ def _eval_model(
         rows = fut.result() if hasattr(fut, "result") else fut
         for i, row in enumerate(rows):
             gi = start_idx + i
-            targets_sp = ["full"] + (["unseen"] if gi >= n_calib else [])
+            targets_sp = ["full"] + (["unseen"] if gi >= n_calib_eff else [])
             if gi < len(samples_meta):
                 if samples_meta[gi][5] == "night":
                     targets_sp.append("night")
@@ -284,6 +310,10 @@ def _eval_model(
         for k_n in ("def2", "cal2", "def8", "cal8"):
             tp, fp, fn = ms[k_n]
             res[k_n] = round(tp / max(1, tp + fp + fn), 4)
+            # YOLOP/TriLiteNet-style lane accuracy: balanced accuracy = 0.5 * (TPR + TNR), plus plain recall
+            tn = ms["npix"] - tp - fp - fn
+            res["accbal_" + k_n] = round(0.5 * (tp / max(1, tp + fn) + tn / max(1, tn + fp)), 4)
+            res["recall_" + k_n] = round(tp / max(1, tp + fn), 4)
         for ch_k in ("chamfer_def", "chamfer_cal"):
             res[ch_k] = {}
             for t in _TAUS:
@@ -297,6 +327,8 @@ def _eval_model(
         "model": name,
         "best2": list(best2),
         "best8": list(best8),
+        **({"split": split, "tau_source": frozen.get("_src"), "n_frames": metrics_split["full"]["n"],
+            "config": cfg_path, "checkpoint": ckpt_path} if (split != "val" or frozen is not None) else {}),
         "unseen": _summarize(metrics_split["unseen"]),
         "full": _summarize(metrics_split["full"]),
         "night": _summarize(metrics_split["night"]),
@@ -315,6 +347,12 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--batch-size", type=int, default=12)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--split", choices=["val", "test"], default="val")
+    parser.add_argument("--tau-from", default=None, help="JSON list from a val run; freeze best2/best8 from it (no calibration pass)")
+    parser.add_argument("--tau-map", action="append", default=[], help="SpecName=NameInTauJson (when names differ)")
+    parser.add_argument("--num-workers", type=int, default=4)
+    parser.add_argument("--n-imgs", type=int, default=None, help="limit frames (default: full split)")
+    parser.add_argument("--min-seg-thr", type=float, default=0.20, help="lower bound for seg threshold sweep")
     parser.add_argument("--spec", action="append", default=[], help="Custom spec: Name|cfg_path|ckpt_path|family_or_none|is_geo(0/1)")
     args = parser.parse_args()
 
@@ -334,6 +372,12 @@ def main() -> None:
         ]
     out_p = Path(args.out)
     out_p.parent.mkdir(parents=True, exist_ok=True)
+    tau_tbl = None
+    tau_map = dict(m.split("=", 1) for m in args.tau_map)
+    if args.tau_from:
+        tau_tbl = {}
+        for r in json.loads(Path(args.tau_from).read_text()):
+            tau_tbl[r["model"]] = {"best2": r["best2"], "best8": r["best8"], "_src": f"{args.tau_from}::{r['model']}"}
     results = json.loads(out_p.read_text()) if (args.resume and out_p.is_file()) else []
     done_names = {r["model"] for r in results}
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
@@ -341,7 +385,24 @@ def main() -> None:
             if spec[0] in done_names:
                 print(f"Skipping already completed: {spec[0]}", flush=True)
                 continue
-            results.append(_eval_model(*spec, n_calib=args.n_calib, pool=pool, batch_size=args.batch_size))
+            frozen = None
+            if tau_tbl is not None:
+                key = tau_map.get(spec[0], spec[0])
+                if key not in tau_tbl:
+                    raise KeyError(f"no frozen tau for '{spec[0]}' (key '{key}') in {args.tau_from}")
+                frozen = tau_tbl[key]
+            r = _eval_model(*spec, n_calib=args.n_calib, pool=pool, batch_size=args.batch_size,
+                            split=args.split, frozen=frozen, num_workers=args.num_workers, n_imgs=args.n_imgs,
+                            min_seg_thr=args.min_seg_thr)
+            if args.split != "val" or frozen is not None:
+                try:
+                    head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
+                                          cwd=Path(__file__).resolve().parent).stdout.strip()
+                except Exception:
+                    head = None
+                r["provenance"] = {"git_head": head, "cmd": " ".join(shlex.quote(a) for a in sys.argv),
+                                   "timestamp": _dt.datetime.now().astimezone().isoformat(timespec="seconds")}
+            results.append(r)
             out_p.write_text(json.dumps(results, indent=2) + "\n")
     print(f"Saved E0 protocol suite -> {out_p}")
 

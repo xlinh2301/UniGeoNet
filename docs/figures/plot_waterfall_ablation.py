@@ -80,15 +80,15 @@ def _plot_waterfall_panel(ax, values, labels, title, ylim, highlight_step=3):
 
 def main() -> None:
     labels = ["S0\n8px", "S1\n+2px", "S2\nPixel", "S3\nGeo-3e", "S4\nGeo-8e"]
-    iou2 = [22.03, 25.91, 29.26, 29.07, 31.21]
-    iou8 = [47.72, 44.62, 46.53, 56.63, 59.35]
-    chamfer = [36.67, 53.63, 55.85, 60.21, 64.89]
+    iou2 = [21.87, 25.83, 29.07, 28.88, 31.04]
+    iou8 = [47.43, 44.44, 46.35, 56.37, 59.09]
+    chamfer = [36.36, 47.58, 55.66, 58.22, 63.93]
 
     fig, axes = plt.subplots(1, 3, figsize=(9.6, 3.35))
     _plot_waterfall_panel(axes[0], iou2, labels, "(a) Calibrated IoU@2px (%)", (14, 38.5), highlight_step=3)
-    axes[0].set_ylabel("BDD100K Full Val (%)")
+    axes[0].set_ylabel("BDD100K Locked Test (%)")
     _plot_waterfall_panel(axes[1], iou8, labels, "(b) Calibrated IoU@8px (%)", (36, 69.5), highlight_step=3)
-    _plot_waterfall_panel(axes[2], chamfer, labels, "(c) Centerline Chamfer-F (%)", (28, 76.5), highlight_step=3)
+    _plot_waterfall_panel(axes[2], chamfer, labels, "(c) Calibrated Chamfer-F (%)", (28, 76.5), highlight_step=3)
 
     handles = [
         Patch(facecolor="#999999", edgecolor="#222222", label="S0: Public 8px"),

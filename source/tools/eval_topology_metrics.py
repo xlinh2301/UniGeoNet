@@ -3,7 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import copy
+import datetime as _dt
 import json
+import shlex
+import subprocess
+import sys
 from pathlib import Path
 
 import cv2
@@ -133,15 +138,25 @@ def _chamfer_f(pred_hw: np.ndarray, gt_hw: np.ndarray, tau: float = 2.0) -> floa
 
 
 @torch.no_grad()
-def evaluate_model(name: str, cfg_p: str, ckpt_p: str, mode: str, n_imgs: int = 1000) -> dict:
-    cfg = load_config(cfg_p, overrides=["dataset.val.params.max_samples=null", "dataset.val.params.lane_mask8=true"])
+def evaluate_model(name: str, cfg_p: str, ckpt_p: str, mode: str, n_imgs: int | None = 1000,
+                   split: str = "val", geo_thr: float = 0.55, geo_width: float = 2.5, pix_thr: float = 0.5,
+                   num_workers: int | None = None) -> dict:
+    """Defaults reproduce the original val protocol. ``split="test"`` evaluates the first ``n_imgs`` locked-test
+    frames (``n_imgs`` None/0 = all); ``geo_width`` re-renders the geometric field at another width (e.g. 6.0)."""
+    ov = ["dataset.val.params.max_samples=null", "dataset.val.params.lane_mask8=true"]
+    if num_workers is not None:
+        ov.append(f"dataset.num_workers={num_workers}")
+    cfg = load_config(cfg_p, overrides=ov)
+    if split == "test":
+        cfg.dataset.test = copy.deepcopy(cfg.dataset.val)
+        cfg.dataset.test.params["split"] = "test"
     model = build_model(cfg.model).cuda().eval()
     if mode == "auto":
         load_paper_checkpoint(model, ckpt_p, family="auto", strict=False)
     else:
         raw = torch.load(ckpt_p, map_location="cpu", weights_only=False)
         model.load_state_dict(raw.get("model", raw), strict=False)
-    dl = build_dataloader(cfg.dataset, split="val", expected_tasks=("lane",), batch_size_override=8)
+    dl = build_dataloader(cfg.dataset, split=split, expected_tasks=("lane",), batch_size_override=8)
     samples = dl.dataset.samples
     is_geo = mode == "geo"
 
@@ -166,13 +181,13 @@ def evaluate_model(name: str, cfg_p: str, ckpt_p: str, mode: str, n_imgs: int = 
             heat = out["heat_logits"].sigmoid()
             off = out["offset"]
             direc = out["direction"]
-            pred_b = decode_sublane(heat, off, direc, 2, (384, 640), [2.5], thr=0.55, nms="normal")[2.5][..., 12:-12, :].cpu().numpy()
+            pred_b = decode_sublane(heat, off, direc, 2, (384, 640), [geo_width], thr=geo_thr, nms="normal")[geo_width][..., 12:-12, :].cpu().numpy()
             if idx_global < 400:
                 ren_ws = decode_sublane(heat, off, direc, 2, (384, 640), [2.0, 2.5, 4.0, 6.0, 8.0], thr=0.55, nms="normal")
         else:
             lg = out["logits"].float()
             prob = lg.softmax(1)[:, 1:2] if lg.shape[1] == 2 else torch.sigmoid(lg)
-            pred_b = (prob >= 0.5).cpu().numpy()[..., 12:-12, :]
+            pred_b = (prob >= pix_thr).cpu().numpy()[..., 12:-12, :]
 
         for bi in range(imgs.shape[0]):
             sid = samples[idx_global][0]
@@ -292,7 +307,7 @@ def evaluate_model(name: str, cfg_p: str, ckpt_p: str, mode: str, n_imgs: int = 
                     if runs >= 2:
                         dup_hit += 1
 
-        if idx_global >= n_imgs:
+        if n_imgs and idx_global >= n_imgs:
             break
 
     res = {
@@ -307,6 +322,9 @@ def evaluate_model(name: str, cfg_p: str, ckpt_p: str, mode: str, n_imgs: int = 
         "duplicate_rate_pct": round(100.0 * dup_hit / max(1, dup_tot), 2),
         "counts": {"gt_lines": n_gt_lines, "para_rays": para_sep_tot, "isol_rays": dup_tot, "junc_px": junc_gt_rec_tot},
     }
+    if split != "val" or geo_width != 2.5 or geo_thr != 0.55 or pix_thr != 0.5:
+        res["protocol"] = {"split": split, "geo_thr": geo_thr, "geo_width": geo_width, "pix_thr": pix_thr,
+                           "mode": mode, "config": cfg_p, "checkpoint": ckpt_p}
     if is_geo and off_err_all:
         a_all = np.asarray(off_err_all, dtype=np.float64)
         a_iso = np.asarray(off_err_isol, dtype=np.float64) if off_err_isol else a_all
@@ -329,7 +347,33 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--n-imgs", type=int, default=1000)
     p.add_argument("--out", default=str(Path(__file__).resolve().parents[2] / "runs/unigeonet/q1_topology_metrics.json"))
+    p.add_argument("--split", choices=["val", "test"], default="val")
+    p.add_argument("--spec", action="append", default=[], help="Name|cfg|ckpt|mode(geo/seg/auto)")
+    p.add_argument("--geo-width", type=float, default=2.5)
+    p.add_argument("--geo-thr", type=float, default=0.55)
+    p.add_argument("--pix-thr", type=float, default=0.5)
+    p.add_argument("--num-workers", type=int, default=None)
     args = p.parse_args()
+    if args.spec:
+        n_arg = args.n_imgs if args.n_imgs > 0 else None
+        try:
+            head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
+                                  cwd=Path(__file__).resolve().parent).stdout.strip()
+        except Exception:
+            head = None
+        res = []
+        for sp in args.spec:
+            nm, cfg_p, ck_p, md = sp.split("|")
+            r = evaluate_model(nm, cfg_p, ck_p, md, n_arg, split=args.split, geo_thr=args.geo_thr,
+                               geo_width=args.geo_width, pix_thr=args.pix_thr, num_workers=args.num_workers)
+            r["provenance"] = {"git_head": head, "cmd": " ".join(shlex.quote(a) for a in sys.argv),
+                               "timestamp": _dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+                               "split": args.split, "n_frames_requested": n_arg or "all"}
+            res.append(r)
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.out).write_text(json.dumps({"results": res}, indent=2) + "\n")
+        print(f"Saved -> {args.out}", flush=True)
+        return
 
     out = [
         evaluate_model("UniGeoNet (Canonical, 2.37M)", "configs/unigeonet.yaml",

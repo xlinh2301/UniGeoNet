@@ -1,0 +1,1133 @@
+subgeo_mtl_paper.tex	35	2	one checkpoint cannot serve both thin ($2\text{ px}$) and thick ($8\tex
+subgeo_mtl_paper.tex	35	8	e both thin ($2\text{ px}$) and thick ($8\text{ px}$) protocols. We int
+subgeo_mtl_paper.tex	35	180	ine confidence, sub-pixel offsets, and $180^\circ$-periodic tangents, ena
+subgeo_mtl_paper.tex	35	00	GFLOPs}$). On the $19{,}997$-frame BDD100K locked test set under frozen
+subgeo_mtl_paper.tex	35	2	ModelName{} raised centerline Chamfer-F@2px to $63.93\%$ ($57.26\%$ for
+subgeo_mtl_paper.tex	35	8	px to $63.93\%$ ($57.26\%$ for matched $8$-epoch  ), calibrated $8\text
+subgeo_mtl_paper.tex	35	8	$ for matched $8$-epoch  ), calibrated $8\text{ px}$ IoU to $59.09\%$ (
+subgeo_mtl_paper.tex	35	2	st released lightweight baseline), and $2\text{ px}$ IoU to $31.04\%$ (
+subgeo_mtl_paper.tex	35	8	ings at $45.58\%$ versus $10.80\%$ for $8\text{ px}$  , while co-traine
+subgeo_mtl_paper.tex	40	2	\item One checkpoint serves both 2 px (31.04\%) and 8 px (59.09\
+subgeo_mtl_paper.tex	40	8	eckpoint serves both 2 px (31.04\%) and 8 px (59.09\%) protocols on BDD
+subgeo_mtl_paper.tex	40	00	\%) and 8 px (59.09\%) protocols on BDD100K.
+subgeo_mtl_paper.tex	42	8	\item Three-seed gains over matched 8-epoch pixel controls hold at
+subgeo_mtl_paper.tex	54	00	\caption{On a BDD100K scene with parallel double m
+subgeo_mtl_paper.tex	54	8	parallel double markings (a), released $8\text{ px}$ segmentation ( , b
+subgeo_mtl_paper.tex	54	2	e stripes into one band, and retrained $2\text{ px}$ segmentation ( , c
+subgeo_mtl_paper.tex	54	2.5	elName{} separates double lines at $w{=}2.5\text{ px}$ (left) and matches
+subgeo_mtl_paper.tex	54	8	$w{=}2.5\text{ px}$ (left) and matches $8\text{ px}$ mask thickness at
+subgeo_mtl_paper.tex	54	6.0	es $8\text{ px}$ mask thickness at $w{=}6.0\text{ px}$ (right).}
+subgeo_mtl_paper.tex	75	00	BDD100K, CULane, CurveLanes, and TuS
+subgeo_mtl_paper.tex	75	00	JSON annotations for the $19{,}997$ BDD100K locked-test frames used in t
+subgeo_mtl_paper.tex	75	00	ed   package hosted on the Berkeley BDD100K mirror ( ). Deduplication ma
+subgeo_mtl_paper.tex	75	00	split frames and flagging $1{,}466$ BDD100K 10k-overlapping training fra
+subgeo_mtl_paper.tex	75	10	t frames and flagging $1{,}466$ BDD100K 10k-overlapping training frames
+subgeo_mtl_paper.tex	82	99	\begin{thebibliography}{99}
+subgeo_mtl_paper.tex	84	022	\bibitem{wu2022yolop}
+subgeo_mtl_paper.tex	85	19	ph{Machine Intelligence Research}, vol.~19, pp.~550--562, 2022.
+subgeo_mtl_paper.tex	85	550	ne Intelligence Research}, vol.~19, pp.~550--562, 2022.
+subgeo_mtl_paper.tex	85	-562	ntelligence Research}, vol.~19, pp.~550--562, 2022.
+subgeo_mtl_paper.tex	85	2022	gence Research}, vol.~19, pp.~550--562, 2022.
+subgeo_mtl_paper.tex	87	022	\bibitem{han2022yolopv2}
+subgeo_mtl_paper.tex	88	2208.11434	erception,'' \emph{arXiv preprint arXiv:2208.11434}, 2022.
+subgeo_mtl_paper.tex	88	2022	\emph{arXiv preprint arXiv:2208.11434}, 2022.
+subgeo_mtl_paper.tex	90	022	\bibitem{vu2022hybridnets}
+subgeo_mtl_paper.tex	91	2203.09035	n Network,'' \emph{arXiv preprint arXiv:2203.09035}, 2022.
+subgeo_mtl_paper.tex	91	2022	\emph{arXiv preprint arXiv:2203.09035}, 2022.
+subgeo_mtl_paper.tex	93	024	\bibitem{zhan2024yolopx}
+subgeo_mtl_paper.tex	94	148	ion,'' \emph{Pattern Recognition}, vol.~148, p.~110152, 2024.
+subgeo_mtl_paper.tex	94	110152	emph{Pattern Recognition}, vol.~148, p.~110152, 2024.
+subgeo_mtl_paper.tex	94	2024	tern Recognition}, vol.~148, p.~110152, 2024.
+subgeo_mtl_paper.tex	96	023	\bibitem{che2023twinlitenet}
+subgeo_mtl_paper.tex	97	1	elf-Driving Cars,'' in \emph{MAPR}, pp.~1--6, 2023.
+subgeo_mtl_paper.tex	97	-6	f-Driving Cars,'' in \emph{MAPR}, pp.~1--6, 2023.
+subgeo_mtl_paper.tex	97	2023	iving Cars,'' in \emph{MAPR}, pp.~1--6, 2023.
+subgeo_mtl_paper.tex	99	024	\bibitem{che2024twinlitenetplus}
+subgeo_mtl_paper.tex	100	128	uters and Electrical Engineering}, vol.~128, p.~110694, 2025.
+subgeo_mtl_paper.tex	100	110694	d Electrical Engineering}, vol.~128, p.~110694, 2025.
+subgeo_mtl_paper.tex	100	2025	ical Engineering}, vol.~128, p.~110694, 2025.
+subgeo_mtl_paper.tex	102	026	\bibitem{do2026twinmixing}
+subgeo_mtl_paper.tex	103	30	,'' \emph{Results in Engineering}, vol.~30, p.~109982, 2026.
+subgeo_mtl_paper.tex	103	109982	ph{Results in Engineering}, vol.~30, p.~109982, 2026.
+subgeo_mtl_paper.tex	103	2026	ts in Engineering}, vol.~30, p.~109982, 2026.
+subgeo_mtl_paper.tex	105	026	\bibitem{ton2026hscmlane}
+subgeo_mtl_paper.tex	106	21	e Segmentation,'' \emph{PLOS ONE}, vol.~21, no.~10, p.~e0359959, 2026.
+subgeo_mtl_paper.tex	106	10	tation,'' \emph{PLOS ONE}, vol.~21, no.~10, p.~e0359959, 2026.
+subgeo_mtl_paper.tex	106	359959	\emph{PLOS ONE}, vol.~21, no.~10, p.~e0359959, 2026.
+subgeo_mtl_paper.tex	106	2026	LOS ONE}, vol.~21, no.~10, p.~e0359959, 2026.
+subgeo_mtl_paper.tex	108	026	\bibitem{ton2026unipercepnet}
+subgeo_mtl_paper.tex	109	60	ta Technologies and Applications}, vol.~60, no.~2, pp.~367--391, 2026.
+subgeo_mtl_paper.tex	109	2	ologies and Applications}, vol.~60, no.~2, pp.~367--391, 2026.
+subgeo_mtl_paper.tex	109	367	and Applications}, vol.~60, no.~2, pp.~367--391, 2026.
+subgeo_mtl_paper.tex	109	-391	Applications}, vol.~60, no.~2, pp.~367--391, 2026.
+subgeo_mtl_paper.tex	109	2026	cations}, vol.~60, no.~2, pp.~367--391, 2026.
+subgeo_mtl_paper.tex	111	027	\bibitem{ton2027roadgraphformer}
+subgeo_mtl_paper.tex	112	204	,'' \emph{Applied Soft Computing}, vol.~204, p.~116499, 2027.
+subgeo_mtl_paper.tex	112	116499	h{Applied Soft Computing}, vol.~204, p.~116499, 2027.
+subgeo_mtl_paper.tex	112	2027	d Soft Computing}, vol.~204, p.~116499, 2027.
+subgeo_mtl_paper.tex	114	022	\bibitem{xu2022rclane}
+subgeo_mtl_paper.tex	115	461	r Lane Detection,'' in \emph{ECCV}, pp.~461--477, 2022.
+subgeo_mtl_paper.tex	115	-477	ne Detection,'' in \emph{ECCV}, pp.~461--477, 2022.
+subgeo_mtl_paper.tex	115	2022	ection,'' in \emph{ECCV}, pp.~461--477, 2022.
+subgeo_mtl_paper.tex	117	025	\bibitem{che2025trilitenet}
+subgeo_mtl_paper.tex	118	13	Perception,'' \emph{IEEE Access}, vol.~13, pp.~50152--50166, 2025.
+subgeo_mtl_paper.tex	118	50152	ion,'' \emph{IEEE Access}, vol.~13, pp.~50152--50166, 2025.
+subgeo_mtl_paper.tex	118	-50166	\emph{IEEE Access}, vol.~13, pp.~50152--50166, 2025.
+subgeo_mtl_paper.tex	118	2025	EEE Access}, vol.~13, pp.~50152--50166, 2025.
+subgeo_mtl_paper.tex	120	020	\bibitem{yu2020bdd100k}
+subgeo_mtl_paper.tex	120	00	\bibitem{yu2020bdd100k}
+subgeo_mtl_paper.tex	121	00	Liu, V.~Madhavan, and T.~Darrell, ``BDD100K: A Diverse Driving Dataset f
+subgeo_mtl_paper.tex	121	2636	ltitask Learning,'' in \emph{CVPR}, pp.~2636--2645, 2020.
+subgeo_mtl_paper.tex	121	-2645	sk Learning,'' in \emph{CVPR}, pp.~2636--2645, 2020.
+subgeo_mtl_paper.tex	121	2020	ning,'' in \emph{CVPR}, pp.~2636--2645, 2020.
+subgeo_mtl_paper.tex	123	018	\bibitem{pan2018scnn}
+subgeo_mtl_paper.tex	124	7276	ne Understanding,'' in \emph{AAAI}, pp.~7276--7283, 2018.
+subgeo_mtl_paper.tex	124	-7283	derstanding,'' in \emph{AAAI}, pp.~7276--7283, 2018.
+subgeo_mtl_paper.tex	124	2018	ding,'' in \emph{AAAI}, pp.~7276--7283, 2018.
+subgeo_mtl_paper.tex	126	019	\bibitem{hou2019sad}
+subgeo_mtl_paper.tex	127	1013	ion Distillation,'' in \emph{ICCV}, pp.~1013--1021, 2019.
+subgeo_mtl_paper.tex	127	-1021	istillation,'' in \emph{ICCV}, pp.~1013--1021, 2019.
+subgeo_mtl_paper.tex	127	2019	tion,'' in \emph{ICCV}, pp.~1013--1021, 2019.
+subgeo_mtl_paper.tex	129	018	\bibitem{neven2018lanenet}
+subgeo_mtl_paper.tex	130	286	tion Approach,'' in \emph{IEEE IV}, pp.~286--291, 2018.
+subgeo_mtl_paper.tex	130	-291	Approach,'' in \emph{IEEE IV}, pp.~286--291, 2018.
+subgeo_mtl_paper.tex	130	2018	ach,'' in \emph{IEEE IV}, pp.~286--291, 2018.
+subgeo_mtl_paper.tex	132	021	\bibitem{zheng2021resa}
+subgeo_mtl_paper.tex	133	35	Lane Detection,'' in \emph{AAAI}, vol.~35, pp.~3547--3554, 2021.
+subgeo_mtl_paper.tex	133	3547	tection,'' in \emph{AAAI}, vol.~35, pp.~3547--3554, 2021.
+subgeo_mtl_paper.tex	133	-3554	on,'' in \emph{AAAI}, vol.~35, pp.~3547--3554, 2021.
+subgeo_mtl_paper.tex	133	2021	n \emph{AAAI}, vol.~35, pp.~3547--3554, 2021.
+subgeo_mtl_paper.tex	135	021	\bibitem{shit2021cldice}
+subgeo_mtl_paper.tex	136	16560	ure Segmentation,'' in \emph{CVPR}, pp.~16560--16569, 2021.
+subgeo_mtl_paper.tex	136	-16569	gmentation,'' in \emph{CVPR}, pp.~16560--16569, 2021.
+subgeo_mtl_paper.tex	136	2021	on,'' in \emph{CVPR}, pp.~16560--16569, 2021.
+subgeo_mtl_paper.tex	138	021	\bibitem{ko2021pinet}
+subgeo_mtl_paper.tex	139	23	EEE Trans. Intell. Transp. Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
+subgeo_mtl_paper.tex	139	7	s. Intell. Transp. Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
+subgeo_mtl_paper.tex	139	8949	ll. Transp. Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
+subgeo_mtl_paper.tex	139	-8958	ransp. Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
+subgeo_mtl_paper.tex	139	2022	Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
+subgeo_mtl_paper.tex	141	021	\bibitem{qu2021fololane}
+subgeo_mtl_paper.tex	142	14122	Up via Key Point,'' in \emph{CVPR}, pp.~14122--14130, 2021.
+subgeo_mtl_paper.tex	142	-14130	Key Point,'' in \emph{CVPR}, pp.~14122--14130, 2021.
+subgeo_mtl_paper.tex	142	2021	nt,'' in \emph{CVPR}, pp.~14122--14130, 2021.
+subgeo_mtl_paper.tex	144	021	\bibitem{abualsaud2021laneaf}
+subgeo_mtl_paper.tex	145	6	' \emph{IEEE Robot. Autom. Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
+subgeo_mtl_paper.tex	145	4	{IEEE Robot. Autom. Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
+subgeo_mtl_paper.tex	145	7477	obot. Autom. Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
+subgeo_mtl_paper.tex	145	-7484	Autom. Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
+subgeo_mtl_paper.tex	145	2021	Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
+subgeo_mtl_paper.tex	147	022	\bibitem{wang2022ganet}
+subgeo_mtl_paper.tex	148	1392	r Lane Detection,'' in \emph{CVPR}, pp.~1392--1401, 2022.
+subgeo_mtl_paper.tex	148	-1401	e Detection,'' in \emph{CVPR}, pp.~1392--1401, 2022.
+subgeo_mtl_paper.tex	148	2022	tion,'' in \emph{CVPR}, pp.~1392--1401, 2022.
+subgeo_mtl_paper.tex	150	019	\bibitem{zhou2019centernet}
+subgeo_mtl_paper.tex	151	1904.07850	as Points,'' \emph{arXiv preprint arXiv:1904.07850}, 2019.
+subgeo_mtl_paper.tex	151	2019	\emph{arXiv preprint arXiv:1904.07850}, 2019.
+subgeo_mtl_paper.tex	153	018	\bibitem{law2018cornernet}
+subgeo_mtl_paper.tex	154	734	Paired Keypoints,'' in \emph{ECCV}, pp.~734--750, 2018.
+subgeo_mtl_paper.tex	154	-750	ed Keypoints,'' in \emph{ECCV}, pp.~734--750, 2018.
+subgeo_mtl_paper.tex	154	2018	points,'' in \emph{ECCV}, pp.~734--750, 2018.
+subgeo_mtl_paper.tex	156	020	\bibitem{qin2020ufld}
+subgeo_mtl_paper.tex	157	276	p Lane Detection,'' in \emph{ECCV}, pp.~276--291, 2020.
+subgeo_mtl_paper.tex	157	-291	ne Detection,'' in \emph{ECCV}, pp.~276--291, 2020.
+subgeo_mtl_paper.tex	157	2020	ection,'' in \emph{ECCV}, pp.~276--291, 2020.
+subgeo_mtl_paper.tex	159	022	\bibitem{qin2022ufldv2}
+subgeo_mtl_paper.tex	160	46	ans. Pattern Anal. Mach. Intell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
+subgeo_mtl_paper.tex	160	5	tern Anal. Mach. Intell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
+subgeo_mtl_paper.tex	160	2555	al. Mach. Intell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
+subgeo_mtl_paper.tex	160	-2568	ach. Intell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
+subgeo_mtl_paper.tex	160	2024	tell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
+subgeo_mtl_paper.tex	162	021	\bibitem{tabelini2021polylanenet}
+subgeo_mtl_paper.tex	163	6150	omial Regression,'' in \emph{ICPR}, pp.~6150--6156, 2020.
+subgeo_mtl_paper.tex	163	-6156	Regression,'' in \emph{ICPR}, pp.~6150--6156, 2020.
+subgeo_mtl_paper.tex	163	2020	sion,'' in \emph{ICPR}, pp.~6150--6156, 2020.
+subgeo_mtl_paper.tex	165	021	\bibitem{liu2021lstr}
+subgeo_mtl_paper.tex	166	3694	ith Transformers,'' in \emph{WACV}, pp.~3694--3702, 2021.
+subgeo_mtl_paper.tex	166	-3702	ransformers,'' in \emph{WACV}, pp.~3694--3702, 2021.
+subgeo_mtl_paper.tex	166	2021	mers,'' in \emph{WACV}, pp.~3694--3702, 2021.
+subgeo_mtl_paper.tex	168	021	\bibitem{tabelini2021laneatt}
+subgeo_mtl_paper.tex	169	294	d Lane Detection,'' in \emph{CVPR}, pp.~294--302, 2021.
+subgeo_mtl_paper.tex	169	-302	ne Detection,'' in \emph{CVPR}, pp.~294--302, 2021.
+subgeo_mtl_paper.tex	169	2021	ection,'' in \emph{CVPR}, pp.~294--302, 2021.
+subgeo_mtl_paper.tex	171	022	\bibitem{zheng2022clrnet}
+subgeo_mtl_paper.tex	172	888	r Lane Detection,'' in \emph{CVPR}, pp.~888--897, 2022.
+subgeo_mtl_paper.tex	172	-897	ne Detection,'' in \emph{CVPR}, pp.~888--897, 2022.
+subgeo_mtl_paper.tex	172	2022	ection,'' in \emph{CVPR}, pp.~888--897, 2022.
+subgeo_mtl_paper.tex	174	021	\bibitem{liu2021condlanenet}
+subgeo_mtl_paper.tex	175	3773	onal Convolution,'' in \emph{ICCV}, pp.~3773--3782, 2021.
+subgeo_mtl_paper.tex	175	-3782	Convolution,'' in \emph{ICCV}, pp.~3773--3782, 2021.
+subgeo_mtl_paper.tex	175	2021	tion,'' in \emph{ICCV}, pp.~3773--3782, 2021.
+subgeo_mtl_paper.tex	177	022	\bibitem{feng2022bezierlanenet}
+subgeo_mtl_paper.tex	178	17041	a Curve Modeling,'' in \emph{CVPR}, pp.~17041--17049, 2022.
+subgeo_mtl_paper.tex	178	-17049	e Modeling,'' in \emph{CVPR}, pp.~17041--17049, 2022.
+subgeo_mtl_paper.tex	178	2022	ng,'' in \emph{CVPR}, pp.~17041--17049, 2022.
+subgeo_mtl_paper.tex	180	998	\bibitem{steger1998unbiased}
+subgeo_mtl_paper.tex	181	20	ans. Pattern Anal. Mach. Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
+subgeo_mtl_paper.tex	181	2	tern Anal. Mach. Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
+subgeo_mtl_paper.tex	181	113	al. Mach. Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
+subgeo_mtl_paper.tex	181	-125	Mach. Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
+subgeo_mtl_paper.tex	181	1998	Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
+subgeo_mtl_paper.tex	183	986	\bibitem{canny1986edge}
+subgeo_mtl_paper.tex	184	8	ans. Pattern Anal. Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
+subgeo_mtl_paper.tex	184	6	ttern Anal. Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
+subgeo_mtl_paper.tex	184	679	nal. Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
+subgeo_mtl_paper.tex	184	-698	Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
+subgeo_mtl_paper.tex	184	1986	Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
+subgeo_mtl_paper.tex	186	020	\bibitem{xu2020curvelanes}
+subgeo_mtl_paper.tex	187	689	e Point Blending,'' in \emph{ECCV}, pp.~689--704, 2020.
+subgeo_mtl_paper.tex	187	-704	int Blending,'' in \emph{ECCV}, pp.~689--704, 2020.
+subgeo_mtl_paper.tex	187	2020	ending,'' in \emph{ECCV}, pp.~689--704, 2020.
+subgeo_mtl_paper.tex	189	017	\bibitem{tusimple2017}
+subgeo_mtl_paper.tex	190	2017	e Lane Detection Benchmark Challenge,'' 2017.
+subgeo_mtl_paper.tex	192	018	\bibitem{mehta2018espnet}
+subgeo_mtl_paper.tex	193	552	tic Segmentation,'' in \emph{ECCV}, pp.~552--568, 2018.
+subgeo_mtl_paper.tex	193	-568	Segmentation,'' in \emph{ECCV}, pp.~552--568, 2018.
+subgeo_mtl_paper.tex	193	2018	tation,'' in \emph{ECCV}, pp.~552--568, 2018.
+subgeo_mtl_paper.tex	195	019	\bibitem{mehta2019espnetv2}
+subgeo_mtl_paper.tex	196	9190	l Neural Network,'' in \emph{CVPR}, pp.~9190--9200, 2019.
+subgeo_mtl_paper.tex	196	-9200	ral Network,'' in \emph{CVPR}, pp.~9190--9200, 2019.
+subgeo_mtl_paper.tex	196	2019	work,'' in \emph{CVPR}, pp.~9190--9200, 2019.
+subgeo_mtl_paper.tex	198	018	\bibitem{liu2018panet}
+subgeo_mtl_paper.tex	199	8759	nce Segmentation,'' in \emph{CVPR}, pp.~8759--8768, 2018.
+subgeo_mtl_paper.tex	199	-8768	egmentation,'' in \emph{CVPR}, pp.~8759--8768, 2018.
+subgeo_mtl_paper.tex	199	2018	tion,'' in \emph{CVPR}, pp.~8759--8768, 2018.
+subgeo_mtl_paper.tex	201	997	\bibitem{caruana1997multitask}
+subgeo_mtl_paper.tex	202	28	arning,'' \emph{Machine Learning}, vol.~28, no.~1, pp.~41--75, 1997.
+subgeo_mtl_paper.tex	202	1	' \emph{Machine Learning}, vol.~28, no.~1, pp.~41--75, 1997.
+subgeo_mtl_paper.tex	202	41	{Machine Learning}, vol.~28, no.~1, pp.~41--75, 1997.
+subgeo_mtl_paper.tex	202	-75	chine Learning}, vol.~28, no.~1, pp.~41--75, 1997.
+subgeo_mtl_paper.tex	202	1997	Learning}, vol.~28, no.~1, pp.~41--75, 1997.
+subgeo_mtl_paper.tex	204	018	\bibitem{kendall2018uncertainty}
+subgeo_mtl_paper.tex	205	7482	ry and Semantics,'' in \emph{CVPR}, pp.~7482--7491, 2018.
+subgeo_mtl_paper.tex	205	-7491	d Semantics,'' in \emph{CVPR}, pp.~7482--7491, 2018.
+subgeo_mtl_paper.tex	205	2018	tics,'' in \emph{CVPR}, pp.~7482--7491, 2018.
+subgeo_mtl_paper.tex	207	020	\bibitem{yu2020pcgrad}
+subgeo_mtl_paper.tex	208	33	ask Learning,'' in \emph{NeurIPS}, vol.~33, pp.~5824--5836, 2020.
+subgeo_mtl_paper.tex	208	5824	ning,'' in \emph{NeurIPS}, vol.~33, pp.~5824--5836, 2020.
+subgeo_mtl_paper.tex	208	-5836	'' in \emph{NeurIPS}, vol.~33, pp.~5824--5836, 2020.
+subgeo_mtl_paper.tex	208	2020	emph{NeurIPS}, vol.~33, pp.~5824--5836, 2020.
+subgeo_mtl_paper.tex	210	017	\bibitem{lin2017focal}
+subgeo_mtl_paper.tex	211	2980	Object Detection,'' in \emph{ICCV}, pp.~2980--2988, 2017.
+subgeo_mtl_paper.tex	211	-2988	t Detection,'' in \emph{ICCV}, pp.~2980--2988, 2017.
+subgeo_mtl_paper.tex	211	2017	tion,'' in \emph{ICCV}, pp.~2980--2988, 2017.
+subgeo_mtl_paper.tex	213	017	\bibitem{salehi2017tversky}
+subgeo_mtl_paper.tex	214	3	s Function for Image Segmentation Using 3D Fully Convolutional Deep Net
+subgeo_mtl_paper.tex	214	379	al Deep Networks,'' in \emph{MLMI}, pp.~379--387, 2017.
+subgeo_mtl_paper.tex	214	-387	eep Networks,'' in \emph{MLMI}, pp.~379--387, 2017.
+subgeo_mtl_paper.tex	214	2017	tworks,'' in \emph{MLMI}, pp.~379--387, 2017.
+subgeo_mtl_paper.tex	216	019	\bibitem{batra2019orientation}
+subgeo_mtl_paper.tex	217	10385	and Segmentation,'' in \emph{CVPR}, pp.~10385--10393, 2019.
+subgeo_mtl_paper.tex	217	-10393	gmentation,'' in \emph{CVPR}, pp.~10385--10393, 2019.
+subgeo_mtl_paper.tex	217	2019	on,'' in \emph{CVPR}, pp.~10385--10393, 2019.
+subgeo_mtl_paper.tex	219	020	\bibitem{he2020sat2graph}
+subgeo_mtl_paper.tex	220	51	-Tensor Encoding,'' in \emph{ECCV}, pp.~51--67, 2020.
+subgeo_mtl_paper.tex	220	-67	nsor Encoding,'' in \emph{ECCV}, pp.~51--67, 2020.
+subgeo_mtl_paper.tex	220	2020	Encoding,'' in \emph{ECCV}, pp.~51--67, 2020.
+subgeo_mtl_paper.tex	222	018	\bibitem{nibali2018dsnt}
+subgeo_mtl_paper.tex	223	1801.07372	Networks,'' \emph{arXiv preprint arXiv:1801.07372}, 2018.
+subgeo_mtl_paper.tex	223	2018	\emph{arXiv preprint arXiv:1801.07372}, 2018.
+subgeo_mtl_paper.tex	225	020	\bibitem{yang2020csl}
+subgeo_mtl_paper.tex	226	677	lar Smooth Label,'' in \emph{ECCV}, pp.~677--694, 2020.
+subgeo_mtl_paper.tex	226	-694	Smooth Label,'' in \emph{ECCV}, pp.~677--694, 2020.
+subgeo_mtl_paper.tex	226	2020	Label,'' in \emph{ECCV}, pp.~677--694, 2020.
+subgeo_mtl_paper.tex	228	023	\bibitem{yu2023psc}
+subgeo_mtl_paper.tex	229	13354	Object Detection,'' in \emph{CVPR}, pp.~13354--13363, 2023.
+subgeo_mtl_paper.tex	229	-13363	Detection,'' in \emph{CVPR}, pp.~13354--13363, 2023.
+subgeo_mtl_paper.tex	229	2023	on,'' in \emph{CVPR}, pp.~13354--13363, 2023.
+subgeo_mtl_paper.tex	231	019	\bibitem{zhou2019continuity}
+subgeo_mtl_paper.tex	232	5745	Neural Networks,'' in \emph{CVPR}, pp.~5745--5753, 2019.
+subgeo_mtl_paper.tex	232	-5753	al Networks,'' in \emph{CVPR}, pp.~5745--5753, 2019.
+subgeo_mtl_paper.tex	232	2019	orks,'' in \emph{CVPR}, pp.~5745--5753, 2019.
+subgeo_mtl_paper.tex	234	022	\bibitem{li2022hdmapnet}
+subgeo_mtl_paper.tex	235	4628	uation Framework,'' in \emph{ICRA}, pp.~4628--4634, 2022.
+subgeo_mtl_paper.tex	235	-4634	n Framework,'' in \emph{ICRA}, pp.~4628--4634, 2022.
+subgeo_mtl_paper.tex	235	2022	work,'' in \emph{ICRA}, pp.~4628--4634, 2022.
+subgeo_mtl_paper.tex	237	023	\bibitem{liao2023maptr}
+subgeo_mtl_paper.tex	238	2023	HD Map Construction,'' in \emph{ICLR}, 2023.
+subgeo_mtl_paper.tex	240	023	\bibitem{li2023toponet}
+subgeo_mtl_paper.tex	241	2304.05277	ng Scenes,'' \emph{arXiv preprint arXiv:2304.05277}, 2023.
+subgeo_mtl_paper.tex	241	2023	\emph{arXiv preprint arXiv:2304.05277}, 2023.
+subgeo_mtl_paper.tex	243	023	\bibitem{wang2023openlanev2}
+subgeo_mtl_paper.tex	244	3	opology Reasoning Benchmark for Unified 3D HD Mapping,'' in \emph{NeurI
+subgeo_mtl_paper.tex	244	36	PS Datasets and Benchmarks Track}, vol.~36, pp.~18873--18884, 2023.
+subgeo_mtl_paper.tex	244	18873	ets and Benchmarks Track}, vol.~36, pp.~18873--18884, 2023.
+subgeo_mtl_paper.tex	244	-18884	d Benchmarks Track}, vol.~36, pp.~18873--18884, 2023.
+subgeo_mtl_paper.tex	244	2023	arks Track}, vol.~36, pp.~18873--18884, 2023.
+subgeo_mtl_paper.tex	246	024	\bibitem{honda2024clrernet}
+subgeo_mtl_paper.tex	247	1165	ion With LaneIoU,'' in \emph{WACV}, pp.~1165--1174, 2024.
+subgeo_mtl_paper.tex	247	-1174	ith LaneIoU,'' in \emph{WACV}, pp.~1165--1174, 2024.
+subgeo_mtl_paper.tex	247	2024	eIoU,'' in \emph{WACV}, pp.~1165--1174, 2024.
+subgeo_mtl_paper.tex	249	024	\bibitem{qi2024clrkdnet}
+subgeo_mtl_paper.tex	250	679	istillation,'' in \emph{IEEE ITSC}, pp.~679--686, 2024.
+subgeo_mtl_paper.tex	250	-686	llation,'' in \emph{IEEE ITSC}, pp.~679--686, 2024.
+subgeo_mtl_paper.tex	250	2024	n,'' in \emph{IEEE ITSC}, pp.~679--686, 2024.
+subgeo_mtl_paper.tex	252	025	\bibitem{wang2025polarrcnn}
+subgeo_mtl_paper.tex	253	26	EEE Trans. Intell. Transp. Syst.}, vol.~26, no.~9, pp.~13967--13979, 2025
+subgeo_mtl_paper.tex	253	9	s. Intell. Transp. Syst.}, vol.~26, no.~9, pp.~13967--13979, 2025.
+subgeo_mtl_paper.tex	253	13967	ll. Transp. Syst.}, vol.~26, no.~9, pp.~13967--13979, 2025.
+subgeo_mtl_paper.tex	253	-13979	ansp. Syst.}, vol.~26, no.~9, pp.~13967--13979, 2025.
+subgeo_mtl_paper.tex	253	2025	st.}, vol.~26, no.~9, pp.~13967--13979, 2025.
+subgeo_mtl_paper.tex	255	024	\bibitem{wang2024ayolom}
+subgeo_mtl_paper.tex	256	73	\emph{IEEE Trans. Veh. Technol.}, vol.~73, no.~9, pp.~12625--12637, 2024
+subgeo_mtl_paper.tex	256	9	EEE Trans. Veh. Technol.}, vol.~73, no.~9, pp.~12625--12637, 2024.
+subgeo_mtl_paper.tex	256	12625	ns. Veh. Technol.}, vol.~73, no.~9, pp.~12625--12637, 2024.
+subgeo_mtl_paper.tex	256	-12637	h. Technol.}, vol.~73, no.~9, pp.~12625--12637, 2024.
+subgeo_mtl_paper.tex	256	2024	ol.}, vol.~73, no.~9, pp.~12625--12637, 2024.
+section1_2_intro_related.tex	5	5	can handle multiple road tasks. Below $5\text{M}$ parameters, however,
+section1_2_intro_related.tex	7	2	compact lane heads. First, pixel-wise $2\text{ px}$ overlap metrics de
+section1_2_intro_related.tex	7	8	e width and decoder resolution: public $8\text{ px}$ checkpoints smear
+section1_2_intro_related.tex	7	1	hin centerlines, whereas decoding from $1/8$-resolution neck features w
+section1_2_intro_related.tex	7	8	n centerlines, whereas decoding from $1/8$-resolution neck features wit
+section1_2_intro_related.tex	12	2	d \ModelName{} checkpoint across fine ($2\text{ px}$) and thick ($8\tex
+section1_2_intro_related.tex	12	8	across fine ($2\text{ px}$) and thick ($8\text{ px}$) BDD100K validatio
+section1_2_intro_related.tex	12	00	xt{ px}$) and thick ($8\text{ px}$) BDD100K validation ($n{=}1{,}008$) t
+section1_2_intro_related.tex	16	2	on the TriLiteNet~  trunk with a stride-2 \HeadName{} fusing encoder sk
+section1_2_intro_related.tex	16	180	ine confidence, sub-pixel offsets, and $180^\circ$-periodic tangents dire
+section1_2_intro_related.tex	16	00	s the $19{,}997$-frame deduplicated BDD100K locked test set, \ModelName{
+section1_2_intro_related.tex	16	8	set, \ModelName{} outperformed matched $8$-epoch and $3$-epoch pixel ba
+section1_2_intro_related.tex	16	3	e{} outperformed matched $8$-epoch and $3$-epoch pixel baselines and re
+section1_2_intro_related.tex	16	2	htweight models on centerline Chamfer-F@2px, calibrated $2\text{ px}$ a
+section1_2_intro_related.tex	16	2	n centerline Chamfer-F@2px, calibrated $2\text{ px}$ and $8\text{ px}$
+section1_2_intro_related.tex	16	8	er-F@2px, calibrated $2\text{ px}$ and $8\text{ px}$ IoU, and parallel
+section1_2_intro_related.tex	20	2	t a single checkpoint serve both thin ($2\text{ px}$) and thick ($8\tex
+section1_2_intro_related.tex	20	8	e both thin ($2\text{ px}$) and thick ($8\text{ px}$) protocols at infe
+section1_2_intro_related.tex	21	00	} Evaluated on the $19{,}997$-frame BDD100K locked test set with validat
+section1_2_intro_related.tex	21	8	ed), \ModelName{} outperformed matched $8$-epoch   and   controls acros
+section1_2_intro_related.tex	21	2	d $8$-epoch   and   controls across IoU@2px, IoU@8px, Chamfer-F@2px, an
+section1_2_intro_related.tex	21	8	ch   and   controls across IoU@2px, IoU@8px, Chamfer-F@2px, and close d
+section1_2_intro_related.tex	21	2	rols across IoU@2px, IoU@8px, Chamfer-F@2px, and close double-line sepa
+section1_2_intro_related.tex	22	3	n locked test (Table~ ), while matched $3$-epoch and $8$-epoch trunk co
+section1_2_intro_related.tex	22	8	(Table~ ), while matched $3$-epoch and $8$-epoch trunk comparisons sepa
+section1_2_intro_related.tex	23	5	\textbf{Cross-dataset transfer:} Under $5$-epoch multi-dataset co-train
+section1_2_intro_related.tex	23	00	{M}$ parameters) transferred across BDD100K, CULane, CurveLanes, and zer
+section1_2_intro_related.tex	30	00	g networks shared an encoder across BDD100K~  detection, drivable-area s
+section1_2_intro_related.tex	30	4.43	uced adaptive feature concatenation at $4.43\text{M}$--$13.61\text{M}$ par
+section1_2_intro_related.tex	30	13.61	ature concatenation at $4.43\text{M}$--$13.61\text{M}$ parameters. Building
+section1_2_intro_related.tex	54	180	supplies sub-pixel refinement, and the $180^\circ$-periodic $(\cos 2\thet
+section1_2_intro_related.tex	54	2	nt, and the $180^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent
+section1_2_intro_related.tex	54	2	80^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent map is a sing
+section3_method.tex	7	3	n an input RGB frame $I \in \mathbb{R}^{3\times H\times W}$ ($H{\times}
+section3_method.tex	7	2	4, s_8$ denote spatial strides $s \in \{2, 4, 8\}$ ($H/2{\times}W/2$, $H
+section3_method.tex	7	4	s_8$ denote spatial strides $s \in \{2, 4, 8\}$ ($H/2{\times}W/2$, $H/4{
+section3_method.tex	7	8	$ denote spatial strides $s \in \{2, 4, 8\}$ ($H/2{\times}W/2$, $H/4{\t
+section3_method.tex	7	2	spatial strides $s \in \{2, 4, 8\}$ ($H/2{\times}W/2$, $H/4{\times}W/4$,
+section3_method.tex	7	2	ides $s \in \{2, 4, 8\}$ ($H/2{\times}W/2$, $H/4{\times}W/4$, and $H/8{
+section3_method.tex	7	4	\in \{2, 4, 8\}$ ($H/2{\times}W/2$, $H/4{\times}W/4$, and $H/8{\times}W
+section3_method.tex	7	4	, 8\}$ ($H/2{\times}W/2$, $H/4{\times}W/4$, and $H/8{\times}W/8$). Foll
+section3_method.tex	7	8	2{\times}W/2$, $H/4{\times}W/4$, and $H/8{\times}W/8$). Following TriLit
+section3_method.tex	7	8	2$, $H/4{\times}W/4$, and $H/8{\times}W/8$). Following TriLiteNet~ , th
+section3_method.tex	7	64	ention Module (CAAM) semantic neck ( : $64\text{ ch}$, $H/8{\times}W/8$)
+section3_method.tex	7	8	M) semantic neck ( : $64\text{ ch}$, $H/8{\times}W/8$), a Drivable Area
+section3_method.tex	7	8	neck ( : $64\text{ ch}$, $H/8{\times}W/8$), a Drivable Area branch (
+section3_method.tex	7	8	k and a three-scale YOLO head across $H/8$--$H/32$).
+section3_method.tex	7	32	three-scale YOLO head across $H/8$--$H/32$).
+section3_method.tex	9	2	ane Geometry branch containing a stride-2 \HeadName{} ($56.9\text{k}$ p
+section3_method.tex	9	64	Fig.~ ) that fuses encoder skips $ $ ($64\text{ ch}$) and $ $ ($16\text
+section3_method.tex	9	16	er skips $ $ ($64\text{ ch}$) and $ $ ($16\text{ ch}$), paired with vect
+section3_method.tex	9	4	confidence map $C_{\text{ego}}$ and a $4\text{D}$ instance embedding a
+section3_method.tex	21	2	aption{Internal structure of the stride-2 \HeadName{} ($56.9\text{k}$ p
+section3_method.tex	21	3	ate encoder skips $ $ and $ $ before a $3{\times}3$ refinement block ( )
+section3_method.tex	21	3	er skips $ $ and $ $ before a $3{\times}3$ refinement block ( ) and thr
+section3_method.tex	21	1	efinement block ( ) and three parallel $1{\times}1$ heads for centerline
+section3_method.tex	21	1	block ( ) and three parallel $1{\times}1$ heads for centerline confide
+section3_method.tex	36	1	ometric Field & Centerline confidence ($1\text{ch}$), sub-pixel offset
+section3_method.tex	36	2	ence ($1\text{ch}$), sub-pixel offset ($2\text{ch}$), double-angle tang
+section3_method.tex	36	2	($2\text{ch}$), double-angle tangent ($2\text{ch}$) at $s{=}2$ \\
+section3_method.tex	36	2	le-angle tangent ($2\text{ch}$) at $s{=}2$ \\
+section3_method.tex	37	00	et Fields & All-marking confidence (BDD100K) and ego-lane confidence (CU
+section3_method.tex	40	2	ic Lane Head & Proposed Module & Stride-2 skip fusion + conv predictor
+section3_method.tex	41	2	\text{M}$ trunk + $s_4,s_2$ skips with $2$-class pixel classification (
+section3_method.tex	42	1	\ModelName{}-$S_1$ & Variant (BDD 1T Abl.) & Encoder + Semantic N
+section3_method.tex	43	-1	\ModelName{}-1T & Variant (CULane 1T) & CULa
+section3_method.tex	43	1	\ModelName{}-1T & Variant (CULane 1T) & CULane single-task specia
+section3_method.tex	43	4	) & CULane single-task specialist with $4\text{D}$ embedding ($0.76\tex
+section3_method.tex	44	4	o-lane confidence $C_{\text{ego}}$ and $4\text{D}$ instance embedding (
+section3_method.tex	52	2	ckness, the \HeadName{} maps its stride-2 features to a five-channel co
+section3_method.tex	57	0	g.~ a--b. Centerline confidence $C \in [0, 1]^{1\times (H/2)\times (W/2)
+section3_method.tex	57	1	a--b. Centerline confidence $C \in [0, 1]^{1\times (H/2)\times (W/2)}$
+section3_method.tex	57	1	b. Centerline confidence $C \in [0, 1]^{1\times (H/2)\times (W/2)}$ mea
+section3_method.tex	57	2	ne confidence $C \in [0, 1]^{1\times (H/2)\times (W/2)}$ measures norma
+section3_method.tex	57	2	e $C \in [0, 1]^{1\times (H/2)\times (W/2)}$ measures normalized proxim
+section3_method.tex	57	2	ixel offset $\mathbf{O} \in \mathbb{R}^{2\times (H/2)\times (W/2)}$ pre
+section3_method.tex	57	2	$\mathbf{O} \in \mathbb{R}^{2\times (H/2)\times (W/2)}$ predicts grid
+section3_method.tex	57	2	\in \mathbb{R}^{2\times (H/2)\times (W/2)}$ predicts grid displacement
+section3_method.tex	57	2	gle tangent $\mathbf{T} \in \mathbb{R}^{2\times (H/2)\times (W/2)}$ enc
+section3_method.tex	57	2	$\mathbf{T} \in \mathbb{R}^{2\times (H/2)\times (W/2)}$ encodes local
+section3_method.tex	57	2	\in \mathbb{R}^{2\times (H/2)\times (W/2)}$ encodes local orientation
+section3_method.tex	57	2	)}$ encodes local orientation as $(\cos 2\theta, \sin 2\theta)$, which
+section3_method.tex	57	2	cal orientation as $(\cos 2\theta, \sin 2\theta)$, which is $180^\circ$
+section3_method.tex	57	180	\cos 2\theta, \sin 2\theta)$, which is $180^\circ$-periodic ($\theta \equ
+section3_method.tex	59	0.5	de-$s$ lattice center $\mathbf{c} = s(j+0.5,\, i+0.5)$, nearest-neighbor
+section3_method.tex	59	0.5	ttice center $\mathbf{c} = s(j+0.5,\, i+0.5)$, nearest-neighbor search re
+section3_method.tex	63	1	1, & d \le 0.5, \\
+section3_method.tex	63	0.5	1, & d \le 0.5, \\
+section3_method.tex	64	2	\exp\!\big(-d^2 / (2\sigma^2)\big), & 0.5 < d
+section3_method.tex	64	2	\exp\!\big(-d^2 / (2\sigma^2)\big), & 0.5 < d \le
+section3_method.tex	64	2	\exp\!\big(-d^2 / (2\sigma^2)\big), & 0.5 < d \le 3\sigma,
+section3_method.tex	64	0.5	\exp\!\big(-d^2 / (2\sigma^2)\big), & 0.5 < d \le 3\sigma, \\
+section3_method.tex	64	3	(-d^2 / (2\sigma^2)\big), & 0.5 < d \le 3\sigma, \\
+section3_method.tex	65	0	0, & \text{otherwise},
+section3_method.tex	69	2	\mathbf{T}(\mathbf{c}) = (\cos 2\theta,\, \sin 2\theta) \qquad
+section3_method.tex	69	2	{T}(\mathbf{c}) = (\cos 2\theta,\, \sin 2\theta) \qquad (d \le r_{\text
+section3_method.tex	72	1	{reg}} = 2.0$ grid cells. Clamping $C{=}1$ inside $d \le 0.5$ assigns u
+section3_method.tex	72	0.5	d cells. Clamping $C{=}1$ inside $d \le 0.5$ assigns unit weight to cells
+section3_method.tex	77	00	tion and parameter-free decoding on BDD100K predictions: (a)~continuous
+section3_method.tex	77	2	\mathbf{O}, \mathbf{T}\}$ on the stride-2 lattice, (c)~Normal-direction
+section3_method.tex	85	1	\paragraph{Step 1: Confidence thresholding and
+section3_method.tex	85	2	and normal recovery.} Stride-$s$ ($s{=}2$) cell centers $\mathbf{c}_g
+section3_method.tex	85	0.5	s{=}2$) cell centers $\mathbf{c}_g = (j+0.5,\, i+0.5)$ with $\hat{C}(\mat
+section3_method.tex	85	0.5	ell centers $\mathbf{c}_g = (j+0.5,\, i+0.5)$ with $\hat{C}(\mathbf{c}_g)
+section3_method.tex	85	12	rs tangent angle $\hat{\theta} = \tfrac{1}{2}\operatorname{atan2}(\hat{T}_y
+section3_method.tex	87	2	\paragraph{Step 2: Normal-direction NMS.} Isotr
+section3_method.tex	87	3	ep 2: Normal-direction NMS.} Isotropic $3{\times}3$ max-pooling suppress
+section3_method.tex	87	3	mal-direction NMS.} Isotropic $3{\times}3$ max-pooling suppresses conse
+section3_method.tex	93	3	\paragraph{Step 3: Sub-pixel lifting and multi-
+section3_method.tex	98	00	igns rasterized mask rendering with BDD100K's downsampled annotations an
+section3_method.tex	98	0	ons and we set $\boldsymbol{\delta}_r = 0$ for polyline tracking ( ). R
+section3_method.tex	98	0.5	d at pixel centers $\mathbf{p} = (p_x{+}0.5,\, p_y{+}0.5)$:
+section3_method.tex	98	0.5	nters $\mathbf{p} = (p_x{+}0.5,\, p_y{+}0.5)$:
+section3_method.tex	100	2	M_w = \left\{ \mathbf{p} \in \mathbb{R}^2 : \min_{k} \operatorname{dist
+section3_method.tex	100	2	\big[\hat{\mathbf{c}}_k - \tfrac{\ell}{2}\hat{\mathbf{t}}_k,\; \hat{\ma
+section3_method.tex	100	2	_k,\; \hat{\mathbf{c}}_k + \tfrac{\ell}{2}\hat{\mathbf{t}}_k\big]\right)
+section3_method.tex	100	2	{\mathbf{t}}_k\big]\right) \le \frac{w}{2} \right\}.
+section3_method.tex	103	0	tained points ($\boldsymbol{\delta}_r{=}0$) bottom-to-top along $\hat{\
+section3_method.tex	103	4	long $\hat{\mathbf{t}}_k$ and optional $4\text{D}$ embeddings.
+section3_method.tex	117	2	e soft-negative focal loss~  ($\alpha{=}2, \beta{=}4$) over $C$, $\mathc
+section3_method.tex	117	4	tive focal loss~  ($\alpha{=}2, \beta{=}4$) over $C$, $\mathcal{L}_{\te
+section3_method.tex	117	-11	$\tanh$ outputs $\hat{\mathbf{T}} \in [-1,1]^2$ and ground truth $\mathbf
+section3_method.tex	117	2	h$ outputs $\hat{\mathbf{T}} \in [-1,1]^2$ and ground truth $\mathbf{T}
+section3_method.tex	117	1	uth $\mathbf{T}$ (Table~ ). In Dual and 1T variants, the head predicts
+section3_method.tex	117	-1	}0.55$, whereas single-task \ModelName{}-1T sets $\lambda_{\text{lane}}{
+section3_method.tex	129	2	t-negative focal loss & Unpadded stride-2 lattice & $1.0$ ($\alpha{=}2$
+section3_method.tex	129	2	ded stride-2 lattice & $1.0$ ($\alpha{=}2$, $\beta{=}4$) \\
+section3_method.tex	129	4	lattice & $1.0$ ($\alpha{=}2$, $\beta{=}4$) \\
+section3_method.tex	131	1	\tanh$ in canonical; $L_2$-norm in Dual/1T) \\
+section4_experiments.tex	5	00	te \ModelName{} on the deduplicated BDD100K locked test set against publ
+section4_experiments.tex	10	00	All BDD100K runs used a SHA-256-locked d
+section4_experiments.tex	10	256	All BDD100K runs used a SHA-256-locked deduplicated manifest
+section4_experiments.tex	10	256	te or cross-split frames ($4$ exact SHA-256 duplicates, $21$ perceptual
+section4_experiments.tex	10	00	es ($667$ clip IDs) overlapping the BDD100K 10k evaluation set. Because
+section4_experiments.tex	10	10	$667$ clip IDs) overlapping the BDD100K 10k evaluation set. Because all
+section4_experiments.tex	10	00	nated from   hosted on the Berkeley BDD100K mirror (see Declarations).
+section4_experiments.tex	12	8	ar in  . Table~  details the canonical $8$-epoch schedule ($8{\times}3{
+section4_experiments.tex	12	8	ails the canonical $8$-epoch schedule ($8{\times}3{,}500 = 28{,}000$ ste
+section4_experiments.tex	12	28000	$8$-epoch schedule ($8{\times}3{,}500 = 28{,}000$ steps at batch size $16$, $4
+section4_experiments.tex	12	448000	= 28{,}000$ steps at batch size $16$, $448{,}000$ sample updates, AdamW $\text
+section4_experiments.tex	12	2	000$ sample updates, AdamW $\text{lr}{=}2{\times}10^{-4}$, exponential m
+section4_experiments.tex	12	10	le updates, AdamW $\text{lr}{=}2{\times}10^{-4}$, exponential moving ave
+section4_experiments.tex	12	-4	pdates, AdamW $\text{lr}{=}2{\times}10^{-4}$, exponential moving average
+section4_experiments.tex	12	3	moving average [EMA] $0.999$). Legacy $3$-epoch controls trained for $
+section4_experiments.tex	12	3	Legacy $3$-epoch controls trained for $3{\times}3{,}000$ steps at batch
+section4_experiments.tex	12	3000	3$-epoch controls trained for $3{\times}3{,}000$ steps at batch size $8$ ($72
+section4_experiments.tex	12	8	$3{\times}3{,}000$ steps at batch size $8$ ($72{,}000$ samples, $\text{
+section4_experiments.tex	12	72000	imes}3{,}000$ steps at batch size $8$ ($72{,}000$ samples, $\text{lr}{=}10^{-4
+section4_experiments.tex	12	10	e $8$ ($72{,}000$ samples, $\text{lr}{=}10^{-4}$, no EMA); to isolate re
+section4_experiments.tex	12	-4	$ ($72{,}000$ samples, $\text{lr}{=}10^{-4}$, no EMA); to isolate represe
+section4_experiments.tex	12	8	om training budget, we trained matched $8$-epoch controls ( , $3$ seeds
+section4_experiments.tex	12	3	trained matched $8$-epoch controls ( , $3$ seeds, and  , seed $42$) und
+section4_experiments.tex	12	42	ch controls ( , $3$ seeds, and  , seed $42$) under identical $448{,}000$
+section4_experiments.tex	12	448000	eds, and  , seed $42$) under identical $448{,}000$-sample hyperparameters ($\la
+section4_experiments.tex	12	0.5	perparameters ($\lambda_{\text{lane}}{=}0.5$). Both $3$-epoch and $8$-epo
+section4_experiments.tex	12	3	($\lambda_{\text{lane}}{=}0.5$). Both $3$-epoch and $8$-epoch   varian
+section4_experiments.tex	12	8	ext{lane}}{=}0.5$). Both $3$-epoch and $8$-epoch   variants used the pl
+section4_experiments.tex	12	0.9	and   used Focal + Tversky ($\alpha{=}0.9, \beta{=}0.1$) loss under hig
+section4_experiments.tex	12	0.1	Focal + Tversky ($\alpha{=}0.9, \beta{=}0.1$) loss under higher learning
+section4_experiments.tex	12	1	at fixed $\tau{=}0.50$ peaked at epoch $1$ before foreground probabilit
+section4_experiments.tex	12	2	zes pixel controls.   defines Chamfer-F@2px, Double-Line Separation, Co
+section4_experiments.tex	16	00	\caption{BDD100K evaluation subsets, frozen-t
+section4_experiments.tex	25	00	BDD100K Val Calib & $2{,}000$ val &
+section4_experiments.tex	26	00	BDD100K Locked Test & $19{,}997$ tes
+section4_experiments.tex	27	00	BDD100K Full / Unseen Val & $9{,}996
+section4_experiments.tex	29	8	width curve (Fig.~ : $58.23\%$ peak IoU@8px) \\
+section4_experiments.tex	36	8	\caption{Canonical $8$-epoch training schedule (sha
+section4_experiments.tex	36	3	red by \ModelName{},  , and  ). Legacy $3$-epoch controls use $3{\times
+section4_experiments.tex	36	3	and  ). Legacy $3$-epoch controls use $3{\times}3{,}000$ steps at batch
+section4_experiments.tex	36	3000	Legacy $3$-epoch controls use $3{\times}3{,}000$ steps at batch size $8$ ($\t
+section4_experiments.tex	36	8	$3{\times}3{,}000$ steps at batch size $8$ ($\text{lr}{=}10^{-4}$, no E
+section4_experiments.tex	36	10	$ steps at batch size $8$ ($\text{lr}{=}10^{-4}$, no EMA).}
+section4_experiments.tex	36	-4	eps at batch size $8$ ($\text{lr}{=}10^{-4}$, no EMA).}
+section4_experiments.tex	44	5	pad) & Optimizer & AdamW (weight decay $5{\times}10^{-4}$) \\
+section4_experiments.tex	44	10	timizer & AdamW (weight decay $5{\times}10^{-4}$) \\
+section4_experiments.tex	44	-4	zer & AdamW (weight decay $5{\times}10^{-4}$) \\
+section4_experiments.tex	45	2	Geometric Lane Head) & Learning rate & $2 \times 10^{-4}$ (cosine, $500
+section4_experiments.tex	45	10	Lane Head) & Learning rate & $2 \times 10^{-4}$ (cosine, $500$ warmup s
+section4_experiments.tex	45	-4	e Head) & Learning rate & $2 \times 10^{-4}$ (cosine, $500$ warmup steps)
+section4_experiments.tex	47	42	eps (batch size $16$) & Random seeds & $42, 43, 44$ \\
+section4_experiments.tex	47	43	(batch size $16$) & Random seeds & $42, 43, 44$ \\
+section4_experiments.tex	47	44	ch size $16$) & Random seeds & $42, 43, 44$ \\
+section4_experiments.tex	48	2	Output stride & $s = 2$ ($192 \times 320$ lattice) &
+section4_experiments.tex	48	00	Calibration split & First $2{,}000$ BDD100K validation frames \\
+section4_experiments.tex	56	8	\ModelName{} outperformed released $8\text{ px}$ lightweight checkp
+section4_experiments.tex	56	2	}$ lightweight checkpoints and matched $2\text{ px}$ pixel controls acr
+section4_experiments.tex	56	00	ane metrics on the $19{,}997$-frame BDD100K locked test set (Table~ , Fi
+section4_experiments.tex	56	5	ross three tiers: Tier~A lists heavy ($>5\text{M}$) literature referenc
+section4_experiments.tex	56	10	$>5\text{M}$) literature references on $10\text{k}$-val alongside our re
+section4_experiments.tex	56	2	0\text{k}$-val alongside our retrained $2$-task $8\text{ px}$-supervise
+section4_experiments.tex	56	8	$-val alongside our retrained $2$-task $8\text{ px}$-supervised RoadGra
+section4_experiments.tex	56	8	FLOPs}$); Tier~B re-evaluates released $8\text{ px}$ lightweight checkp
+section4_experiments.tex	56	2	ight checkpoints; and Tier~C evaluates $2\text{ px}$-supervised pixel a
+section4_experiments.tex	56	3	xel and affinity baselines trained for $3$ and $8$ epochs on the identi
+section4_experiments.tex	56	8	affinity baselines trained for $3$ and $8$ epochs on the identical trun
+section4_experiments.tex	58	8	Released $8\text{ px}$ checkpoints in Tie
+section4_experiments.tex	58	2	red $21.87\%$--$22.74\%$ calibrated IoU@2px and $36.36\%$--$40.33\%$ Ch
+section4_experiments.tex	58	2	@2px and $36.36\%$--$40.33\%$ Chamfer-F@2px on locked test. \ModelName{
+section4_experiments.tex	58	2	{ GFLOPs}$) raised calibrated Chamfer-F@2px by $+23.60$ points over Twi
+section4_experiments.tex	58	8	xt{ GFLOPs}$) and raised calibrated IoU@8px by $+10.01$ points over Twi
+section4_experiments.tex	58	2	er RoadGraphFormer ($44.14\%$ Chamfer-F@2px, $53.49\%$ calibrated IoU@8
+section4_experiments.tex	58	8	Chamfer-F@2px, $53.49\%$ calibrated IoU@8px), \ModelName{} led by $+19.
+section4_experiments.tex	58	2	\ModelName{} led by $+19.79$ Chamfer-F@2px points and $+5.60$ calibrat
+section4_experiments.tex	58	8	F@2px points and $+5.60$ calibrated IoU@8px points at $13{\times}$ fewe
+section4_experiments.tex	60	8	Under matched $8$-epoch, $448{,}000$-sample tr
+section4_experiments.tex	60	448000	Under matched $8$-epoch, $448{,}000$-sample training (Tier~C), \M
+section4_experiments.tex	60	2	lName{} led three-seed   by $+3.11$ IoU@2px points ($31.04\%$ vs.\ $27.
+section4_experiments.tex	60	8	$31.04\%$ vs.\ $27.93\%$), $+22.22$ IoU@8px points ($59.09\%$ vs.\ $36.
+section4_experiments.tex	60	2	vs.\ $36.87\%$), and $+6.67$ Chamfer-F@2px points ($63.93\%$ vs.\ $57.
+section4_experiments.tex	60	3	). \ModelName{} also led the strongest $3$-epoch baseline ( : $29.07\%$
+section4_experiments.tex	60	2	st $3$-epoch baseline ( : $29.07\%$ IoU@2px, $46.35\%$ IoU@8px, $55.66\
+section4_experiments.tex	60	8	ne ( : $29.07\%$ IoU@2px, $46.35\%$ IoU@8px, $55.66\%$ Chamfer-F@2px).
+section4_experiments.tex	60	2	$46.35\%$ IoU@8px, $55.66\%$ Chamfer-F@2px). Session-clustered bootstr
+section4_experiments.tex	60	2	gnificant gains over  ,  , and   on IoU@2px, IoU@8px, Chamfer-F@2px, an
+section4_experiments.tex	60	8	gains over  ,  , and   on IoU@2px, IoU@8px, Chamfer-F@2px, and double-
+section4_experiments.tex	60	2	, and   on IoU@2px, IoU@8px, Chamfer-F@2px, and double-line separation
+section4_experiments.tex	64	00	\caption{Main benchmark on BDD100K locked test ($19{,}997$ fram
+section4_experiments.tex	64	5	ames, $384{\times}640$). Tier~A shows $>5\text{M}$ literature reference
+section4_experiments.tex	64	10	$>5\text{M}$ literature references on $10\text{k}$-val ($^\ddagger$) al
+section4_experiments.tex	64	8	-val ($^\ddagger$) alongside retrained $8\text{ px}$-supervised RoadGra
+section4_experiments.tex	64	2	text{ px}$-supervised RoadGraphFormer ($2$ tasks, no Det head); Tier~B
+section4_experiments.tex	64	8	et head); Tier~B re-evaluates released $8\text{ px}$ lightweight checkp
+section4_experiments.tex	64	2	ghtweight checkpoints; Tier~C compares $2\text{ px}$ controls trained o
+section4_experiments.tex	64	3	0.20$ floor;   allows $\tau \ge 0.05$); 3-seed entries show mean $\pm$
+section4_experiments.tex	64	3	3-seed entries show mean $\pm$ SD ($n{=}3$). Det AP50: $68.42{\pm}.02\%
+section4_experiments.tex	64	0	es show mean $\pm$ SD ($n{=}3$). Det AP50: $68.42{\pm}.02\%$ (\ModelNam
+section4_experiments.tex	64	02	pm$ SD ($n{=}3$). Det AP50: $68.42{\pm}.02\%$ (\ModelName{}), $69.27{\pm
+section4_experiments.tex	64	31	{\pm}.02\%$ (\ModelName{}), $69.27{\pm}.31\%$ ( ), $69.50\%$ ( ), $68.88
+section4_experiments.tex	71	2	rams & GFLOPs & Det AP & DA mIoU & Lane@2px (def / cal) & Lane@8px (def
+section4_experiments.tex	71	8	& DA mIoU & Lane@2px (def / cal) & Lane@8px (def / cal) & Chamfer-F@2px
+section4_experiments.tex	71	2	cal) & Lane@8px (def / cal) & Chamfer-F@2px (cal) \\
+section4_experiments.tex	73	9	\multicolumn{9}{@{}l}{\textit{Tier A: Heavy ($
+section4_experiments.tex	73	5	olumn{9}{@{}l}{\textit{Tier A: Heavy ($>5\text{M}$) Literature Referenc
+section4_experiments.tex	73	10	($>5\text{M}$) Literature References ($10\text{k}$-Val$^\ddagger$) and
+section4_experiments.tex	73	8	text{k}$-Val$^\ddagger$) and Retrained $8\text{ px}$ Reference}} \\
+section4_experiments.tex	74	3	YOLOP~  & 3 & 7.90M & -- & 76.5$^\ddagger
+section4_experiments.tex	74	0	& 3 & 7.90M & -- & 76.5$^\ddagger$ (AP50) & 91.5$^\ddagger$ & -- & 26.
+section4_experiments.tex	75	3	HybridNets~  & 3 & 12.83M & -- & 77.3$^\ddagge
+section4_experiments.tex	75	0	& 3 & 12.83M & -- & 77.3$^\ddagger$ (AP50) & 90.5$^\ddagger$ & -- & 31.
+section4_experiments.tex	76	3	YOLOPX~  & 3 & 32.90M & -- & 83.3$^\ddagge
+section4_experiments.tex	76	0	& 3 & 32.90M & -- & 83.3$^\ddagger$ (AP50) & 93.2$^\ddagger$ & -- & 27.
+section4_experiments.tex	77	3	YOLOPv2~  & 3 & 38.90M & -- & 83.4$^\ddagge
+section4_experiments.tex	77	0	& 3 & 38.90M & -- & 83.4$^\ddagger$ (AP50) & 93.2$^\ddagger$ & -- & 27.
+section4_experiments.tex	78	8	RoadGraphFormer~  (lit., 8 px) & 2 (D+L) & 30.91M & 189.
+section4_experiments.tex	78	2	RoadGraphFormer~  (lit., 8 px) & 2 (D+L) & 30.91M & 189.29 & --
+section4_experiments.tex	79	8	RoadGraphFormer~  (retrained, 8 px) & 2 (D+L) & 30.91M & 189.
+section4_experiments.tex	79	2	RoadGraphFormer~  (retrained, 8 px) & 2 (D+L) & 30.91M & 189.27 & --
+section4_experiments.tex	81	9	\multicolumn{9}{@{}l}{\textit{Tier B: Released
+section4_experiments.tex	81	8	{@{}l}{\textit{Tier B: Released Public $8\text{ px}$ Checkpoints Re-Eva
+section4_experiments.tex	82	2	TwinLiteNet+-Medium~  & 2 (D+L) & 0.48M & 8.90 & -- & 9
+section4_experiments.tex	83	2	TwinLiteNet+-Large~  & 2 (D+L) & 1.94M & 34.42 & -- &
+section4_experiments.tex	84	2	TwinMixing-Large~  & 2 (D+L) & 1.50M & 26.41 & -- &
+section4_experiments.tex	85	3	TriLiteNet-Small~  & 3 & 0.59M & 3.90 & 31.09 & 90.7
+section4_experiments.tex	86	3	TriLiteNet-Base~  & 3 & 2.35M & 15.37 & 39.14 & 92.
+section4_experiments.tex	87	1	HSCM-Lane-S~  & 1 (L) & 5.17M & 34.51 & -- & --
+section4_experiments.tex	89	9	\multicolumn{9}{@{}l}{\textit{Tier C: Same-Spl
+section4_experiments.tex	89	2	mn{9}{@{}l}{\textit{Tier C: Same-Split $2\text{ px}$-Supervised Baselin
+section4_experiments.tex	89	3	it $2\text{ px}$-Supervised Baselines ($3$-Epoch and Matched $8$-Epoch
+section4_experiments.tex	89	8	vised Baselines ($3$-Epoch and Matched $8$-Epoch Schedules)}} \\
+section4_experiments.tex	90	2	TriLiteNet-2px~  (no skips, 3 ep) & 3 & 2.
+section4_experiments.tex	90	3	TriLiteNet-2px~  (no skips, 3 ep) & 3 & 2.35M & 15.37 & 40.
+section4_experiments.tex	90	3	TriLiteNet-2px~  (no skips, 3 ep) & 3 & 2.35M & 15.37 & 40.05 & 92.
+section4_experiments.tex	91	2	TriLiteNet-2px-8ep (no skips, std / ext) &
+section4_experiments.tex	91	8	TriLiteNet-2px-8ep (no skips, std / ext) & 3 &
+section4_experiments.tex	91	3	LiteNet-2px-8ep (no skips, std / ext) & 3 & 2.35M & 15.37 & 40.09 & 92.
+section4_experiments.tex	92	3	LaneAF-MTL~  (reimpl., 3 ep) & 3 & 2.37M & 16.41 & 39.
+section4_experiments.tex	92	3	LaneAF-MTL~  (reimpl., 3 ep) & 3 & 2.37M & 16.41 & 39.76 & 92.
+section4_experiments.tex	93	3	PixelHead (skips, 3 ep) & 3 & 2.37M & 16.41 & 39.
+section4_experiments.tex	93	3	PixelHead (skips, 3 ep) & 3 & 2.37M & 16.41 & 39.91 & 92.
+section4_experiments.tex	94	8	PixelHead-8ep (skips, 3-seed, std) & 3 &
+section4_experiments.tex	94	3	PixelHead-8ep (skips, 3-seed, std) & 3 & 2.37M & 16.4
+section4_experiments.tex	94	3	PixelHead-8ep (skips, 3-seed, std) & 3 & 2.37M & 16.41 & \textbf{40.
+section4_experiments.tex	94	06	3 & 2.37M & 16.41 & \textbf{40.14$\pm$.06} & 92.29$\pm$.01 & 23.70$\pm$.
+section4_experiments.tex	94	01	1 & \textbf{40.14$\pm$.06} & 92.29$\pm$.01 & 23.70$\pm$.12 / 25.97$^*$$\
+section4_experiments.tex	94	12	4$\pm$.06} & 92.29$\pm$.01 & 23.70$\pm$.12 / 25.97$^*$$\pm$.15 & 16.35$\
+section4_experiments.tex	94	15	pm$.01 & 23.70$\pm$.12 / 25.97$^*$$\pm$.15 & 16.35$\pm$.12 / 35.51$\pm$1
+section4_experiments.tex	94	12	pm$.12 / 25.97$^*$$\pm$.15 & 16.35$\pm$.12 / 35.51$\pm$1.90 & 55.52$\pm$
+section4_experiments.tex	94	21	5$\pm$.12 / 35.51$\pm$1.90 & 55.52$\pm$.21 \\
+section4_experiments.tex	95	8	PixelHead-8ep (skips, 3-seed, ext $\ge .0
+section4_experiments.tex	95	3	PixelHead-8ep (skips, 3-seed, ext $\ge .05$) & 3 & 2.
+section4_experiments.tex	95	05	PixelHead-8ep (skips, 3-seed, ext $\ge .05$) & 3 & 2.37M & 16.41 & \text
+section4_experiments.tex	95	3	ad-8ep (skips, 3-seed, ext $\ge .05$) & 3 & 2.37M & 16.41 & \textbf{40.
+section4_experiments.tex	95	06	3 & 2.37M & 16.41 & \textbf{40.14$\pm$.06} & 92.29$\pm$.01 & 23.70$\pm$.
+section4_experiments.tex	95	01	1 & \textbf{40.14$\pm$.06} & 92.29$\pm$.01 & 23.70$\pm$.12 / 27.93$\pm$.
+section4_experiments.tex	95	12	4$\pm$.06} & 92.29$\pm$.01 & 23.70$\pm$.12 / 27.93$\pm$.19 & 16.35$\pm$.
+section4_experiments.tex	95	19	29$\pm$.01 & 23.70$\pm$.12 / 27.93$\pm$.19 & 16.35$\pm$.12 / 36.87$\pm$.
+section4_experiments.tex	95	12	70$\pm$.12 / 27.93$\pm$.19 & 16.35$\pm$.12 / 36.87$\pm$.30 & 57.26$\pm$.
+section4_experiments.tex	95	30	93$\pm$.19 & 16.35$\pm$.12 / 36.87$\pm$.30 & 57.26$\pm$.18 \\
+section4_experiments.tex	95	18	35$\pm$.12 / 36.87$\pm$.30 & 57.26$\pm$.18 \\
+section4_experiments.tex	96	-3	\ModelName{}-3ep (control) & 3 & 2.37M & 16.
+section4_experiments.tex	96	3	\ModelName{}-3ep (control) & 3 & 2.37M & 16.42 & 39.78 & 92.
+section4_experiments.tex	97	-8	\textbf{\ModelName{}-8ep (Proposed, 3-seed)} & 3 & 2
+section4_experiments.tex	97	3	\textbf{\ModelName{}-8ep (Proposed, 3-seed)} & 3 & 2.37M & 16.42 &
+section4_experiments.tex	97	3	{\ModelName{}-8ep (Proposed, 3-seed)} & 3 & 2.37M & 16.42 & 39.27$\pm$.
+section4_experiments.tex	97	01	seed)} & 3 & 2.37M & 16.42 & 39.27$\pm$.01 & 92.15$\pm$.01 & \textbf{30.
+section4_experiments.tex	97	01	7M & 16.42 & 39.27$\pm$.01 & 92.15$\pm$.01 & \textbf{30.97$\pm$.09 / 31.
+section4_experiments.tex	97	09	01 & 92.15$\pm$.01 & \textbf{30.97$\pm$.09 / 31.04$\pm$.10} & \textbf{58
+section4_experiments.tex	97	10	01 & \textbf{30.97$\pm$.09 / 31.04$\pm$.10} & \textbf{58.82$\pm$.13 / 59.
+section4_experiments.tex	97	13	9 / 31.04$\pm$.10} & \textbf{58.82$\pm$.13 / 59.09$\pm$.11} & \textbf{63
+section4_experiments.tex	97	11	0} & \textbf{58.82$\pm$.13 / 59.09$\pm$.11} & \textbf{63.93$\pm$.26} \\
+section4_experiments.tex	97	26	3 / 59.09$\pm$.11} & \textbf{63.93$\pm$.26} \\
+section4_experiments.tex	105	2	caption{Calibrated centerline Chamfer-F@2px versus inference compute (G
+section4_experiments.tex	105	00	(GFLOPs at $384{\times}640$) on the BDD100K locked test set ($19{,}997$
+section4_experiments.tex	105	0.75	$) and single-task \ModelName{}-$S_1$ ($0.75\text{M}$, $12.82\text{ GFLOPs
+section4_experiments.tex	114	3	lization accuracy (Table~ ). Replacing $3{\times}3$ isotropic   suppress
+section4_experiments.tex	114	3	accuracy (Table~ ). Replacing $3{\times}3$ isotropic   suppression with
+section4_experiments.tex	114	2	ection NMS raised locked-test tuned IoU@2px by $+15.28$ points ($12.60\
+section4_experiments.tex	114	8	points ($12.60\% \to 27.88\%$) and IoU@8px by $+20.48$ points ($35.13\
+section4_experiments.tex	114	1	$\mathbf{O}$ alongside $\mathbf{T}$ cut 1D normal localization MAE from
+section4_experiments.tex	114	2	{ px}$, further raising locked-test IoU@2px to $29.75\%$, IoU@8px to $5
+section4_experiments.tex	114	8	g locked-test IoU@2px to $29.75\%$, IoU@8px to $57.03\%$, and Chamfer-F
+section4_experiments.tex	114	2	%$, IoU@8px to $57.03\%$, and Chamfer-F@2px from $58.88\%$ to $62.12\%$
+section4_experiments.tex	114	2	\%$ to $62.12\%$ (versus $49.51\%$ for $2\text{ px}$ segmentation on th
+section4_experiments.tex	114	1	ng $\hat{\mathbf{O}}$ similarly reduced 1D normal MAE by $13.5\%$ ($0.9
+section4_experiments.tex	118	2	xt{M}$, $384{\times}640$). Overlap (IoU@2px, IoU@8px) and Chamfer-F@2px
+section4_experiments.tex	118	8	384{\times}640$). Overlap (IoU@2px, IoU@8px) and Chamfer-F@2px for Norm
+section4_experiments.tex	118	2	verlap (IoU@2px, IoU@8px) and Chamfer-F@2px for Normal-NMS arms were ev
+section4_experiments.tex	118	1000	ries ($^\dagger$) were recorded on the $1{,}000$-frame validation calibration
+section4_experiments.tex	118	1	frame validation calibration split, and 1D normal MAE was measured at f
+section4_experiments.tex	118	1000	was measured at fixed $\tau{=}0.55$ on $1{,}000$ validation frames.}
+section4_experiments.tex	125	2	$C$ & $\mathbf{O}$ & $\mathbf{T}$ & IoU@2px (raw / tuned) & IoU@8px (tu
+section4_experiments.tex	125	8	athbf{T}$ & IoU@2px (raw / tuned) & IoU@8px (tuned) & Chamfer-F@2px & 1
+section4_experiments.tex	125	2	/ tuned) & IoU@8px (tuned) & Chamfer-F@2px & 1D Normal MAE (px) \\
+section4_experiments.tex	125	1	ed) & IoU@8px (tuned) & Chamfer-F@2px & 1D Normal MAE (px) \\
+section4_experiments.tex	127	2	Pixel Seg-2px ($S_1$ trunk) & -- & -- & -
+section4_experiments.tex	136	8	(Table~ , Fig.~ ). Moving from public $8\text{ px}$   to $2\text{ px}$
+section4_experiments.tex	136	2	Moving from public $8\text{ px}$   to $2\text{ px}$ supervision ( ) ra
+section4_experiments.tex	136	2	$ supervision ( ) raised calibrated IoU@2px ($21.87\% \to 25.83\%$) and
+section4_experiments.tex	136	2	x ($21.87\% \to 25.83\%$) and Chamfer-F@2px ($36.36\% \to 47.58\%$), wh
+section4_experiments.tex	136	2	4, s_2$ skips ( ) lifted calibrated IoU@2px to $29.07\%$; adding clDice
+section4_experiments.tex	136	2	adding clDice~  reduced calibrated IoU@2px to $18.21\%$. Under matched
+section4_experiments.tex	136	8	ed IoU@2px to $18.21\%$. Under matched $8$-epoch training, \ModelName{}
+section4_experiments.tex	140	8035	decomposition across full, Night ($n{=}8{,}035$), and Rainy ($n{=}1{,}306$)
+section4_experiments.tex	140	1306	Night ($n{=}8{,}035$), and Rainy ($n{=}1{,}306$) subsets. Steps~0--4 trace s
+section4_experiments.tex	140	0	nd Rainy ($n{=}1{,}306$) subsets. Steps~0--4 trace stroke thickness, en
+section4_experiments.tex	140	-4	Rainy ($n{=}1{,}306$) subsets. Steps~0--4 trace stroke thickness, encod
+section4_experiments.tex	140	8	mathbf{O}, \mathbf{T}\}$ geometry, and $8$-epoch training;   denotes $\
+section4_experiments.tex	147	2	Step & Configuration & GFLOPs & IoU@2px (def / cal) & cal IoU@8px &
+section4_experiments.tex	147	8	GFLOPs & IoU@2px (def / cal) & cal IoU@8px & Chamfer-F@2px (cal) & Nig
+section4_experiments.tex	147	2	x (def / cal) & cal IoU@8px & Chamfer-F@2px (cal) & Night / Rainy cal2
+section4_experiments.tex	149	0	0 & TriLiteNet-Base~  (public,
+section4_experiments.tex	149	8	0 & TriLiteNet-Base~  (public, 8 px) & 15.37 & 21.87 / 21.87 &
+section4_experiments.tex	150	1	1 & + GT-2px (TriLiteNet-2px, n
+section4_experiments.tex	150	2	1 & + GT-2px (TriLiteNet-2px, no skips,
+section4_experiments.tex	150	2	1 & + GT-2px (TriLiteNet-2px, no skips, 3 ep) & 15.37 &
+section4_experiments.tex	150	3	1 & + GT-2px (TriLiteNet-2px, no skips, 3 ep) & 15.37 & 22.68 / 25.83 &
+section4_experiments.tex	151	1	1b & + GT-2px (TriLiteNet-2px-8
+section4_experiments.tex	151	2	1b & + GT-2px (TriLiteNet-2px-8ep, ext) &
+section4_experiments.tex	151	2	1b & + GT-2px (TriLiteNet-2px-8ep, ext) & 15.37 & 23.86 /
+section4_experiments.tex	151	8	1b & + GT-2px (TriLiteNet-2px-8ep, ext) & 15.37 & 23.86 / 26.
+section4_experiments.tex	152	3	-- & + PixelHead + clDice~  (3 ep) & 16.41 & 16.34 / 18.21 &
+section4_experiments.tex	153	2	2 & + PixelHead (skips, 3 ep) &
+section4_experiments.tex	153	3	2 & + PixelHead (skips, 3 ep) & 16.41 & 29.04 / 29.07 &
+section4_experiments.tex	154	2	2b & + PixelHead-8ep (skips, 3-
+section4_experiments.tex	154	8	2b & + PixelHead-8ep (skips, 3-seed, ext) & 16.4
+section4_experiments.tex	154	3	2b & + PixelHead-8ep (skips, 3-seed, ext) & 16.41 & 23.70 /
+section4_experiments.tex	155	3	3 & + Geometric Field $\{C, \ma
+section4_experiments.tex	155	3	mathbf{O}, \mathbf{T}\}$ (\ModelName{}, 3 ep) & 16.42 & 28.61 / 28.88 &
+section4_experiments.tex	156	4	\textbf{4} & \textbf{+ Extended 8-ep Sch
+section4_experiments.tex	156	8	\textbf{4} & \textbf{+ Extended 8-ep Schedule (\ModelName{}, 3-
+section4_experiments.tex	156	3	+ Extended 8-ep Schedule (\ModelName{}, 3-seed)} & 16.42 & \textbf{30.9
+section4_experiments.tex	164	0	on{Waterfall decomposition across Steps~0--4 on the BDD100K locked test
+section4_experiments.tex	164	-4	{Waterfall decomposition across Steps~0--4 on the BDD100K locked test se
+section4_experiments.tex	164	00	omposition across Steps~0--4 on the BDD100K locked test set ($19{,}997$
+section4_experiments.tex	164	2	K locked test set ($19{,}997$ frames): $2\text{ px}$ supervision and en
+section4_experiments.tex	164	8	bf{O}, \mathbf{T}\}$ regression drives $8\text{ px}$ protocol transfer
+section4_experiments.tex	168	42	e-seed \ModelName{} achieved $45.58\pm0.42\%$ raw double-line separation
+section4_experiments.tex	168	59	ragmentation), compared with $27.52\pm0.59\%$ for  , $30.57\%$ for  , $3
+section4_experiments.tex	168	8	%$ for  , and $10.80\%$--$14.82\%$ for $8\text{ px}$ baselines (Tables~
+section4_experiments.tex	168	8	72\%$ for   and $1.08\%$--$2.74\%$ for $8\text{ px}$ models), whereas
+section4_experiments.tex	170	2	, we normalized all models to a common $2\text{ px}$ skeletonized thick
+section4_experiments.tex	170	10	( ) and swept pair spacing $d \in [2.5,10], [4,12], [6,16]\text{ px}$ a
+section4_experiments.tex	170	412	nd swept pair spacing $d \in [2.5,10], [4,12], [6,16]\text{ px}$ and tange
+section4_experiments.tex	170	616	pair spacing $d \in [2.5,10], [4,12], [6,16]\text{ px}$ and tangent align
+section4_experiments.tex	170	0.90	ent alignment $|\cos\Delta\theta| \in \{0.90, 0.94, 0.97\}$ (Table~ ). Und
+section4_experiments.tex	170	0.97	t $|\cos\Delta\theta| \in \{0.90, 0.94, 0.97\}$ (Table~ ). Under  , three-
+section4_experiments.tex	170	48	seed \ModelName{} maintained $43.48\pm0.48\%$ separation ($|\cos\Delta\t
+section4_experiments.tex	170	10	cos\Delta\theta|{\ge}0.94$, $d \in [2.5,10]$) and led   ($32.35\%$) and
+section4_experiments.tex	174	00	al structure on the first $2{,}000$ BDD100K locked-test frames ($13{,}81
+section4_experiments.tex	181	2	Model & Junc IoU@2px & Junc Rec@3px & Para IoU@2
+section4_experiments.tex	181	3	Model & Junc IoU@2px & Junc Rec@3px & Para IoU@2px & Double-Lin
+section4_experiments.tex	181	2	Junc IoU@2px & Junc Rec@3px & Para IoU@2px & Double-Line Sep. & Connec
+section4_experiments.tex	183	8	TriLiteNet-Base (public, 8 px) & 28.07 & 80.85 & 28.28 &
+section4_experiments.tex	184	8	TwinMixing-Large (public, 8 px) & 28.93 & 79.62 & 27.87 &
+section4_experiments.tex	185	8	TwinLiteNet+-Large (public, 8 px) & 27.91 & 77.58 & 26.71 &
+section4_experiments.tex	186	8	RoadGraphFormer (30.91M, 8 px) & 29.83 & 79.46 & 29.83 &
+section4_experiments.tex	187	3	LaneAF-MTL (reimpl., 3 ep) & 18.26 & 51.71 & 23.90 &
+section4_experiments.tex	188	3	PixelHead+clDice (3 ep) & 24.64 & \textbf{92.23}
+section4_experiments.tex	189	2	TriLiteNet-2px (3 ep) & 23.54 & 59.10 & 26
+section4_experiments.tex	189	3	TriLiteNet-2px (3 ep) & 23.54 & 59.10 & 26.68 &
+section4_experiments.tex	190	2	TriLiteNet-2px-8ep (s42) & 24.22 & 60.38 &
+section4_experiments.tex	190	8	TriLiteNet-2px-8ep (s42) & 24.22 & 60.38 & 27.
+section4_experiments.tex	190	2	TriLiteNet-2px-8ep (s42) & 24.22 & 60.38 & 27.28 & 32
+section4_experiments.tex	191	3	PixelHead (3 ep) & \textbf{32.19} & 81.16
+section4_experiments.tex	192	8	PixelHead-8ep (3-seed) & 24.52$\pm$.18 &
+section4_experiments.tex	192	3	PixelHead-8ep (3-seed) & 24.52$\pm$.18 & 59.28
+section4_experiments.tex	192	18	PixelHead-8ep (3-seed) & 24.52$\pm$.18 & 59.28$\pm$.40 & 26.75$\pm$.
+section4_experiments.tex	192	40	p (3-seed) & 24.52$\pm$.18 & 59.28$\pm$.40 & 26.75$\pm$.19 & 27.52$\pm$.
+section4_experiments.tex	192	19	52$\pm$.18 & 59.28$\pm$.40 & 26.75$\pm$.19 & 27.52$\pm$.59 & 42.69$\pm$.
+section4_experiments.tex	192	59	28$\pm$.40 & 26.75$\pm$.19 & 27.52$\pm$.59 & 42.69$\pm$.67 & 32.34$\pm$.
+section4_experiments.tex	192	67	75$\pm$.19 & 27.52$\pm$.59 & 42.69$\pm$.67 & 32.34$\pm$.75 & 8.56$\pm$.1
+section4_experiments.tex	192	75	52$\pm$.59 & 42.69$\pm$.67 & 32.34$\pm$.75 & 8.56$\pm$.19 \\
+section4_experiments.tex	192	19	.69$\pm$.67 & 32.34$\pm$.75 & 8.56$\pm$.19 \\
+section4_experiments.tex	193	-3	\ModelName{}-3ep (control) & 28.82 & 78.39 &
+section4_experiments.tex	194	2	\ModelName{}-s42 ($w{=}6.0\text{ px}$ render)
+section4_experiments.tex	195	-8	\textbf{\ModelName{}-8ep (3-seed, $w{=}2.5$)} & 31.7
+section4_experiments.tex	195	3	\textbf{\ModelName{}-8ep (3-seed, $w{=}2.5$)} & 31.75$\pm
+section4_experiments.tex	195	20	}-8ep (3-seed, $w{=}2.5$)} & 31.75$\pm$.20 & 81.06$\pm$.34 & \textbf{33.
+section4_experiments.tex	195	34	w{=}2.5$)} & 31.75$\pm$.20 & 81.06$\pm$.34 & \textbf{33.49$\pm$.20} & \t
+section4_experiments.tex	195	20	20 & 81.06$\pm$.34 & \textbf{33.49$\pm$.20} & \textbf{45.58$\pm$.42} & 70
+section4_experiments.tex	195	42	tbf{33.49$\pm$.20} & \textbf{45.58$\pm$.42} & 70.87$\pm$.32 & 23.68$\pm$.
+section4_experiments.tex	195	32	} & \textbf{45.58$\pm$.42} & 70.87$\pm$.32 & 23.68$\pm$.07 & 9.75$\pm$.1
+section4_experiments.tex	195	07	8$\pm$.42} & 70.87$\pm$.32 & 23.68$\pm$.07 & 9.75$\pm$.17 \\
+section4_experiments.tex	195	17	.87$\pm$.32 & 23.68$\pm$.07 & 9.75$\pm$.17 \\
+section4_experiments.tex	202	2	s comparing raw outputs against common $2\text{ px}$ skeletonized thick
+section4_experiments.tex	202	0.90	.94$. Varying $|\cos\Delta\theta| \in \{0.90, 0.94, 0.97\}$ at $d \in [2.5
+section4_experiments.tex	202	0.97	g $|\cos\Delta\theta| \in \{0.90, 0.94, 0.97\}$ at $d \in [2.5,10]$ change
+section4_experiments.tex	202	10	in \{0.90, 0.94, 0.97\}$ at $d \in [2.5,10]$ changes \ModelName{} raw se
+section4_experiments.tex	202	0.15	\ModelName{} raw separation by at most $0.15\text{ pp}$ ($45.54\% / 45.58\
+section4_experiments.tex	209	10	Model & Raw $[2.5,10]$ &   $[2.5,10]$ &   $[4,12]$
+section4_experiments.tex	209	10	Model & Raw $[2.5,10]$ &   $[2.5,10]$ &   $[4,12]$ &   $[6,16]$ &
+section4_experiments.tex	209	412	l & Raw $[2.5,10]$ &   $[2.5,10]$ &   $[4,12]$ &   $[6,16]$ & Frag.\ ( , $
+section4_experiments.tex	209	616	,10]$ &   $[2.5,10]$ &   $[4,12]$ &   $[6,16]$ & Frag.\ ( , $\downarrow$)
+section4_experiments.tex	211	8	TriLiteNet-Base (8 px) & 10.80 & 11.06 & 16.24 &
+section4_experiments.tex	212	8	RoadGraphFormer (8 px) & 14.26 & 15.56 & 21.95 &
+section4_experiments.tex	213	8	TwinLiteNet+-Large (8 px) & 14.82 & 14.75 & 20.12 &
+section4_experiments.tex	214	3	PixelHead+clDice (3 ep) & 6.57 & 8.27 & 11.94 & 1
+section4_experiments.tex	215	3	LaneAF-MTL (3 ep) & 20.88 & 18.96 & 23.32 &
+section4_experiments.tex	216	8	PixelHead-8ep (3-seed) & 27.52$\pm$.59 &
+section4_experiments.tex	216	3	PixelHead-8ep (3-seed) & 27.52$\pm$.59 & 28.05
+section4_experiments.tex	216	59	PixelHead-8ep (3-seed) & 27.52$\pm$.59 & 28.05$\pm$.42 & 31.93$\pm$.
+section4_experiments.tex	216	42	p (3-seed) & 27.52$\pm$.59 & 28.05$\pm$.42 & 31.93$\pm$.47 & 33.83$\pm$.
+section4_experiments.tex	216	47	52$\pm$.59 & 28.05$\pm$.42 & 31.93$\pm$.47 & 33.83$\pm$.41 & 31.46$\pm$.
+section4_experiments.tex	216	41	05$\pm$.42 & 31.93$\pm$.47 & 33.83$\pm$.41 & 31.46$\pm$.75 & 6.67$\pm$.1
+section4_experiments.tex	216	75	93$\pm$.47 & 33.83$\pm$.41 & 31.46$\pm$.75 & 6.67$\pm$.10 \\
+section4_experiments.tex	216	10	.83$\pm$.41 & 31.46$\pm$.75 & 6.67$\pm$.10 \\
+section4_experiments.tex	217	3	PixelHead (3 ep) & 30.57 & 31.13 & 39.37 &
+section4_experiments.tex	218	2	TriLiteNet-2px-8ep (s42) & 32.61 & 32.35 &
+section4_experiments.tex	218	8	TriLiteNet-2px-8ep (s42) & 32.61 & 32.35 & 35.
+section4_experiments.tex	218	2	TriLiteNet-2px-8ep (s42) & 32.61 & 32.35 & 35.91 & 37
+section4_experiments.tex	219	-8	\textbf{\ModelName{}-8ep (3-seed, $w{=}2.5$)} & \tex
+section4_experiments.tex	219	3	\textbf{\ModelName{}-8ep (3-seed, $w{=}2.5$)} & \textbf{4
+section4_experiments.tex	219	42	-seed, $w{=}2.5$)} & \textbf{45.58$\pm$.42} & \textbf{43.48$\pm$.48} & \t
+section4_experiments.tex	219	48	tbf{45.58$\pm$.42} & \textbf{43.48$\pm$.48} & \textbf{51.70$\pm$.42} & \t
+section4_experiments.tex	219	42	tbf{43.48$\pm$.48} & \textbf{51.70$\pm$.42} & \textbf{56.88$\pm$.44} & 22
+section4_experiments.tex	219	44	tbf{51.70$\pm$.42} & \textbf{56.88$\pm$.44} & 22.65$\pm$.17 & 7.44$\pm$.0
+section4_experiments.tex	219	17	} & \textbf{56.88$\pm$.44} & 22.65$\pm$.17 & 7.44$\pm$.09 \\
+section4_experiments.tex	219	09	88$\pm$.44} & 22.65$\pm$.17 & 7.44$\pm$.09 \\
+section4_experiments.tex	227	2	me{} checkpoint peaked at $31.24\%$ on $2\text{ px}$ targets ($w{=}2.5$
+section4_experiments.tex	227	8	$ targets ($w{=}2.5$) and $58.23\%$ on $8\text{ px}$ targets ($w{=}6.0$
+section4_experiments.tex	229	1	At batch size $1$ ($384{\times}640$) on an idl
+section4_experiments.tex	229	5000	imes}640$) on an idle NVIDIA Quadro RTX~5000 ($200$ runs after $30$ warm-u
+section4_experiments.tex	229	200	0$) on an idle NVIDIA Quadro RTX~5000 ($200$ runs after $30$ warm-up pass
+section4_experiments.tex	229	30	IDIA Quadro RTX~5000 ($200$ runs after $30$ warm-up passes), vectorized
+section4_experiments.tex	229	2	$0.894\text{ ms}$ ($6.1\%$ of eager FP32 runtime at $w{=}2.5$), and st
+section4_experiments.tex	229	6	$w{=}2.5$), and static TorchInductor FP16 compilation cut peak inferenc
+section4_experiments.tex	229	720	PU and $64.3\text{ FPS}$ end-to-end on $720\text{p}$ input (Table~ ; modu
+section4_experiments.tex	233	5000	ncy and throughput on NVIDIA Quadro RTX~5000 ($384{\times}640$, batch size
+section4_experiments.tex	233	1	RTX~5000 ($384{\times}640$, batch size $1$). Full $720\text{p}$ pipelin
+section4_experiments.tex	233	720	384{\times}640$, batch size $1$). Full $720\text{p}$ pipeline includes $9
+section4_experiments.tex	233	1280	pipeline includes $9.27\text{ ms}$ CPU $1280{\times}720$ resize and host-to
+section4_experiments.tex	233	720	ludes $9.27\text{ ms}$ CPU $1280{\times}720$ resize and host-to-device tr
+section4_experiments.tex	241	2	M}$) & Model + mask decode (Eager) & FP32 & 13.09 & 76.4 \\
+section4_experiments.tex	242	6	) & Model + mask decode (Inductor) & FP16 & 6.62 & 151.1 \\
+section4_experiments.tex	243	720	riLiteNet-Base ($2.35\text{M}$) & Full $720\text{p}$ pipeline (Inductor)
+section4_experiments.tex	243	6	$720\text{p}$ pipeline (Inductor) & FP16 & 15.89 & 62.9 \\
+section4_experiments.tex	245	2	& Model forward pass (excl.\ NMS) & FP32 & 13.73 & 72.8 \\
+section4_experiments.tex	246	2	del + Normal-direction NMS (Eager) & FP32 & 14.62 & 68.4 \\
+section4_experiments.tex	247	6	+ Normal-direction NMS (Inductor) & FP16 & \textbf{6.29} & \textbf{159
+section4_experiments.tex	248	720	\ModelName{} ($2.37\text{M}$) & Full $720\text{p}$ pipeline (Inductor)
+section4_experiments.tex	248	6	$720\text{p}$ pipeline (Inductor) & FP16 & \textbf{15.56} & \textbf{64
+section4_experiments.tex	256	5	multi-dataset transfer under a matched $5{\times}3{,}500$-step co-traini
+section4_experiments.tex	256	00	,}500$-step co-training mix ($50\%$ BDD100K, $25\%$ cropped CULane, $25\
+section4_experiments.tex	256	00	ion. Dual-channel models supervised BDD100K via $C_{\text{all}}$ and ego
+section4_experiments.tex	258	00	28.49$ CULane F1 points and raising BDD100K Chamfer-F@2px from $41.96\%$
+section4_experiments.tex	258	2	F1 points and raising BDD100K Chamfer-F@2px from $41.96\%$ to $57.62\%$
+section4_experiments.tex	258	-1	{}-Dual trailed single-task \ModelName{}-1T ($72.71\%$) by $3.07$ F1 poi
+section4_experiments.tex	258	4	pline decoding), whereas disabling the $4\text{D}$ embedding altered F1
+section4_experiments.tex	262	5	$2.38\text{M}$ three-task co-training ($5$ epochs) and single-task spec
+section4_experiments.tex	262	00	ask specialist reference. BDD Ch-F: BDD100K default Chamfer-F@2px (\%);
+section4_experiments.tex	262	2	ce. BDD Ch-F: BDD100K default Chamfer-F@2px (\%); per-category CULane r
+section4_experiments.tex	269	00	Model & Params & BDD100K (Ch-F) & CULane (Test F1) &
+section4_experiments.tex	271	2	TriLiteNet-2px-CoTrain (CC) & 2.35M & 41.9
+section4_experiments.tex	272	2	TriLiteNet-2px-CoTrain (Strong) & 2.35M &
+section4_experiments.tex	274	3	\textbf{\ModelName{}-Dual (3-seed Mean $\pm$ SD)} & 2.38M
+section4_experiments.tex	274	22	$\pm$ SD)} & 2.38M & \textbf{57.62$\pm$.22} & \textbf{69.64$\pm$.16} & \t
+section4_experiments.tex	274	16	tbf{57.62$\pm$.22} & \textbf{69.64$\pm$.16} & \textbf{64.83$\pm$.81} & \t
+section4_experiments.tex	274	81	tbf{69.64$\pm$.16} & \textbf{64.83$\pm$.81} & \textbf{81.23$\pm$.37 / 58.
+section4_experiments.tex	274	37	tbf{64.83$\pm$.81} & \textbf{81.23$\pm$.37 / 58.53$\pm$.77} \\
+section4_experiments.tex	274	77	1} & \textbf{81.23$\pm$.37 / 58.53$\pm$.77} \\
+section4_experiments.tex	275	-1	\ModelName{}-1T (CULane specialist, 1T) & 0.
+section4_experiments.tex	275	1	\ModelName{}-1T (CULane specialist, 1T) & 0.76M & -- & \textbf{72.7
+section4_experiments.tex	282	42	n CULane Test ($34{,}680$ frames, seed $42$, $\tau$ frozen on CULane Val
+section4_experiments.tex	288	4	Model & Decoder & 4D Emb. & Cal.\ $\tau$ & Test P
+section4_experiments.tex	303	8	undaries and vehicle boxes, whereas   ($8\text{ px}$) merged double mar
+section4_experiments.tex	303	2	t{ px}$) merged double markings and   ($2\text{ px}$) fractured dashed
+section4_experiments.tex	303	2	84.0\%$ of false positives fell within $2\text{ px}$ of ground truth.
+section4_experiments.tex	305	2	s ($n{=}9{,}523$) fell below $15\%$ IoU@2px under wet glare, unlit bord
+section4_experiments.tex	310	8	zoomed insets: public TriLiteNet-Base ($8\text{ px}$) merges parallel m
+section4_experiments.tex	310	2	erges parallel markings and PixelHead ($2\text{ px}$ skips) fractures d
+section4_experiments.tex	317	00	verlays and internal diagnostics on BDD100K validation. Top: True Positi
+section4_experiments.tex	317	2	, and Missed GT (amber). Bottom: stride-2 centerline confidence $\hat{C
+section5_discussion.tex	5	3	d parallel-line separation across both $3$-epoch and matched $8$-epoch
+section5_discussion.tex	5	8	tion across both $3$-epoch and matched $8$-epoch budgets on the $19{,}9
+section5_discussion.tex	5	00	och budgets on the $19{,}997$-frame BDD100K locked test set. Under ident
+section5_discussion.tex	5	8	D100K locked test set. Under identical $8$-epoch hyperparameters, three
+section5_discussion.tex	5	2	ed the stronger   checkpoint across IoU@2px, IoU@8px, and Chamfer-F@2px
+section5_discussion.tex	5	8	ronger   checkpoint across IoU@2px, IoU@8px, and Chamfer-F@2px. Session
+section5_discussion.tex	5	2	across IoU@2px, IoU@8px, and Chamfer-F@2px. Session-clustered bootstra
+section5_discussion.tex	5	76.5	confirmed that these gains held across $76.5\%$--$98.7\%$ of $11{,}679$ dr
+section5_discussion.tex	5	98.7	that these gains held across $76.5\%$--$98.7\%$ of $11{,}679$ driving sess
+section5_discussion.tex	7	0.9	edule: under Focal + Tversky ($\alpha{=}0.9, \beta{=}0.1$) loss, raising
+section5_discussion.tex	7	0.1	Focal + Tversky ($\alpha{=}0.9, \beta{=}0.1$) loss, raising the learning
+section5_discussion.tex	7	8	ng rate and batch size with EMA in the $8$-epoch run shifted predicted
+section5_discussion.tex	7	1	und probabilities downward after epoch $1$, which lowered $8\text{ px}$
+section5_discussion.tex	7	8	ownward after epoch $1$, which lowered $8\text{ px}$ dilation accuracy
+section5_discussion.tex	7	3	accuracy ($36.87\%$ vs.\ $46.35\%$ at $3$ epochs) and required $\tau{=
+section5_discussion.tex	7	2	5$ calibration to recover $27.93\%$ IoU@2px. \ModelName{} decoupled loc
+section5_discussion.tex	7	2	28.05\%$--$31.13\%$ for   under common $2\text{ px}$ skeletonized thick
+section5_discussion.tex	7	6.0	e rendering the same checkpoint at $w{=}6.0\text{ px}$ confirmed that str
+section5_discussion.tex	7	8	or   and $1.08\%$--$2.74\%$ for merged $8\text{ px}$ masks.
+section5_discussion.tex	9	720	$ on GPU ($64.3\text{ FPS}$ end-to-end $720\text{p}$) at $16.42\text{ GFL
+section5_discussion.tex	9	1.5	used $38\%$--$52\%$ fewer GFLOPs than $1.5\text{M}$--$1.9\text{M}$ heavy
+section5_discussion.tex	9	1.9	52\%$ fewer GFLOPs than $1.5\text{M}$--$1.9\text{M}$ heavy-decoder pixel
+section5_discussion.tex	11	00	ask runs warm-started from a shared BDD100K trunk checkpoint, so three-s
+section5_discussion.tex	11	2	th binary pixel masks degraded thin IoU@2px ($18.21\%$). Third, \ModelN
+section5_discussion.tex	11	-1	{}-Dual trailed single-task \ModelName{}-1T ($69.64\%$ vs.\ $72.71\%$) a
+section5_discussion.tex	11	5000	curb shadows. Fifth, desktop Quadro RTX~5000 FP16 measurements do not repl
+section5_discussion.tex	11	6	dows. Fifth, desktop Quadro RTX~5000 FP16 measurements do not replace e
+section5_discussion.tex	15	00	curves. Across the $19{,}997$-frame BDD100K locked test set, one trained
+section5_discussion.tex	15	2	ed \ModelName{} checkpoint served both $2\text{ px}$ and $8\text{ px}$
+section5_discussion.tex	15	8	eckpoint served both $2\text{ px}$ and $8\text{ px}$ protocols via GPU
+section5_discussion.tex	15	8	rized rendering, outperforming matched $8$-epoch pixel baselines and he
+section5_discussion.tex	15	2	xel baselines and heavier models on IoU@2px, IoU@8px, centerline Chamfe
+section5_discussion.tex	15	8	ines and heavier models on IoU@2px, IoU@8px, centerline Chamfer-F@2px,
+section5_discussion.tex	15	2	IoU@2px, IoU@8px, centerline Chamfer-F@2px, and close double-line sepa
+section6_appendix.tex	8	00	BDD100K lane annotations store mixed
+section6_appendix.tex	8	1	). Each cubic segment $\mathbf{B}(t) = (1-t)^3 \mathbf{p}_0 + 3(1-t)^2
+section6_appendix.tex	8	3	ch cubic segment $\mathbf{B}(t) = (1-t)^3 \mathbf{p}_0 + 3(1-t)^2 t \ma
+section6_appendix.tex	8	3	$\mathbf{B}(t) = (1-t)^3 \mathbf{p}_0 + 3(1-t)^2 t \mathbf{p}_1 + 3(1-t
+section6_appendix.tex	8	1	mathbf{B}(t) = (1-t)^3 \mathbf{p}_0 + 3(1-t)^2 t \mathbf{p}_1 + 3(1-t)
+section6_appendix.tex	8	2	f{B}(t) = (1-t)^3 \mathbf{p}_0 + 3(1-t)^2 t \mathbf{p}_1 + 3(1-t) t^2 \
+section6_appendix.tex	8	3	mathbf{p}_0 + 3(1-t)^2 t \mathbf{p}_1 + 3(1-t) t^2 \mathbf{p}_2 + t^3 \
+section6_appendix.tex	8	1	thbf{p}_0 + 3(1-t)^2 t \mathbf{p}_1 + 3(1-t) t^2 \mathbf{p}_2 + t^3 \ma
+section6_appendix.tex	8	2	_0 + 3(1-t)^2 t \mathbf{p}_1 + 3(1-t) t^2 \mathbf{p}_2 + t^3 \mathbf{p}
+section6_appendix.tex	8	3	thbf{p}_1 + 3(1-t) t^2 \mathbf{p}_2 + t^3 \mathbf{p}_3$ is evaluated in
+section6_appendix.tex	8	1	\mathbf{p}_3$ is evaluated in   at $n - 1$ interior and endpoint sample
+section6_appendix.tex	8	1	interior and endpoint samples ($t \in \{1/(n-1), \dots, 1\}$), where $n
+section6_appendix.tex	8	1	ior and endpoint samples ($t \in \{1/(n-1), \dots, 1\}$), where $n = \m
+section6_appendix.tex	8	1	point samples ($t \in \{1/(n-1), \dots, 1\}$), where $n = \min(256, \ma
+section6_appendix.tex	8	8	\dots, 1\}$), where $n = \min(256, \max(8, \lceil L_{\text{ctrl}} / 1\te
+section6_appendix.tex	8	1	n(256, \max(8, \lceil L_{\text{ctrl}} / 1\text{ px}\rceil + 1))$ from c
+section6_appendix.tex	8	1	l L_{\text{ctrl}} / 1\text{ px}\rceil + 1))$ from control-polygon lengt
+section6_appendix.tex	8	640	xt{ px}$ top/bottom letterbox padding ($640{\times}360$ active zone inside
+section6_appendix.tex	8	360	p/bottom letterbox padding ($640{\times}360$ active zone inside $640{\tim
+section6_appendix.tex	8	640	g ($640{\times}360$ active zone inside $640{\times}384$), each pixel cente
+section6_appendix.tex	8	384	mes}360$ active zone inside $640{\times}384$), each pixel center $(x, y)$
+section6_appendix.tex	10	0.5	(x', y') = \big((x + 0.5)s_x,\; (y + 0.5)s_y + t_{\tex
+section6_appendix.tex	10	0.5	(x', y') = \big((x + 0.5)s_x,\; (y + 0.5)s_y + t_{\text{pad}}\big),
+section6_appendix.tex	12	0.5	removing the $0.5\text{ px}$ origin offset, wit
+section6_appendix.tex	14	1	\subsection{Voronoi Continuity, 1D Quantization Floor, and Rast
+section6_appendix.tex	15	1	reg}}{=}2.0$ grid cells), clamping $C{=}1$ over $d{\le}0.5$ yields a sm
+section6_appendix.tex	15	0.5	id cells), clamping $C{=}1$ over $d{\le}0.5$ yields a smooth falloff from
+section6_appendix.tex	15	0.5	lds a smooth falloff from $1.0$ at $d{=}0.5^-$ to $\exp(-0.125/\sigma^2)
+section6_appendix.tex	15	-0.125	loff from $1.0$ at $d{=}0.5^-$ to $\exp(-0.125/\sigma^2) = 0.8825$ at $d{=}0
+section6_appendix.tex	15	2	$ at $d{=}0.5^-$ to $\exp(-0.125/\sigma^2) = 0.8825$ at $d{=}0.5^+$ (cu
+section6_appendix.tex	15	0.5	\exp(-0.125/\sigma^2) = 0.8825$ at $d{=}0.5^+$ (cutoff $0.0111 \to 0$ at
+section6_appendix.tex	15	0	825$ at $d{=}0.5^+$ (cutoff $0.0111 \to 0$ at $3\sigma$). Metric projec
+section6_appendix.tex	15	3	$d{=}0.5^+$ (cutoff $0.0111 \to 0$ at $3\sigma$). Metric projection $\
+section6_appendix.tex	15	2	$ (Lebesgue measure zero in $\mathbb{R}^2$). Across $n{=}1{,}000$ valid
+section6_appendix.tex	15	1000	re zero in $\mathbb{R}^2$). Across $n{=}1{,}000$ validation frames, predicted
+section6_appendix.tex	15	2	=}1{,}000$ validation frames, predicted 2D offset root-mean-square erro
+section6_appendix.tex	17	1	ide-$s$ binary classifier has a uniform 1D quantization RMSE floor of $
+section6_appendix.tex	17	12	1D quantization RMSE floor of $s/\sqrt{12} = 0.577\text{ px}$ at $s{=}2$
+section6_appendix.tex	17	2	$s/\sqrt{12} = 0.577\text{ px}$ at $s{=}2$. Auditing $|(\hat{\mathbf{c}
+section6_appendix.tex	17	1000	08{,}627$ predicted ridge peaks on $n{=}1{,}000$ validation frames yielded $1
+section6_appendix.tex	17	1	dation frames yielded $1.037\text{ px}$ 1D RMSE across the $4\text{ px}
+section6_appendix.tex	17	4	d $1.037\text{ px}$ 1D RMSE across the $4\text{ px}$ band ($0.838\text{
+section6_appendix.tex	17	2	t{ px}$ band ($0.838\text{ px}$ within $2\text{ px}$). Optional rasteri
+section6_appendix.tex	17	00	ruth (setting $\boldsymbol{\delta}_r{=}(0,0)$ yields $0.796\text{ px}$ co
+section6_appendix.tex	17	1	0)$ yields $0.796\text{ px}$ continuous 1D ridge MAE and lowers validat
+section6_appendix.tex	17	2	1D ridge MAE and lowers validation IoU@2px from $31.23\%$ to $30.55\%$
+section6_appendix.tex	21	360	on~  use unpadded network coordinates ($360{\times}640$, $0.5{\times}$ sca
+section6_appendix.tex	21	640	padded network coordinates ($360{\times}640$, $0.5{\times}$ scale of $720
+section6_appendix.tex	21	0.5	network coordinates ($360{\times}640$, $0.5{\times}$ scale of $720{\times
+section6_appendix.tex	21	720	60{\times}640$, $0.5{\times}$ scale of $720{\times}1280$):
+section6_appendix.tex	21	1280	40$, $0.5{\times}$ scale of $720{\times}1280$):
+section6_appendix.tex	23	2	\item \textbf{Centerline Chamfer-F@2px:} Predicted and ground-trut
+section6_appendix.tex	23	2	fer-F@2px:} Predicted and ground-truth $2\text{ px}$ binary masks are s
+section6_appendix.tex	23	1	px}$ binary masks are skeletonized to $1$-pixel curves ($S_{\text{pred
+section6_appendix.tex	23	360	$\tau_{\text{ch}} = 1.0\text{ px}$ on $360{\times}640$ ($\equiv 2.0\text{
+section6_appendix.tex	23	640	xt{ch}} = 1.0\text{ px}$ on $360{\times}640$ ($\equiv 2.0\text{ px}$ at $
+section6_appendix.tex	23	2.0	text{ px}$ on $360{\times}640$ ($\equiv 2.0\text{ px}$ at $720\text{p}$),
+section6_appendix.tex	23	720	\times}640$ ($\equiv 2.0\text{ px}$ at $720\text{p}$), yielding corpus pr
+section6_appendix.tex	23	2	P$, recall $R$, and $\text{Chamfer-F} = 2PR / (P + R)$.
+section6_appendix.tex	24	2	inct ground-truth polylines sampled at $2\text{ px}$ spacing form a par
+section6_appendix.tex	24	6	spacing form a parallel pair when $\ge 6$ samples satisfy Euclidean se
+section6_appendix.tex	24	2	mal rays of $21$ points spanning $\pm(d/2 + 3.5\text{ px})$ succeed whe
+section6_appendix.tex	24	2	d/2 + 3.5\text{ px})$ succeed when $\ge 2$ disjoint foreground runs cro
+section6_appendix.tex	24	412	cross them; Table~  also sweeps $d \in [4,12], [6,16]\text{ px}$ and $|\co
+section6_appendix.tex	24	616	em; Table~  also sweeps $d \in [4,12], [6,16]\text{ px}$ and $|\cos\Delta\
+section6_appendix.tex	24	0.90	ext{ px}$ and $|\cos\Delta\theta| \in \{0.90, 0.94, 0.97\}$.
+section6_appendix.tex	24	0.97	d $|\cos\Delta\theta| \in \{0.90, 0.94, 0.97\}$.
+section6_appendix.tex	25	8	Connectivity and Fragmentation:} Using $8$-connected components $\{C_k\
+section6_appendix.tex	25	7	ion of polyline samples matched within $7{\times}7$ ($\pm 3\text{ px}$)
+section6_appendix.tex	25	7	lyline samples matched within $7{\times}7$ ($\pm 3\text{ px}$) to the s
+section6_appendix.tex	25	3	mples matched within $7{\times}7$ ($\pm 3\text{ px}$) to the single lar
+section6_appendix.tex	25	2	he percentage of polylines hitting $\ge 2$ components with $\ge 3$ samp
+section6_appendix.tex	25	3	es hitting $\ge 2$ components with $\ge 3$ sample hits each.
+section6_appendix.tex	26	1	x}$, $17$ samples) cross the predicted $1$-pixel skeleton at isolated l
+section6_appendix.tex	26	2	eports the percentage of rays with $\ge 2$ crossings.
+section6_appendix.tex	32	00	From raw BDD100K 100k, we grouped frames by 8
+section6_appendix.tex	32	100	From raw BDD100K 100k, we grouped frames by 8-hex-
+section6_appendix.tex	32	8	raw BDD100K 100k, we grouped frames by 8-hex-digit session prefix ($\s
+section6_appendix.tex	32	256	s). Removing $29$ frames ($4$ exact SHA-256 duplicates, $21$ perceptual
+section6_appendix.tex	32	00	$1{,}466$ train frames overlapping BDD100K 10k evaluation clips ( ). Ta
+section6_appendix.tex	32	10	,}466$ train frames overlapping BDD100K 10k evaluation clips ( ). Table~
+section6_appendix.tex	32	4.0	iPercepNet-S~  ($35.71\text{M}$ RegNetX-4.0GF + SE + RoISAM re-implementa
+section6_appendix.tex	32	12	4.0GF + SE + RoISAM re-implementation, $12$ epochs). At $384{\times}640$
+section6_appendix.tex	32	384	AM re-implementation, $12$ epochs). At $384{\times}640$ ($43.38\text{ GFLO
+section6_appendix.tex	32	640	mentation, $12$ epochs). At $384{\times}640$ ($43.38\text{ GFLOPs}$, $14.
+section6_appendix.tex	32	8	$ Vehicle AP ($45.45\%$ AP50; $9.89\%$ $8$-class BDD8 AP), reaching $35
+section6_appendix.tex	32	8	Vehicle AP ($63.51\%$ AP50; $15.43\%$ $8$-class AP) at $736{\times}128
+section6_appendix.tex	32	736	51\%$ AP50; $15.43\%$ $8$-class AP) at $736{\times}1280$ ($166.27\text{ GF
+section6_appendix.tex	32	1280	$15.43\%$ $8$-class AP) at $736{\times}1280$ ($166.27\text{ GFLOPs}$, $6.
+section6_appendix.tex	32	0.02	9.43{\pm}0.01\%$ Vehicle AP ($68.49{\pm}0.02\%$ AP50) for three-seed \Mode
+section6_appendix.tex	36	00	\caption{BDD100K validation reference ($9{,}9
+section6_appendix.tex	43	2	& Val Unseen cal2 / cal8 & Val Full CF@2px & Val Det AP / AP50 & Locke
+section6_appendix.tex	43	0	al8 & Val Full CF@2px & Val Det AP / AP50 & Locked Test   /   \\
+section6_appendix.tex	45	384	UniPercepNet-S ($384{\times}640$, $35.71\text{M}$)
+section6_appendix.tex	45	640	UniPercepNet-S ($384{\times}640$, $35.71\text{M}$) & -- & --
+section6_appendix.tex	46	736	UniPercepNet-S ($736{\times}1280$, $166.27\text{G}$
+section6_appendix.tex	46	1280	UniPercepNet-S ($736{\times}1280$, $166.27\text{G}$) & -- & --
+section6_appendix.tex	47	8	TriLiteNet-Base (8 px) & 22.03 / 47.72 & 22.05 /
+section6_appendix.tex	48	8	RoadGraphFormer (8 px) & 26.16 / 53.68 & 26.24 /
+section6_appendix.tex	49	2	TriLiteNet-2px (3 ep) & 25.91 / 44.62 & 25
+section6_appendix.tex	49	3	TriLiteNet-2px (3 ep) & 25.91 / 44.62 & 25.99 /
+section6_appendix.tex	50	2	TriLiteNet-2px-8ep (ext $\ge .05$) & 26.63
+section6_appendix.tex	50	8	TriLiteNet-2px-8ep (ext $\ge .05$) & 26.63 / 4
+section6_appendix.tex	50	05	TriLiteNet-2px-8ep (ext $\ge .05$) & 26.63 / 46.74 & 26.70 / 4
+section6_appendix.tex	51	3	PixelHead (3 ep) & 29.26 / 46.53 & 29.30 /
+section6_appendix.tex	52	8	PixelHead-8ep (3-seed, std $\ge .20$) & 2
+section6_appendix.tex	52	3	PixelHead-8ep (3-seed, std $\ge .20$) & 26.15$
+section6_appendix.tex	52	20	PixelHead-8ep (3-seed, std $\ge .20$) & 26.15$\pm$.16 / 35.65$\pm
+section6_appendix.tex	52	16	ep (3-seed, std $\ge .20$) & 26.15$\pm$.16 / 35.65$\pm$1.93 & 26.26 / 35
+section6_appendix.tex	52	1.93	$\ge .20$) & 26.15$\pm$.16 / 35.65$\pm$1.93 & 26.26 / 35.81 & 55.78$\pm$.
+section6_appendix.tex	52	21	5$\pm$1.93 & 26.26 / 35.81 & 55.78$\pm$.21 & -- & 67.10$\pm$.16 / 70.43$
+section6_appendix.tex	52	16	35.81 & 55.78$\pm$.21 & -- & 67.10$\pm$.16 / 70.43$\pm$.47 \\
+section6_appendix.tex	52	47	m$.21 & -- & 67.10$\pm$.16 / 70.43$\pm$.47 \\
+section6_appendix.tex	53	8	PixelHead-8ep (3-seed, ext $\ge .05$) & 2
+section6_appendix.tex	53	3	PixelHead-8ep (3-seed, ext $\ge .05$) & 28.12$
+section6_appendix.tex	53	05	PixelHead-8ep (3-seed, ext $\ge .05$) & 28.12$\pm$.19 / 37.01$\pm
+section6_appendix.tex	53	19	ep (3-seed, ext $\ge .05$) & 28.12$\pm$.19 / 37.01$\pm$.32 & 28.22 / 37.
+section6_appendix.tex	53	32	$\ge .05$) & 28.12$\pm$.19 / 37.01$\pm$.32 & 28.22 / 37.16 & 57.53$\pm$.
+section6_appendix.tex	53	15	01$\pm$.32 & 28.22 / 37.16 & 57.53$\pm$.15 & -- & 69.65$\pm$.27 / 72.85$
+section6_appendix.tex	53	27	37.16 & 57.53$\pm$.15 & -- & 69.65$\pm$.27 / 72.85$\pm$.24 \\
+section6_appendix.tex	53	24	m$.15 & -- & 69.65$\pm$.27 / 72.85$\pm$.24 \\
+section6_appendix.tex	54	-8	\textbf{\ModelName{}-8ep (3-seed)} & \textbf{31.21$\
+section6_appendix.tex	54	3	\textbf{\ModelName{}-8ep (3-seed)} & \textbf{31.21$\pm$.1
+section6_appendix.tex	54	11	me{}-8ep (3-seed)} & \textbf{31.21$\pm$.11 / 59.35$\pm$.12} & \textbf{31
+section6_appendix.tex	54	12	)} & \textbf{31.21$\pm$.11 / 59.35$\pm$.12} & \textbf{31.26$\pm$.11 / 59.
+section6_appendix.tex	54	11	1 / 59.35$\pm$.12} & \textbf{31.26$\pm$.11 / 59.39$\pm$.12} & \textbf{64
+section6_appendix.tex	54	12	2} & \textbf{31.26$\pm$.11 / 59.39$\pm$.12} & \textbf{64.19$\pm$.28} & \t
+section6_appendix.tex	54	28	1 / 59.39$\pm$.12} & \textbf{64.19$\pm$.28} & \textbf{39.43$\pm$.01 / 68.
+section6_appendix.tex	54	01	tbf{64.19$\pm$.28} & \textbf{39.43$\pm$.01 / 68.49$\pm$.02} & \textbf{76
+section6_appendix.tex	54	02	8} & \textbf{39.43$\pm$.01 / 68.49$\pm$.02} & \textbf{76.95$\pm$.19 / 87.
+section6_appendix.tex	54	19	1 / 68.49$\pm$.02} & \textbf{76.95$\pm$.19 / 87.76$\pm$.10} \\
+section6_appendix.tex	54	10	2} & \textbf{76.95$\pm$.19 / 87.76$\pm$.10} \\
+section6_appendix.tex	61	5	bration, and test evaluation protocol ($5 \times 3{,}500$ steps; traini
+section6_appendix.tex	70	00	BDD100K & Yes ($50\%$) & First $2{,}
+section6_appendix.tex	70	50	BDD100K & Yes ($50\%$) & First $2{,}000$ val fra
+section6_appendix.tex	70	2000	BDD100K & Yes ($50\%$) & First $2{,}000$ val frames & $19{,}997$ test
+section6_appendix.tex	71	25	CULane & Yes ($25\%$) &   ($9{,}675$) &   ($34{
+section6_appendix.tex	72	25	CurveLanes & Yes ($25\%$) & -- (frozen CULane thr.)
+section6_appendix.tex	81	5000	de, resolution, and neck explorations ($5{,}000$-frame test subset for PAN-$C
+section6_appendix.tex	81	2	vs.\ $41.43\%$) without increasing Lane@2px ($30.40\%$ vs.\ $30.21\%$).
+section6_appendix.tex	81	4	30.40\%$ vs.\ $30.21\%$). $S_1$ stride-$4$ ($20.75\% / 47.66\%$) was ev
+section6_appendix.tex	81	0.3	under untuned default decoding ($\tau{=}0.3$, widths $1.5/5.0$), whereas
+section6_appendix.tex	81	1.5	default decoding ($\tau{=}0.3$, widths $1.5/5.0$), whereas $S_1$ stride-$
+section6_appendix.tex	81	5.0	ult decoding ($\tau{=}0.3$, widths $1.5/5.0$), whereas $S_1$ stride-$2$ u
+section6_appendix.tex	81	2	idths $1.5/5.0$), whereas $S_1$ stride-$2$ used tuned thresholds ($29.7
+section6_appendix.tex	85	00	solution, and neck ablations on the BDD100K locked test set ($19{,}997$
+section6_appendix.tex	85	5000	test set ($19{,}997$ frames; $^\dagger$$5{,}000$-frame subset; $^\ddagger$$30
+section6_appendix.tex	85	300	ger$$5{,}000$-frame subset; $^\ddagger$$300$-frame val oracle at $w{=}1.5
+section6_appendix.tex	85	1.5	\ddagger$$300$-frame val oracle at $w{=}1.5/5.0\text{ px}$; $^\S$untuned
+section6_appendix.tex	91	2	iant & Params & DA mIoU & Det AP & Lane@2px / @8px \\
+section6_appendix.tex	91	8	Params & DA mIoU & Det AP & Lane@2px / @8px \\
+section6_appendix.tex	93	4	\ModelName{}-$S_1$ (Stride $s{=}4$)$^\S$ & 0.743M & -- & -- & 2
+section6_appendix.tex	94	2	\ModelName{}-$S_1$ (Stride $s{=}2$) & 0.745M & -- & -- & 29.75
+section6_appendix.tex	95	4	Oracle upper bound ($s{=}4$--$2$)$^\ddagger$ & -- & -- &
+section6_appendix.tex	95	2	Oracle upper bound ($s{=}4$--$2$)$^\ddagger$ & -- & -- & -- &
+section6_appendix.tex	95	-85.36	-$2$)$^\ddagger$ & -- & -- & -- & 83.05--85.36 / 90.59--91.84 \\
+section6_appendix.tex	95	-91.84	$ & -- & -- & -- & 83.05--85.36 / 90.59--91.84 \\
+section6_appendix.tex	97	5	\ModelName{}-Dual (5-ep Co-Train, s42) & 2.38M & 9
+section6_appendix.tex	97	2	\ModelName{}-Dual (5-ep Co-Train, s42) & 2.38M & 91.57 & 38.21 & 27
+section6_appendix.tex	98	2	\ModelName{}-PAN-$C_2$ (Anchor-Free, 2-seed)$^\dagger$ & 2.45M & 92.
+section6_appendix.tex	99	1632	\ModelName{}-Mixer (Linear $s_{16,32}$, $384{\times}640$)$^\dagger$
+section6_appendix.tex	99	384	ModelName{}-Mixer (Linear $s_{16,32}$, $384{\times}640$)$^\dagger$ & 3.60M
+section6_appendix.tex	99	640	-Mixer (Linear $s_{16,32}$, $384{\times}640$)$^\dagger$ & 3.60M & 92.10 &
+section6_appendix.tex	100	448	\ModelName{}-Mixer (HiRes $448{\times}768$)$^\dagger$ & 3.60M
+section6_appendix.tex	100	768	\ModelName{}-Mixer (HiRes $448{\times}768$)$^\dagger$ & 3.60M & 91.93 &
+section6_appendix.tex	101	1632	\ModelName{}-DWConv ($s_{16,32}$)$^\dagger$ & 3.83M & 92.11 &
+section6_appendix.tex	102	3	\textbf{\ModelName{} (Canonical, 3-seed mean)} & \textbf{2.37M}
+section6_appendix.tex	107	12	r symmetric bidirectional error $\tfrac{1}{2}(\text{P$\to$G}+\text{G$\to$P}
+section6_appendix.tex	107	1280	{2}(\text{P$\to$G}+\text{G$\to$P})$ at $1280{\times}720$ across $n{=}1{,}00
+section6_appendix.tex	107	720	\to$G}+\text{G$\to$P})$ at $1280{\times}720$ across $n{=}1{,}000$ validat
+section6_appendix.tex	107	1000	o$P})$ at $1280{\times}720$ across $n{=}1{,}000$ validation images (Table~ ),
+section6_appendix.tex	107	84	0$ validation frames (Fig.~ ), $80\%$--$84\%$ ($79.5\%$--$84.0\%$; $86.4
+section6_appendix.tex	107	79.5	ation frames (Fig.~ ), $80\%$--$84\%$ ($79.5\%$--$84.0\%$; $86.4\%$ on Dua
+section6_appendix.tex	107	2	odelName{} false positives fell within $2\text{ px}$ of ground truth.
+section6_appendix.tex	111	1280	zation, symmetric bidirectional error ($1280{\times}720$), and 1D Normal MA
+section6_appendix.tex	111	720	etric bidirectional error ($1280{\times}720$), and 1D Normal MAE ($640{\t
+section6_appendix.tex	111	1	ectional error ($1280{\times}720$), and 1D Normal MAE ($640{\times}360$
+section6_appendix.tex	111	640	$1280{\times}720$), and 1D Normal MAE ($640{\times}360$) audit ($n{=}1{,}0
+section6_appendix.tex	111	360	s}720$), and 1D Normal MAE ($640{\times}360$) audit ($n{=}1{,}000$ BDD100
+section6_appendix.tex	111	1000	rmal MAE ($640{\times}360$) audit ($n{=}1{,}000$ BDD100K val frames).}
+section6_appendix.tex	111	00	0{\times}360$) audit ($n{=}1{,}000$ BDD100K val frames).}
+section6_appendix.tex	118	2	Model / Variant & Decode Mode & IoU@2px & Ch-F@2px & P$\to$G & G$\t
+section6_appendix.tex	118	2	Variant & Decode Mode & IoU@2px & Ch-F@2px & P$\to$G & G$\to$P & \text
+section6_appendix.tex	118	1	P$\to$G & G$\to$P & \textbf{Sym Err} & 1D MAE (px) \\
+section6_appendix.tex	120	2	TriLiteNet-2px & Pixel seg ($\tau{=}0.40$)
+section6_appendix.tex	121	3	PixelHead (3 ep) & Pixel seg ($\tau{=}0.40
+section6_appendix.tex	124	0	odelName{}-$S_1$ (No-Dir, $\mathbf{O}{=}0$) & $3{\times}3$   & 12.67 &
+section6_appendix.tex	124	3	e{}-$S_1$ (No-Dir, $\mathbf{O}{=}0$) & $3{\times}3$   & 12.67 & 28.86 &
+section6_appendix.tex	124	3	(No-Dir, $\mathbf{O}{=}0$) & $3{\times}3$   & 12.67 & 28.86 & 4.37 & 2
+section6_appendix.tex	125	0	odelName{}-$S_1$ (No-Off, $\mathbf{O}{=}0$) & Normal-NMS, $\mathbf{O}{=
+section6_appendix.tex	125	0	bf{O}{=}0$) & Normal-NMS, $\mathbf{O}{=}0$ & 27.90 & 58.09 & 4.07 & 21.
+section6_appendix.tex	128	42	\ModelName{} (seed 42, $\mathbf{O}{=}0$) & Normal-NM
+section6_appendix.tex	128	0	\ModelName{} (seed 42, $\mathbf{O}{=}0$) & Normal-NMS, $\mathbf{O}{=
+section6_appendix.tex	128	0	bf{O}{=}0$) & Normal-NMS, $\mathbf{O}{=}0$ & 29.28 & 62.06 & 4.52 & 16.
+section6_appendix.tex	129	42	\ModelName{} (seed 42, $\boldsymbol{\delta}_r{=}0$)
+section6_appendix.tex	129	0	me{} (seed 42, $\boldsymbol{\delta}_r{=}0$) & Normal-NMS + $\hat{\mathb
+section6_appendix.tex	130	3	\textbf{\ModelName{} (Canonical, 3-seed)} & \textbf{Normal-NMS +
+section6_appendix.tex	130	08	symbol{\delta}_r$} & \textbf{31.14$\pm$.08} & \textbf{64.33$\pm$.21} & 4.
+section6_appendix.tex	130	21	tbf{31.14$\pm$.08} & \textbf{64.33$\pm$.21} & 4.40$\pm$.07 & 17.06$\pm$.5
+section6_appendix.tex	130	07	8} & \textbf{64.33$\pm$.21} & 4.40$\pm$.07 & 17.06$\pm$.51 & \textbf{10.
+section6_appendix.tex	130	51	33$\pm$.21} & 4.40$\pm$.07 & 17.06$\pm$.51 & \textbf{10.73$\pm$.24} & \t
+section6_appendix.tex	130	24	07 & 17.06$\pm$.51 & \textbf{10.73$\pm$.24} & \textbf{0.795$\pm$.002} \\
+section6_appendix.tex	130	002	tbf{10.73$\pm$.24} & \textbf{0.795$\pm$.002} \\
+section6_appendix.tex	133	1	\vspace{1pt}
+section6_appendix.tex	140	00	false-positive errors across $500$ BDD100K validation images. Across th
+section6_appendix.tex	140	84	ion images. Across thresholds, $80\%$--$84\%$ ($79.5\%$--$84.0\%$; $86.4
+section6_appendix.tex	140	79.5	es. Across thresholds, $80\%$--$84\%$ ($79.5\%$--$84.0\%$; $86.4\%$ on Dua
+section6_appendix.tex	140	2	odelName{} false positives fall within $2\text{ px}$ of ground-truth ce
+section6_appendix.tex	147	2	\caption{Heatmap and stride-2 Grad-CAM comparison across Da
+section6_appendix.tex	158	8	le~  details CULane Test F1 across the $8$ non-empty categories (the 9t
+section6_appendix.tex	158	9	cross the $8$ non-empty categories (the 9th category,  , contains zero
+section6_appendix.tex	158	71.6	rified single-task CULane specialists ($71.6\%$--$81.49\%$ F1). Three-task
+section6_appendix.tex	158	-1	e{}-Dual trails single-task \ModelName{}-1T by $3.07$ F1 points ($69.64\
+section6_appendix.tex	158	8	ted anchor-based CULane specialists by $8$--$12$ F1 points because capa
+section6_appendix.tex	158	12	nchor-based CULane specialists by $8$--$12$ F1 points because capacity i
+section6_appendix.tex	158	00	-area segmentation, and all-marking BDD100K lanes. Across $16$ training
+section6_appendix.tex	158	0998	, \mathbf{g}_{\text{da}}) = +0.0187\pm0.0998$ ($62.5\%$ negative batches),
+section6_appendix.tex	158	0916	\mathbf{g}_{\text{lane}}) = +0.0032\pm0.0916$ ($56.2\%$ negative), and $\c
+section6_appendix.tex	158	1109	\mathbf{g}_{\text{lane}}) = +0.0371\pm0.1109$ ($43.8\%$ negative), with ne
+section6_appendix.tex	158	-0.0352	text{det}}, \mathbf{g}_{\text{lane}}) = -0.0352$ at  , $-0.0609$ at  ; $\cos(
+section6_appendix.tex	158	-0.0609	hbf{g}_{\text{lane}}) = -0.0352$ at  , $-0.0609$ at  ; $\cos(\mathbf{g}_{\tex
+section6_appendix.tex	158	-0.1023	{\text{det}}, \mathbf{g}_{\text{da}}) = -0.1023$ at  ). Increasing $\lambda_{
+section6_appendix.tex	158	1	t  ). Increasing $\lambda_{\text{det}}: 1{\to}4$ raised $\text{AP}_{50}$
+section6_appendix.tex	158	4	Increasing $\lambda_{\text{det}}: 1{\to}4$ raised $\text{AP}_{50}$ ($68
+section6_appendix.tex	158	50	text{det}}: 1{\to}4$ raised $\text{AP}_{50}$ ($68.79\% \to 69.47\%$) at $
+section6_appendix.tex	158	-0.42	t{AP}_{50}$ ($68.79\% \to 69.47\%$) at $-0.42$ Lane@2px ($28.61\% \to 28.19
+section6_appendix.tex	158	2	($68.79\% \to 69.47\%$) at $-0.42$ Lane@2px ($28.61\% \to 28.19\%$).
+section6_appendix.tex	171	2	TriLiteNet-2px-CoTrain (Strong) & 41.15 &
+section6_appendix.tex	173	3	\textbf{\ModelName{}-Dual (3T, 2.38M, 3 seeds)} & 69.64\ti
+section6_appendix.tex	173	3	\textbf{\ModelName{}-Dual (3T, 2.38M, 3 seeds)} & 69.64\tiny$\pm$0.16
+section6_appendix.tex	174	-1	\textbf{\ModelName{}-1T Specialist (0.76M)} & \textb
+section6_appendix.tex	176	10	\multicolumn{10}{@{}l}{\textit{Literature singl
+section6_appendix.tex	176	4	ne specialists}: SCNN~  71.60; PINet~  (4H, 4.06M) 74.4; LaneATT-R18~
+section6_appendix.tex	176	4.06	pecialists}: SCNN~  71.60; PINet~  (4H, 4.06M) 74.4; LaneATT-R18~  (9.3 GM
+section6_appendix.tex	176	8	60; PINet~  (4H, 4.06M) 74.4; LaneATT-R18~  (9.3 GMACs) 75.09 / 75.13;}
+section6_appendix.tex	176	9.3	INet~  (4H, 4.06M) 74.4; LaneATT-R18~  (9.3 GMACs) 75.09 / 75.13;} \\
+section6_appendix.tex	177	10	\multicolumn{10}{@{}l}{CondLane-R18~  (10.2 GFL
+section6_appendix.tex	177	8	\multicolumn{10}{@{}l}{CondLane-R18~  (10.2 GFLOPs) 78.14; CLRNet
+section6_appendix.tex	177	10.2	\multicolumn{10}{@{}l}{CondLane-R18~  (10.2 GFLOPs) 78.14; CLRNet-R18 / R
+section6_appendix.tex	177	8	ane-R18~  (10.2 GFLOPs) 78.14; CLRNet-R18 / R34~  (11.9 / 21.5 GFLOPs)
+section6_appendix.tex	177	4	8~  (10.2 GFLOPs) 78.14; CLRNet-R18 / R34~  (11.9 / 21.5 GFLOPs) 79.58
+section6_appendix.tex	177	11.9	10.2 GFLOPs) 78.14; CLRNet-R18 / R34~  (11.9 / 21.5 GFLOPs) 79.58 / 79.73;
+section6_appendix.tex	177	21.5	LOPs) 78.14; CLRNet-R18 / R34~  (11.9 / 21.5 GFLOPs) 79.58 / 79.73; CLRerN
+section6_appendix.tex	177	4	1.5 GFLOPs) 79.58 / 79.73; CLRerNet-DLA34~  (18.4 GFLOPs) 81.12; Polar
+section6_appendix.tex	177	18.4	FLOPs) 79.58 / 79.73; CLRerNet-DLA34~  (18.4 GFLOPs) 81.12; Polar R-CNN-DL
+section6_appendix.tex	177	4	~  (18.4 GFLOPs) 81.12; Polar R-CNN-DLA34~  81.49.} \\
+section6_appendix.tex	185	2	Under eager FP32 execution on an NVIDIA Quadro
+section6_appendix.tex	185	5000	FP32 execution on an NVIDIA Quadro RTX~5000 ($384{\times}640$, $b{=}1$),
+section6_appendix.tex	185	384	xecution on an NVIDIA Quadro RTX~5000 ($384{\times}640$, $b{=}1$), the ful
+section6_appendix.tex	185	640	an NVIDIA Quadro RTX~5000 ($384{\times}640$, $b{=}1$), the full forward
+section6_appendix.tex	185	1	Quadro RTX~5000 ($384{\times}640$, $b{=}1$), the full forward pass aver
+section6_appendix.tex	185	6	$14.63\text{ ms}$, Table~ ). Eager   FP16 introduced tiny-batch dispatc
+section6_appendix.tex	185	6	ms}$), whereas static TorchInductor FP16 fused operations to $6.289\te
+section6_appendix.tex	187	00	ignificance on the $19{,}997$-frame BDD100K locked test set between thre
+section6_appendix.tex	187	-8	test set between three-seed \ModelName{}-8ep and matched $8$-epoch and $
+section6_appendix.tex	187	8	hree-seed \ModelName{}-8ep and matched $8$-epoch and $3$-epoch pixel ba
+section6_appendix.tex	187	3	elName{}-8ep and matched $8$-epoch and $3$-epoch pixel baselines. To ac
+section6_appendix.tex	187	8	1.66$ frames/clip), we resampled whole $8$-hex driving sessions ($2{,}0
+section6_appendix.tex	187	2000	ampled whole $8$-hex driving sessions ($2{,}000$ bootstrap replicates; $11{,}
+section6_appendix.tex	187	18	Holm-Bonferroni correction across the $18$-hypothesis comparison family
+section6_appendix.tex	187	12	$-hypothesis comparison family (plus a $12$-hypothesis family for standa
+section6_appendix.tex	187	-8	every metric and baseline, \ModelName{}-8ep led with $p_{\text{Holm, bo
+section6_appendix.tex	187	10	} \le 0.0090$ and $p_{\text{Holm, }t} < 10^{-16}$.
+section6_appendix.tex	187	-16	e 0.0090$ and $p_{\text{Holm, }t} < 10^{-16}$.
+section6_appendix.tex	191	2	\caption{Per-module eager FP32 runtime breakdown ($384{\time
+section6_appendix.tex	191	384	r-module eager FP32 runtime breakdown ($384{\times}640$, $b{=}1$, NVIDIA Q
+section6_appendix.tex	191	640	ger FP32 runtime breakdown ($384{\times}640$, $b{=}1$, NVIDIA Quadro RTX~
+section6_appendix.tex	191	1	ntime breakdown ($384{\times}640$, $b{=}1$, NVIDIA Quadro RTX~5000).}
+section6_appendix.tex	191	5000	\times}640$, $b{=}1$, NVIDIA Quadro RTX~5000).}
+section6_appendix.tex	197	50	\ModelName{} Stage & Mean (ms) & $P_{50}$ (ms) & $P_{95}$ (ms) & Share
+section6_appendix.tex	197	95	Stage & Mean (ms) & $P_{50}$ (ms) & $P_{95}$ (ms) & Share \\
+section6_appendix.tex	204	2	Geometric Lane Head Convs ($s{=}2$) & 1.666 & 1.661 & 1.841 & 1
+section6_appendix.tex	212	00	paired statistical significance on BDD100K locked test ($19{,}054$ lane
+section6_appendix.tex	212	2000	$ sessions for double-line separation; $2{,}000$ cluster bootstraps, Holm-Bon
+section6_appendix.tex	212	18	, Holm-Bonferroni corrected across the $18$-test family; $p_{\text{Holm,
+section6_appendix.tex	212	0	$18$-test family; $p_{\text{Holm, }t} = 0$ and $p_{\text{Holm, Wilcoxon
+section6_appendix.tex	212	0	} = 0$ and $p_{\text{Holm, Wilcoxon}} = 0$ on all rows).}
+section6_appendix.tex	219	3	Comparison (3-seed \ModelName{}-8ep vs.\ Ba
+section6_appendix.tex	219	-8	Comparison (3-seed \ModelName{}-8ep vs.\ Baseline) & Metric & M
+section6_appendix.tex	219	95	ric & Mean A / B (\%) & $\Delta$ (pp) & 95\% Cluster CI (pp) & Session W
+section6_appendix.tex	221	3	vs.\ PixelHead (3 ep, strong pixel control) & I
+section6_appendix.tex	221	2	Head (3 ep, strong pixel control) & IoU@2px (frame mean) & 28.97 / 26.2
+section6_appendix.tex	222	3	vs.\ PixelHead (3 ep, strong pixel control) & I
+section6_appendix.tex	222	8	Head (3 ep, strong pixel control) & IoU@8px (frame mean) & 56.43 / 41.6
+section6_appendix.tex	223	3	vs.\ PixelHead (3 ep, strong pixel control) & C
+section6_appendix.tex	223	2	3 ep, strong pixel control) & Chamfer-F@2px & 59.07 / 50.88 & $+8.19$ &
+section6_appendix.tex	224	3	vs.\ PixelHead (3 ep, strong pixel control) & D
+section6_appendix.tex	226	8	vs.\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$
+section6_appendix.tex	226	3	vs.\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$) & I
+section6_appendix.tex	226	05	\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$) & IoU@2px (frame mean) & 28
+section6_appendix.tex	226	2	-8ep (3-seed, ext $\tau{\ge}.05$) & IoU@2px (frame mean) & 28.97 / 24.1
+section6_appendix.tex	227	8	vs.\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$
+section6_appendix.tex	227	3	vs.\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$) & I
+section6_appendix.tex	227	05	\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$) & IoU@8px (frame mean) & 56
+section6_appendix.tex	227	8	-8ep (3-seed, ext $\tau{\ge}.05$) & IoU@8px (frame mean) & 56.43 / 32.2
+section6_appendix.tex	228	8	vs.\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$
+section6_appendix.tex	228	3	vs.\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$) & C
+section6_appendix.tex	228	05	\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$) & Chamfer-F@2px & 59.07 / 4
+section6_appendix.tex	228	2	3-seed, ext $\tau{\ge}.05$) & Chamfer-F@2px & 59.07 / 49.42 & $+9.65$ &
+section6_appendix.tex	229	8	vs.\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$
+section6_appendix.tex	229	3	vs.\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$) & D
+section6_appendix.tex	229	05	\ PixelHead-8ep (3-seed, ext $\tau{\ge}.05$) & Double-line sep. & 47.24
+section6_appendix.tex	231	2	vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05
+section6_appendix.tex	231	8	vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) &
+section6_appendix.tex	231	2	vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) & IoU@2px
+section6_appendix.tex	231	05	TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) & IoU@2px (frame mean) & 28
+section6_appendix.tex	231	2	2px-8ep (s42, ext $\tau{\ge}.05$) & IoU@2px (frame mean) & 28.97 / 22.5
+section6_appendix.tex	232	2	vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05
+section6_appendix.tex	232	8	vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) &
+section6_appendix.tex	232	2	vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) & IoU@8px
+section6_appendix.tex	232	05	TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) & IoU@8px (frame mean) & 56
+section6_appendix.tex	232	8	2px-8ep (s42, ext $\tau{\ge}.05$) & IoU@8px (frame mean) & 56.43 / 41.1
+section6_appendix.tex	233	2	vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05
+section6_appendix.tex	233	8	vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) &
+section6_appendix.tex	233	2	vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) & Chamfer
+section6_appendix.tex	233	05	TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) & Chamfer-F@2px & 59.07 / 4
+section6_appendix.tex	233	2	p (s42, ext $\tau{\ge}.05$) & Chamfer-F@2px & 59.07 / 42.70 & $+16.38$
+section6_appendix.tex	234	2	vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05
+section6_appendix.tex	234	8	vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) &
+section6_appendix.tex	234	2	vs.\ TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) & Double-
+section6_appendix.tex	234	05	TriLiteNet-2px-8ep (s42, ext $\tau{\ge}.05$) & Double-line sep. & 47.24
