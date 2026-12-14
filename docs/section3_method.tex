@@ -24,21 +24,24 @@ We replace the binary lane branch with a Lane Geometry branch containing a strid
 
 \begin{table}[!t]
 \centering
-\caption{Mathematical notation, module names, and standardized model variants.}
+\caption{Standardized nomenclature, mathematical notation, and evaluated variants.}
 \label{tab:notation}
 \footnotesize
 \setlength{\tabcolsep}{6pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lll@{}}
 \toprule
-Symbol / Term & Category & Definition / Role \\
+Standardized Term / Symbol & Role / Category & Definition \\
 \midrule
-$C,\, \mathbf{O},\, \mathbf{T}$ & Geometric Field & Centerline confidence ($1\text{ch}$), sub-pixel offset ($2\text{ch}$), double-angle tangent ($2\text{ch}$) at $s{=}2$ \\
-$w,\, \tau,\, \boldsymbol{\delta}_r$ & Inference Params & Rendering stroke width ($2.5$ or $6.0\text{ px}$), scalar threshold, rasterizer shift ($0.25, 0.25\text{ px}$) \\
+\ModelName{} & Overall Method & $2.37\text{M}$-parameter three-task perception network ($16.42\text{ GFLOPs}$) \\
+Geometric Lane Head & Prediction Module & Stride-2 skip-fusion decoder (\texttt{feat\_s4}, \texttt{feat\_s2}; $56.9\text{k}$ parameters) \\
+Geometric Field $\{C, \mathbf{O}, \mathbf{T}\}$ & Output Representation & $5$-channel field: confidence ($1$), sub-pixel offset ($2$), tangent ($2$) at $s{=}2$ \\
+Normal-direction NMS & Decoding Algorithm & Parallel GPU ridge thinning testing $\hat{C}(\mathbf{c}_g) \ge \hat{C}(\mathbf{c}_g \pm \mathbf{n})$ via \texttt{grid\_sample} \\
+Multi-width Rendering ($M_w$) & Reconstruction Step & Tangent-segment rendering at target stroke width $w \in \{2.5, 6.0\}\text{ px}$ ($\boldsymbol{\delta}_r{=}0.25$) \\
 \midrule
-Geometric Lane Head & Proposed Module & Stride-2 skip fusion + conv predictor ($56.9\text{k}$ parameters) \\
-PixelHead & Control Baseline & Same $2.37\text{M}$ trunk + $s_4,s_2$ skips with $2$-class pixel classification (Focal + Tversky) \\
-\ModelName{}-$S_1$ & Variant (BDD 1T Abl.) & Encoder + Semantic Neck + \HeadName{} ($0.745\text{M}$, $12.82\text{ GFLOPs}$) \\
+\ModelName{}-$S_1$ & Single-Task Variant & Encoder + CAAM Neck + Geometric Lane Head ($0.745\text{M}$, $12.82\text{ GFLOPs}$) \\
+\ModelName{}-Dual / -1T & CULane Co-Train / 1T & Ego-lane dual-head ($2.38\text{M}$, $16.14\text{ GFLOPs}$) and 1T specialist ($0.76\text{M}$, $12.54\text{ GFLOPs}$) \\
+PixelHead & Pixel Control Baseline & Identical $2.37\text{M}$ trunk + skips with $2$-class Focal + Tversky logits \\
 \bottomrule
 \end{tabular}}
 \end{table}

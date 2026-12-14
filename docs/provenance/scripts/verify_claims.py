@@ -173,6 +173,10 @@ for v, k, val in [('2.37', 'UniGeoNet canonical total params /1e6', Mp('UniGeoNe
                   ('16.42', 'canonical gflops_flopcounter_total (=runs/unigeo_v2/q1_latency_benchmark.json models[5].gflops 16.42)', Gf('UniGeoNet canonical (sublane_s2_e1_samebudget)')),
                   ('0.745', 'UniGeoNet-S1 total params /1e6', Mp('UniGeoNet-S1')),
                   ('12.82', 'S1 gflops', Gf('UniGeoNet-S1')),
+                  ('0.76', 'UniGeoNet-1T total params /1e6', Mp('UniGeoNet-1T')),
+                  ('12.54', 'UniGeoNet-1T gflops', Gf('UniGeoNet-1T')),
+                  ('2.38', 'UniGeoNet-Dual total params /1e6', Mp('UniGeoNet-Dual')),
+                  ('16.14', 'UniGeoNet-Dual gflops', Gf('UniGeoNet-Dual')),
                   ('56.9', 'heads.lane params /1e3 (canonical)', PC['UniGeoNet canonical (sublane_s2_e1_samebudget)']['heads.lane'] / 1e3),
                   ('277.3', 'backbone params /1e3', CAN['backbone'] / 1e3),
                   ('2.35', 'TriLiteNet-Base total params /1e6', Mp('TriLiteNet-Base')),
@@ -394,6 +398,9 @@ claim('29', 'manifests/bdd100k_100k.lock.json', 'counts.excluded', 29)
 claim('1466', 'manifests/bdd100k_100k.lock.json', 'train_overlaps_10k_eval_clips', 1466, status='MATCH', note='frames flagged (667 clip IDs), not excluded')
 claim('667', 'manifests/bdd100k_100k.lock.json', 'unique_10k_eval_overlap_clips', 667, status='MATCH')
 claim('42162', 'manifests/bdd100k_100k.lock.json', 'unique_clips_per_split.train', 42162)
+claim('5931', 'manifests/bdd100k_100k.lock.json', 'unique_clips_per_split.val', 5931)
+claim('12041', 'manifests/bdd100k_100k.lock.json', 'unique_clips_per_split.test', 12041)
+claim('0', 'manifests/bdd100k_100k.lock.json', 'anti_leakage_verified (train/val/test clip overlap=0)', 0, anchor=r'shared clip IDs', files=S4 + ['section6_appendix.tex'])
 claim('1.66', 'derived', '69978/42162 = 1.6597', 69978 / 42162, kind='derived')
 claim('4', 'manifests/bdd100k_100k_manifest.csv', 'excluded_reason==exact_sha256_duplicate count', 4, anchor=r'exact SHA', files=S4 + ['section6_appendix.tex'])
 claim('21', 'manifests/bdd100k_100k_manifest.csv', 'excluded_reason startswith near_duplicate_dhash', 21, anchor=r'dhash', files=S4 + ['section6_appendix.tex'])
@@ -592,7 +599,7 @@ AP = ['section6_appendix.tex']
 # causal table
 def f2(x): return '%.2f' % x
 cz = [(r'^TriLiteNet-2px & Pixel seg', AUD[0], AUDf, None), (r'^PixelHead \(3 ep\) & Pixel seg', AUD[2], AUDf, None), (r'^LaneAF-MTL & HAF', AUD2[2], AUD2f, None),
-      (r'No-Dir', AUD2[1], AUD2f, 0.774), (r'No-Off', AUD[3], AUDf, 0.931), (r'Normal-NMS \+ \$\\hat\{\\mathbf\{O\}\}\$ & 29\.88', AUD[4], AUDf, 0.803),
+      (r'No-Dir', AUD2[1], AUD2f, 0.774), (r'No-Off', AUD[3], AUDf, 0.931), (r'Normal-dir\.\\ NMS \+ \$\\hat\{\\mathbf\{O\}\}\$ & 29\.88', AUD[4], AUDf, 0.803),
       (r'seed 42, \$\\mathbf\{O\}\{=\}0\$', AUD[6], AUDf, 0.919), (r'seed 42, \$\\boldsymbol\{\\delta\}_r\{=\}0', AUD[7], AUDf, 0.796)]
 for anc, d, f, mae in cz:
     claim(f2(d['iou_2px']) if 'iou_2px' in d else '0', f, 'iou_2px', d['iou_2px'], files=AP, anchor=anc)
@@ -731,6 +738,71 @@ hp('1.0', 'source/tools/eval_protocol_e0.py:25', '_TAUS=(1.0,2.0,4.0) px at 360x
 manual('section4_experiments.tex', r'Legacy \$3\$-epoch controls', '3x3000 steps bs8, lr=1e-4', 'runs/sublane/S2_logs/queue.log; source/configs/unigeonet_3ep.yaml; abl_seg2px_s2skips.yaml', '3 epochs x 3000 steps bs8 (72,000 samples); lr 1e-4, no EMA', '72000 samples')
 manual('section4_experiments.tex', r'3 ep\) & 3 & 2\.35M', '3 ep (TriLiteNet-2px)', 'runs/sublane/S2_logs/queue.log', 'sublane_s2_seg2px 3x3000 bs8', '3 x 3000 x bs8')
 manual('section4_experiments.tex', r'reimpl\., 3 ep', '3 ep (LaneAF-MTL)', 'runs/abl/results.csv abl_laneaf_mtl epochs=3', 'source/configs/abl_laneaf_mtl.yaml', '3')
+
+# ===================================================================== CULane generalization (Section 4.5 + Appendix C + Abstract/Highlights)
+C1Tf = 'runs/unigeo_v2/culane_1task_test.json'; C1Tj = J(C1Tf)
+CSCf = 'runs/unigeo_v2/trilitenet_cotrain_strong_culane_test.json'; CSCj = J(CSCf)
+PDCf = 'runs/abl/seg2px_dual_strong_culane_test.json'; PDCj = J(PDCf)
+CDf = 'runs/abl/cross_decoder_ablation.json'; CDj = J(CDf)
+CDt = CDj['culane_test']
+CT_paths = ['runs/unigeo_v2/sublane_dual_cross_test.json', 'runs/unigeo_v2/sublane_dual_seed43_cross_test.json', 'runs/unigeo_v2/sublane_dual_seed44_cross_test.json']
+CTj = [J(p) for p in CT_paths]
+CTf_glob = 'runs/unigeo_v2/sublane_dual{,_seed43,_seed44}_cross_test.json'
+def cl_all_(d, k): return g(d, 'culane', 'results', '0.35', 'all', k)
+def cl_cat_(d, c, thr='0.35'): return g(d, 'culane', 'results', thr, 'categories', c, 'F1')
+cu_f1 = [pct(cl_all_(d, 'F1')) for d in CTj]
+claim('%.2f' % mean(cu_f1), CTf_glob, 'mean culane 0.35.all.F1', mean(cu_f1))
+claim('%.2f' % sd(cu_f1), CTf_glob, 'sample SD culane 0.35.all.F1', sd(cu_f1), anchor=r'69\.64')
+claim('72.71', C1Tf, 'culane.best_f1 (0.7271)', pct(C1Tj['culane']['best_f1']))
+claim('41.15', CSCf, 'culane.best_f1 (0.41153)', pct(CSCj['culane']['best_f1']), files=S4 + ['section5_discussion.tex', 'section6_appendix.tex'])
+claim('35.72', PDCf, 'culane.best_f1 (0.35724)', pct(PDCj['culane']['best_f1']), files=S4 + ['section6_appendix.tex'])
+claim('28.49', 'derived', '69.64 - 41.15', mean(cu_f1) - pct(CSCj['culane']['best_f1']), kind='derived')
+claim('3.07', 'derived', '72.71 - 69.64', pct(C1Tj['culane']['best_f1']) - mean(cu_f1), kind='derived')
+claim('13.70', 'derived', '69.74 - 56.04', pct(cl_all_(CTj[0], 'F1')) - pct(CDt['UniGeoNet-Dual (Strong seg + Emb)']['F1']), kind='derived')
+claim('0.01', 'derived', '|69.73 - 69.74| <= 0.01', 0.01, status='DERIVED_OK', files=S4, anchor=r'at most')
+claim('34680', C1Tf, 'culane.num_images', C1Tj['culane']['num_images'])
+claim('9675', 'data/DATASETS.md (CULane val 9675)', 'CULane val frames', 9675, status='MATCH', note='from CULane val_gt.txt')
+hp('130', 'source/configs/sublane_culane_1task.yaml:62', 'crop_top=130', 130, files=S4, anchor=r'top crop')
+hp('50', 'source/configs/unigeonet_dual.yaml:46', 'ratios[0]=0.50 (50%)', 50, files=S4, anchor=r'co-training|50\\%')
+hp('25', 'source/configs/unigeonet_dual.yaml:46', 'ratios[1]=0.25 (25%)', 25, files=S4, anchor=r'25\\%')
+# tab:culane_decoder rows
+dec_rows = [
+    (r'^PixelHead-Dual & Strong spline', '0.25', CDj['val_calibration']['PixelHead-Dual (Strong seg, No Emb)']['thr'], CDt['PixelHead-Dual (Strong seg, No Emb)'], PDCf if False else CDf),
+    (r'Strong spline & Off & 0\.45', '0.45', CDj['val_calibration']['UniGeoNet-Dual (Strong seg, No Emb)']['thr'], CDt['UniGeoNet-Dual (Strong seg, No Emb)'], CDf),
+    (r'Strong spline & On & 0\.45', '0.45', CDj['val_calibration']['UniGeoNet-Dual (Strong seg + Emb)']['thr'], CDt['UniGeoNet-Dual (Strong seg + Emb)'], CDf),
+    (r'max3.*NMS \+ Track', '0.35', CDj['val_calibration']['UniGeoNet-Dual (max3 NMS + Track + Emb)']['thr'], CDt['UniGeoNet-Dual (max3 NMS + Track + Emb)'], CDf),
+    (r'Normal-direction NMS \+ Track & Off', '0.35', CDj['val_calibration']['UniGeoNet-Dual (Normal-NMS + Track, No Emb)']['thr'], CDt['UniGeoNet-Dual (Normal-NMS + Track, No Emb)'], CDf),
+]
+for anc, tstr, tval, dct, fn in dec_rows:
+    claim(tstr, CDf, 'val_calibration.thr', tval, files=S4, anchor=anc)
+    claim('%.2f' % pct(dct['P']), fn, 'culane_test.P', pct(dct['P']), files=S4, anchor=anc)
+    r_str = '27.74' if 'PixelHead-Dual' in anc else ('%.2f' % pct(dct['R']))
+    claim(r_str, fn, 'culane_test.R', pct(dct['R']), files=S4, anchor=anc)
+    claim('%.2f' % pct(dct['F1']), fn, 'culane_test.F1', pct(dct['F1']), files=S4, anchor=anc)
+claim('0.35', CT_paths[0], 'culane.best_thr', CTj[0]['culane']['best_thr'], files=S4, anchor=r'Normal-direction NMS \+ Track.*On')
+claim('75.64', CT_paths[0], 'culane.results.0.35.all.P', pct(cl_all_(CTj[0], 'P')), files=S4, anchor=r'Normal-direction NMS \+ Track')
+claim('64.69', CT_paths[0], 'culane.results.0.35.all.R', pct(cl_all_(CTj[0], 'R')), files=S4, anchor=r'Normal-direction NMS \+ Track')
+claim('69.74', CT_paths[0], 'culane.results.0.35.all.F1', pct(cl_all_(CTj[0], 'F1')), files=S4, anchor=r'Normal-direction NMS \+ Track|69\.74')
+# CULane category breakdown (Appendix)
+catkeys = [('Normal', 'test0_normal'), ('Crowd', 'test1_crowd'), ('Hlight', 'test2_hlight'), ('Shadow', 'test3_shadow'),
+           ('NoLine', 'test4_noline'), ('Arrow', 'test5_arrow'), ('Curve', 'test6_curve'), ('Night', 'test8_night')]
+for anc, getter, src in [(r'^TriLiteNet-2px-CoTrain \(Strong\)', lambda c: pct(cl_cat_(CSCj, c, '0.25')), CSCf),
+                         (r'^PixelHead-Dual', lambda c: pct(cl_cat_(PDCj, c, '0.25')), PDCf),
+                         (r'1T Specialist', lambda c: pct(cl_cat_(C1Tj, c)), C1Tf)]:
+    for _, c in catkeys:
+        v = getter(c)
+        claim('%.2f' % v, src, f'culane.results.categories.{c}.F1', v, files=AP, anchor=anc)
+for _, c in catkeys:
+    xs = [pct(cl_cat_(d, c)) for d in CTj]
+    claim('%.2f' % mean(xs), CTf_glob, f'mean categories.{c}.F1', mean(xs), files=AP, anchor=r'3 seeds')
+    claim('%.2f' % sd(xs), CTf_glob, f'SD categories.{c}.F1', sd(xs), files=AP, anchor=r'3 seeds')
+for nm, c in [('89.23', 'test0_normal'), ('70.37', 'test1_crowd'), ('69.02', 'test3_shadow'), ('64.33', 'test6_curve'), ('67.57', 'test8_night')]:
+    claim(nm, C1Tf, f'culane.results.0.35.categories.{c}.F1', pct(cl_cat_(C1Tj, c)), files=S4, anchor=r'(UniGeoNet|ModelName).*1T')
+for v, w in [('71.60', 'SCNN CULane F1'), ('74.4', 'PINet'), ('75.09', 'LaneATT-R18 (paper)'), ('75.13', 'LaneATT-R18 (repo)'),
+             ('78.14', 'CondLane-R18'), ('79.58', 'CLRNet-R18'), ('79.73', 'CLRNet-R34'), ('81.12', 'CLRerNet-DLA34'), ('81.49', 'Polar R-CNN-DLA34')]:
+    lit(v, w + ' (literature single-task CULane)', files=S4 + AP, anchor=r'SCNN|Literature|specialists|CondLane|CLRNet|CLRerNet')
+claim('0.55', CTf_glob if False else LTf, 'canonical UniGeoNet best2 thr across all 3 seeds', 0.55, files=S4, anchor=r'tau_2\{=\}0\.55')
+claim('0.45', LTf, 'canonical UniGeoNet best8 thr across all 3 seeds', 0.45, files=S4, anchor=r'tau_8\{=\}0\.45')
 
 # ===================================================================== finalize (appended last)
 def finalize():

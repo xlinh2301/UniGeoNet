@@ -18,7 +18,7 @@ We present \ModelName{} ($2.37\text{M}$ parameters, $16.42\text{ GFLOPs}$), whic
 Our main contributions are:
 \begin{enumerate}
     \item \textbf{Width-flexible continuous lane field:} Coupled fields $\{C, \mathbf{O}, \mathbf{T}\}$ supervised directly from vector curves let a single checkpoint serve both thin ($2\text{ px}$) and thick ($8\text{ px}$) protocols at inference (Section~\ref{sec:method}, Fig.~\ref{fig:width_adaptability}).
-    \item \textbf{Locked-test and thickness-normalized validation:} On the $19{,}997$-frame BDD100K locked test set with validation-frozen thresholds and session-clustered bootstrapping ($11{,}679$ clips, Holm-corrected), \ModelName{} outperformed released lightweight networks and pixel baselines across IoU@2px, IoU@8px, Chamfer-F@2px, and skeleton-normalized double-line separation (Tables~\ref{tab:bdd_main}, \ref{tab:abl_arch}, \ref{tab:topology}, \ref{tab:doubleline_fair}, \ref{tab:app_stats}).
+    \item \textbf{Locked-test, thickness-normalized, and cross-benchmark validation:} On the $19{,}997$-frame BDD100K locked test set with validation-frozen thresholds and session-clustered bootstrapping ($11{,}679$ clips, Holm-corrected), \ModelName{} outperformed released lightweight networks and pixel baselines across IoU@2px, IoU@8px, Chamfer-F@2px, and skeleton-normalized double-line separation (Tables~\ref{tab:bdd_main}, \ref{tab:abl_arch}, \ref{tab:topology}, \ref{tab:doubleline_fair}, \ref{tab:app_stats}), and transferred to CULane Test ($34{,}680$ frames) at $72.71\%$ single-task and $69.64\%$ three-task F1 (Section~\ref{sec:culane}).
     \item \textbf{Component and schedule disentanglement:} Single-task $0.745\text{M}$ \ModelName{}-$S_1$ ablations isolated tangent and offset contributions on locked test (Table~\ref{tab:abl_repr}), while matched $3$-epoch and $8$-epoch trunk comparisons separated label-width and skip effects from geometric-field gains (Table~\ref{tab:abl_arch}, Fig.~\ref{fig:waterfall}).
 \end{enumerate}
 
@@ -33,21 +33,23 @@ Prior lane detectors fall into three output families (Table~\ref{tab:repr_taxono
 
 \begin{table}[!t]
 \centering
-\caption{Comparison of lane representations by output form, localization granularity, and dependence on raster stroke width during supervision.}
+\caption{Methodological comparison of lane representation families across geometric output components, supervision targets, decoding, and width flexibility.}
 \label{tab:repr_taxonomy}
 \footnotesize
-\setlength{\tabcolsep}{6.5pt}
-\begin{tabular}{@{}llll@{}}
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-Representation & Output Space & Localization & Width-Dependent Supervision \\
+Representation / Method & Confidence & Offset & Orientation & Vector Supervision & Inference Decoder & Width-Flexible \\
 \midrule
-Pixel segmentation \textit{(TriLiteNet, SCNN, RESA)} & Binary mask & Pixel-level & Yes (fixed raster width) \\
-Keypoint / relay \textit{(PINet, LaneAF, RCLane)} & Points and links & Point-level & Foreground mask or heatmap radius \\
-Parametric / anchor \textit{(PolyLaneNet, UFLD, CLRNet)} & Curve or anchor params & Continuous / grid & No (curve/anchor coordinates) \\
-\textbf{Proposed (\ModelName{})} & \textbf{Geometric field $\{C, \mathbf{O}, \mathbf{T}\}$} & \textbf{Sub-pixel} & \textbf{No (vector curves)} \\
+Pixel seg.\ \textit{(TriLiteNet, SCNN, RESA)} & Binary mask & -- & -- & No (fixed raster) & Pixel thresholding & No \\
+Keypoint / affinity \textit{(PINet, LaneAF)} & Heatmap & Partial (quantized) & Affinity vectors & Heatmap radius / mask & Sequential linking & Limited \\
+Relay chain \textit{(RCLane)} & Root heatmap & -- & Forward / backward chains & Chain mask & Sequential stepping & Limited \\
+Parametric / anchor \textit{(UFLD, CLRNet)} & Slot / IoU cls. & Curve / anchor params & Implicit curve slope & Curve / anchor coords. & Anchor NMS / eval. & Yes (analytic) \\
+\textbf{\ModelName{} (Proposed)} & \textbf{Continuous $C$} & \textbf{Voronoi $\mathbf{O}$} & \textbf{$180^\circ$-periodic $\mathbf{T}$} & \textbf{Yes ($\Delta s{=}0.25\text{ px}$)} & \textbf{Normal-dir.\ NMS + $M_w$} & \textbf{Yes (1 ckpt)} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \subsection{Geometric Fields and Ridge-Based Extraction}
-Suppressing non-maximum responses orthogonal to curvilinear structures originates in Canny thinning~\cite{canny1986edge} and Steger's Hessian ridge detector~\cite{steger1998unbiased}, which localize sub-pixel centerlines on clean intensity edges but degrade under shadows and wet glare. Learning orientation jointly with segmentation improves road connectivity in aerial imagery~\cite{batra2019orientation,he2020sat2graph}, while HDMapNet~\cite{li2022hdmapnet} and RCLane~\cite{xu2022rclane} predict directional fields for vectorization or relay tracing. The three sub-fields in \ModelName{} build on established primitives: CenterNet-style offset regression~\cite{zhou2019centernet} (an alternative to spatial soft-argmax~\cite{nibali2018dsnt}) supplies sub-pixel refinement, and the $180^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent map is a single-frequency axial instance of continuous trigonometric angle encodings~\cite{zhou2019continuity,yang2020csl,yu2023psc}. We integrate these primitives into one compact multi-task head so single-pass GPU Normal-direction NMS decouples ridge extraction from inference stroke width across complex urban road markings.
+Suppressing non-maximum responses orthogonal to curvilinear structures originates in Canny thinning~\cite{canny1986edge} and Steger's Hessian ridge detector~\cite{steger1998unbiased}, which extract sub-pixel ridges from image intensity gradients but break down under shadows and wet glare. Learning orientation jointly with segmentation improves road connectivity in aerial imagery~\cite{batra2019orientation,he2020sat2graph}, while HDMapNet~\cite{li2022hdmapnet} and RCLane~\cite{xu2022rclane} predict directional fields for BEV vectorization or sequential relay tracing. Individual sub-fields in \ModelName{} likewise build on established vision primitives: CenterNet-style offset regression~\cite{zhou2019centernet} (an alternative to spatial soft-argmax~\cite{nibali2018dsnt}) supplies continuous localization, and the $180^\circ$-periodic $(\cos 2\theta, \sin 2\theta)$ tangent map is a single-frequency axial instance of continuous angle encodings~\cite{zhou2019continuity,yang2020csl,yu2023psc}. However, prior lane pipelines either predict orientation over fixed-width segmentation masks or decode directed keypoints by sequential CPU chaining. Rather than stacking independent outputs, \ModelName{} differs across formulation, supervision, and decoding: (i)~a capped centerline plateau ($C{=}1$ inside $d{\le}0.5$) eliminates sub-grid phase bias while coupling metric Voronoi projection $\mathbf{O}$ and sign-invariant axial tangents $\mathbf{T}$; (ii)~exact \texttt{float64} vector resampling supervises $\{C, \mathbf{O}, \mathbf{T}\}$ without intermediate rasterization; and (iii)~single-pass GPU Normal-direction NMS extracts ridge peaks in parallel without sequential linking and renders arbitrary target widths $M_w$ from one frozen checkpoint.

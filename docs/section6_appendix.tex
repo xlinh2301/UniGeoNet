@@ -29,7 +29,7 @@ All width-invariant and topological metrics in Section~\ref{sec:experiments} use
 \section{Deduplication Manifest and Extended Validation Splits}
 \label{app:val_protocol}
 
-From raw BDD100K 100k, we grouped frames by 8-hex-digit session prefix ($\sim 1.66$ frames/session; $42{,}162$ training clips). Removing $29$ frames ($4$ exact SHA-256 duplicates, $21$ perceptual \texttt{dhash} near-duplicates at Hamming distance $\le 2$, and $4$ evaluation-clip overlaps; $0$ corrupt images) locked $69{,}978$ train, $9{,}996$ val, and $19{,}997$ test frames in \texttt{bdd100k\_100k\_manifest.csv}, while flagging $1{,}466$ train frames overlapping BDD100K 10k evaluation clips (\texttt{bdd100k\_100k.lock.json}). Table~\ref{tab:app_val_full} documents validation metrics ($n{=}9{,}996$ full and $n{=}7{,}996$ unseen outside calibration) alongside YOLOP-style balanced lane accuracy (\texttt{accbal}) on locked test.
+From raw BDD100K 100k, we grouped frames by 8-hex-digit session prefix ($\sim 1.66$ frames/session; $42{,}162$ training clips, $5{,}931$ validation clips, and $12{,}041$ locked-test clips). Removing $29$ frames ($4$ exact SHA-256 duplicates, $21$ perceptual \texttt{dhash} near-duplicates at Hamming distance $\le 2$, and $4$ evaluation-clip overlaps; $0$ corrupt images) locked $69{,}978$ train, $9{,}996$ val, and $19{,}997$ test frames in \texttt{bdd100k\_100k\_manifest.csv} with $0$ shared clip IDs across train, validation, and locked test (\texttt{anti\_leakage\_verified}). The $1{,}466$ flagged train frames ($667$ clips) overlap solely with external BDD100K 10k evaluation clips (\texttt{bdd100k\_100k.lock.json}). Table~\ref{tab:app_val_full} documents validation metrics ($n{=}9{,}996$ full and $n{=}7{,}996$ unseen outside calibration) alongside YOLOP-style balanced lane accuracy (\texttt{accbal}) on locked test.
 
 \begin{table}[!t]
 \centering
@@ -75,12 +75,12 @@ PixelHead (3 ep) & Pixel seg ($\tau{=}0.40$) & 29.14 & 56.18 & 5.27 & 18.61 & 11
 LaneAF-MTL & HAF+VAF linking & 21.12 & 40.05 & 8.39 & 57.39 & 32.89 & -- \\
 \midrule
 \ModelName{}-$S_1$ (No-Dir, $\mathbf{O}{=}0$) & $3{\times}3$ \texttt{max3} & 12.67 & 28.86 & 4.37 & 26.41 & 15.39 & 0.774$^\star$ \\
-\ModelName{}-$S_1$ (No-Off, $\mathbf{O}{=}0$) & Normal-NMS, $\mathbf{O}{=}0$ & 27.90 & 58.09 & 4.07 & 21.06 & 12.56 & 0.931 \\
-\ModelName{}-$S_1$ ($\{C, \mathbf{O}, \mathbf{T}\}$) & Normal-NMS + $\hat{\mathbf{O}}$ & 29.88 & 61.59 & 4.33 & 19.74 & 12.03 & 0.803 \\
+\ModelName{}-$S_1$ (No-Off, $\mathbf{O}{=}0$) & Normal-dir.\ NMS, $\mathbf{O}{=}0$ & 27.90 & 58.09 & 4.07 & 21.06 & 12.56 & 0.931 \\
+\ModelName{}-$S_1$ ($\{C, \mathbf{O}, \mathbf{T}\}$) & Normal-dir.\ NMS + $\hat{\mathbf{O}}$ & 29.88 & 61.59 & 4.33 & 19.74 & 12.03 & 0.803 \\
 \midrule
-\ModelName{} (seed 42, $\mathbf{O}{=}0$) & Normal-NMS, $\mathbf{O}{=}0$ & 29.28 & 62.06 & 4.52 & 16.57 & 10.54 & 0.919 \\
-\ModelName{} (seed 42, $\boldsymbol{\delta}_r{=}0$) & Normal-NMS + $\hat{\mathbf{O}}$ & 30.55 & 63.71 & 4.47 & 16.53 & 10.50 & 0.796 \\
-\textbf{\ModelName{} (Canonical, 3-seed)} & \textbf{Normal-NMS + $\hat{\mathbf{O}} + \boldsymbol{\delta}_r$} & \textbf{31.14$\pm$.08} & \textbf{64.33$\pm$.21} & 4.40$\pm$.07 & 17.06$\pm$.51 & \textbf{10.73$\pm$.24} & \textbf{0.795$\pm$.002} \\
+\ModelName{} (seed 42, $\mathbf{O}{=}0$) & Normal-dir.\ NMS, $\mathbf{O}{=}0$ & 29.28 & 62.06 & 4.52 & 16.57 & 10.54 & 0.919 \\
+\ModelName{} (seed 42, $\boldsymbol{\delta}_r{=}0$) & Normal-dir.\ NMS + $\hat{\mathbf{O}}$ & 30.55 & 63.71 & 4.47 & 16.53 & 10.50 & 0.796 \\
+\textbf{\ModelName{} (Canonical, 3-seed)} & \textbf{Normal-dir.\ NMS + $\hat{\mathbf{O}} + \boldsymbol{\delta}_r$} & \textbf{31.14$\pm$.08} & \textbf{64.33$\pm$.21} & 4.40$\pm$.07 & 17.06$\pm$.51 & \textbf{10.73$\pm$.24} & \textbf{0.795$\pm$.002} \\
 \bottomrule
 \end{tabular}}
 \vspace{1pt}
@@ -93,6 +93,30 @@ LaneAF-MTL & HAF+VAF linking & 21.12 & 40.05 & 8.39 & 57.39 & 32.89 & -- \\
     \caption{Heatmap and stride-2 Grad-CAM comparison across Daytime Highway, Urban Multi-Lane, Night Low-Light, and Rainy Glare frames ($200$-frame validation audit).}
     \label{fig:gradcam}
 \end{figure}
+
+Table~\ref{tab:app_culane_cat} details CULane Test F1 across the $8$ non-empty categories (the 9th category, \texttt{Cross}, contains zero ground-truth lanes) alongside single-task specialist references ($71.60\%$--$81.49\%$ F1). Multi-task \ModelName{}-Dual ($69.64\%$) trails single-task \ModelName{}-1T ($72.71\%$) by $3.07$ F1 points because trunk capacity is shared with vehicle detection, drivable-area segmentation, and all-marking BDD100K lanes.
+
+\begin{table}[!t]
+\centering
+\caption{CULane per-category Test F1 ($34{,}680$ frames, $384{\times}640$ crop-letterbox, val-frozen $\tau$) alongside single-task literature specialists (full-resolution anchor/line-prior methods shown for protocol context).}
+\label{tab:app_culane_cat}
+\footnotesize
+\setlength{\tabcolsep}{4.3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Model (CULane Test) & Test F1 & Normal & Crowd & Hlight & Shadow & NoLine & Arrow & Curve & Night \\
+\midrule
+TriLiteNet-2px-CoTrain (Strong) & 41.15 & 56.93 & 34.69 & 27.35 & 24.42 & 20.01 & 46.44 & 42.77 & 35.20 \\
+PixelHead-Dual (Strong+Emb, abl.) & 35.72 & 51.72 & 27.99 & 21.28 & 22.38 & 17.37 & 40.48 & 39.17 & 28.69 \\
+\textbf{\ModelName{}-Dual (3T, 2.38M, 3 seeds)} & 69.64\tiny$\pm$0.16 & 85.62\tiny$\pm$0.06 & 67.09\tiny$\pm$0.27 & 55.84\tiny$\pm$0.91 & 64.66\tiny$\pm$1.79 & 44.01\tiny$\pm$0.20 & 75.39\tiny$\pm$0.58 & \textbf{65.63}\tiny$\pm$0.63 & 65.07\tiny$\pm$0.22 \\
+\textbf{\ModelName{}-1T Specialist (0.76M)} & \textbf{72.71} & \textbf{89.23} & \textbf{70.37} & \textbf{63.21} & \textbf{69.02} & \textbf{45.91} & \textbf{81.75} & 64.33 & \textbf{67.57} \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Literature single-task CULane specialists}: SCNN~\cite{pan2018scnn} 71.60; PINet~\cite{ko2021pinet} (4H, 4.06M) 74.4; LaneATT-R18~\cite{tabelini2021laneatt} (9.3 GMACs) 75.09 / 75.13;} \\
+\multicolumn{10}{@{}l}{CondLane-R18~\cite{liu2021condlanenet} (10.2 GFLOPs) 78.14; CLRNet-R18 / R34~\cite{zheng2022clrnet} (11.9 / 21.5 GFLOPs) 79.58 / 79.73; CLRerNet-DLA34~\cite{honda2024clrernet} (18.4 GFLOPs) 81.12; Polar R-CNN-DLA34~\cite{wang2025polarrcnn} 81.49.} \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \section{Extended Runtime Breakdown and Session-Clustered Statistical Testing}
 \label{app:stats}
