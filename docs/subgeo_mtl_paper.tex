@@ -20,7 +20,7 @@
 
 \title{\ModelName: Continuous Geometric Lane Representation for Lightweight Multi-Task Driving Perception}
 
-\author[1]{Linh Xuan Nguyen}
+\author{Linh Xuan Nguyen}
 \ead{nxlinh2301@gmail.com}
 
 \author[1]{Tuong Le\corref{cor1}}
@@ -32,16 +32,8 @@
     country={Vietnam}}
 
 \begin{abstract}
-Lightweight multi-task driving networks predict lanes as fixed binary masks, tying localization accuracy to training stroke width so one checkpoint cannot serve both thin ($2\text{ px}$) and thick ($8\text{ px}$) protocols. We introduce \ModelName{}, a $2.37\text{M}$-parameter three-task perception network (single-class vehicle detection, drivable-area segmentation, and lane localization) supervised directly from vector curves. Its \HeadName{} regresses a continuous five-channel field encoding centerline confidence, sub-pixel offsets, and $180^\circ$-periodic tangents, enabling GPU Normal-direction non-maximum suppression (NMS) and multi-width rendering at $159.0\text{ FPS}$ FP16 ($16.42\text{ GFLOPs}$). Across the $19{,}997$-frame BDD100K locked test set under frozen validation thresholds, three-seed \ModelName{} raised centerline Chamfer-F@2px to $63.93\%$, calibrated $8\text{ px}$ IoU to $59.09\%$, and $2\text{ px}$ IoU to $31.04\%$, outperforming same-split pixel controls and released lightweight baselines ($36.36\%$--$40.33\%$ Chamfer-F@2px). Under unified $2\text{ px}$ skeletonized thickness in the $2{,}000$-frame parallel-line audit, \ModelName{} separated $43.48\%$ of close double markings versus $11.06\%$ for \texttt{TriLiteNet-Base} and preserved $24.23\%$ separation at $w{=}6.0\text{ px}$. On CULane Test ($34{,}680$ frames), the same head reached $72.71\%$ single-task F1 ($0.76\text{M}$) and $69.64\%$ three-task co-trained F1.
+Lightweight multi-task driving networks predict lanes as fixed-width binary masks, locking each checkpoint to a single supervision stroke width. We introduce \ModelName{}, a $2.37\text{M}$-parameter three-task perception network (vehicle detection, drivable-area segmentation, and lane geometry) supervised directly from vector curves. Its \HeadName{} predicts continuous centerline confidence, sub-pixel offsets, and $180^\circ$-periodic tangents, enabling GPU Normal-direction non-maximum suppression and multi-width rendering from one frozen checkpoint ($159.0\text{ FPS}$ FP16). Across the BDD100K locked test set, \ModelName{} reached $63.93\%$ centerline Chamfer-F@2px and $59.09\%$ calibrated $8\text{ px}$ IoU, separated $43.48\%$ of parallel double markings under unified $2\text{ px}$ thickness, and transferred to CULane Test at $72.71\%$ single-task F1.
 \end{abstract}
-
-\begin{highlights}
-\item Vector-supervised continuous lane field replaces fixed-width binary masks (2.37M).
-\item One checkpoint serves both 2 px (31.04\%) and 8 px (59.09\%) protocols on BDD100K.
-\item Normal-direction NMS separates 43.48\% parallel lines under unified 2 px thickness.
-\item Vectorized GPU rendering adds 0.894 ms for 159.0 FPS FP16 throughput (16.42 GFLOPs).
-\item Transfers to CULane Test (34,680 frames) at 72.71\% single-task F1 (0.76M).
-\end{highlights}
 
 \begin{keyword}
 Multi-task driving perception \sep Lane detection \sep Continuous geometric field \sep Sub-pixel reconstruction \sep Lightweight networks
@@ -110,7 +102,7 @@ Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``HSCM-Lane: A ResNet-Based Encoder-De
 Q.-T. Ton, K.-G. Luu, T.-H. Vu, T.~Le, and T.-N. Vu, ``UniPercepNet-S: A Lightweight Dual-Task Framework with Attention Mechanisms for Real-Time Object Detection and Instance Segmentation,'' \emph{Data Technologies and Applications}, vol.~60, no.~2, pp.~367--391, 2026.
 
 \bibitem{ton2027roadgraphformer}
-Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``RoadGraphFormer: Lane-Specific Local Graph Refinement for Joint Drivable-Area and Lane-Line Segmentation,'' \emph{Applied Soft Computing}, vol.~204, p.~116499, 2027, doi: \texttt{10.1016/j.asoc.2026.116499}.
+Q.-T. Ton, T.-H. Vu, T.-N. Vu, and T.~Le, ``RoadGraphFormer: Lane-Specific Local Graph Refinement for Joint Drivable-Area and Lane-Line Segmentation,'' \emph{Applied Soft Computing}, vol.~204, Art.~no.~116499, online 2026 (issue Jan.~2027), doi: \texttt{10.1016/j.asoc.2026.116499}.
 
 \bibitem{xu2022rclane}
 S.~Xu, X.~Cai, B.~Zhao, L.~Zhang, H.~Xu, Y.~Fu, and X.~Xue, ``RCLane: Relay Chain Prediction for Lane Detection,'' in \emph{ECCV}, pp.~461--477, 2022.

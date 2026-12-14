@@ -1,276 +1,266 @@
-subgeo_mtl_paper.tex	35	2	one checkpoint cannot serve both thin ($2\text{ px}$) and thick ($8\tex
-subgeo_mtl_paper.tex	35	8	e both thin ($2\text{ px}$) and thick ($8\text{ px}$) protocols. We int
 subgeo_mtl_paper.tex	35	180	ine confidence, sub-pixel offsets, and $180^\circ$-periodic tangents, ena
-subgeo_mtl_paper.tex	35	6	idth rendering at $159.0\text{ FPS}$ FP16 ($16.42\text{ GFLOPs}$). Acro
-subgeo_mtl_paper.tex	35	00	OPs}$). Across the $19{,}997$-frame BDD100K locked test set under frozen
-subgeo_mtl_paper.tex	35	2	ModelName{} raised centerline Chamfer-F@2px to $63.93\%$, calibrated $8
-subgeo_mtl_paper.tex	35	8	Chamfer-F@2px to $63.93\%$, calibrated $8\text{ px}$ IoU to $59.09\%$,
-subgeo_mtl_paper.tex	35	2	ed $8\text{ px}$ IoU to $59.09\%$, and $2\text{ px}$ IoU to $31.04\%$,
-subgeo_mtl_paper.tex	35	2	selines ($36.36\%$--$40.33\%$ Chamfer-F@2px). Under unified $2\text{ px
-subgeo_mtl_paper.tex	35	2	40.33\%$ Chamfer-F@2px). Under unified $2\text{ px}$ skeletonized thick
-subgeo_mtl_paper.tex	35	6.0	preserved $24.23\%$ separation at $w{=}6.0\text{ px}$. On CULane Test ($
-subgeo_mtl_paper.tex	40	2	\item One checkpoint serves both 2 px (31.04\%) and 8 px (59.09\
-subgeo_mtl_paper.tex	40	8	eckpoint serves both 2 px (31.04\%) and 8 px (59.09\%) protocols on BDD
-subgeo_mtl_paper.tex	40	00	\%) and 8 px (59.09\%) protocols on BDD100K.
-subgeo_mtl_paper.tex	41	2	es 43.48\% parallel lines under unified 2 px thickness.
-subgeo_mtl_paper.tex	42	6	endering adds 0.894 ms for 159.0 FPS FP16 throughput (16.42 GFLOPs).
-subgeo_mtl_paper.tex	43	34680	\item Transfers to CULane Test (34,680 frames) at 72.71\% single-tas
-subgeo_mtl_paper.tex	55	00	\caption{On a BDD100K scene with parallel double m
-subgeo_mtl_paper.tex	55	8	parallel double markings (a), released $8\text{ px}$ segmentation ( , b
-subgeo_mtl_paper.tex	55	2	e stripes into one band, and retrained $2\text{ px}$ segmentation ( , c
-subgeo_mtl_paper.tex	55	2.5	elName{} separates double lines at $w{=}2.5\text{ px}$ (left) and matches
-subgeo_mtl_paper.tex	55	8	$w{=}2.5\text{ px}$ (left) and matches $8\text{ px}$ mask thickness at
-subgeo_mtl_paper.tex	55	6.0	es $8\text{ px}$ mask thickness at $w{=}6.0\text{ px}$ (right).}
-subgeo_mtl_paper.tex	76	00	BDD100K is a publicly distributed au
-subgeo_mtl_paper.tex	76	00	JSON annotations for the $19{,}997$ BDD100K locked-test frames used in t
-subgeo_mtl_paper.tex	76	2018	this study originate from the archived 2018   release hosted on the offic
-subgeo_mtl_paper.tex	76	00	hosted on the official UC Berkeley BDD100K server ( ). Deduplication ma
-subgeo_mtl_paper.tex	83	99	\begin{thebibliography}{99}
-subgeo_mtl_paper.tex	85	022	\bibitem{wu2022yolop}
-subgeo_mtl_paper.tex	86	19	ph{Machine Intelligence Research}, vol.~19, pp.~550--562, 2022.
-subgeo_mtl_paper.tex	86	550	ne Intelligence Research}, vol.~19, pp.~550--562, 2022.
-subgeo_mtl_paper.tex	86	-562	ntelligence Research}, vol.~19, pp.~550--562, 2022.
-subgeo_mtl_paper.tex	86	2022	gence Research}, vol.~19, pp.~550--562, 2022.
-subgeo_mtl_paper.tex	88	022	\bibitem{han2022yolopv2}
-subgeo_mtl_paper.tex	89	2208.11434	erception,'' \emph{arXiv preprint arXiv:2208.11434}, 2022.
-subgeo_mtl_paper.tex	89	2022	\emph{arXiv preprint arXiv:2208.11434}, 2022.
-subgeo_mtl_paper.tex	91	022	\bibitem{vu2022hybridnets}
-subgeo_mtl_paper.tex	92	2203.09035	n Network,'' \emph{arXiv preprint arXiv:2203.09035}, 2022.
-subgeo_mtl_paper.tex	92	2022	\emph{arXiv preprint arXiv:2203.09035}, 2022.
-subgeo_mtl_paper.tex	94	024	\bibitem{zhan2024yolopx}
-subgeo_mtl_paper.tex	95	148	ion,'' \emph{Pattern Recognition}, vol.~148, p.~110152, 2024.
-subgeo_mtl_paper.tex	95	110152	emph{Pattern Recognition}, vol.~148, p.~110152, 2024.
-subgeo_mtl_paper.tex	95	2024	tern Recognition}, vol.~148, p.~110152, 2024.
-subgeo_mtl_paper.tex	97	023	\bibitem{che2023twinlitenet}
-subgeo_mtl_paper.tex	98	1	elf-Driving Cars,'' in \emph{MAPR}, pp.~1--6, 2023.
-subgeo_mtl_paper.tex	98	-6	f-Driving Cars,'' in \emph{MAPR}, pp.~1--6, 2023.
-subgeo_mtl_paper.tex	98	2023	iving Cars,'' in \emph{MAPR}, pp.~1--6, 2023.
-subgeo_mtl_paper.tex	100	024	\bibitem{che2024twinlitenetplus}
-subgeo_mtl_paper.tex	101	128	uters and Electrical Engineering}, vol.~128, p.~110694, 2025.
-subgeo_mtl_paper.tex	101	110694	d Electrical Engineering}, vol.~128, p.~110694, 2025.
-subgeo_mtl_paper.tex	101	2025	ical Engineering}, vol.~128, p.~110694, 2025.
-subgeo_mtl_paper.tex	103	026	\bibitem{do2026twinmixing}
-subgeo_mtl_paper.tex	104	30	,'' \emph{Results in Engineering}, vol.~30, p.~109982, 2026.
-subgeo_mtl_paper.tex	104	109982	ph{Results in Engineering}, vol.~30, p.~109982, 2026.
-subgeo_mtl_paper.tex	104	2026	ts in Engineering}, vol.~30, p.~109982, 2026.
-subgeo_mtl_paper.tex	106	026	\bibitem{ton2026hscmlane}
-subgeo_mtl_paper.tex	107	21	e Segmentation,'' \emph{PLOS ONE}, vol.~21, no.~10, p.~e0359959, 2026.
-subgeo_mtl_paper.tex	107	10	tation,'' \emph{PLOS ONE}, vol.~21, no.~10, p.~e0359959, 2026.
-subgeo_mtl_paper.tex	107	359959	\emph{PLOS ONE}, vol.~21, no.~10, p.~e0359959, 2026.
-subgeo_mtl_paper.tex	107	2026	LOS ONE}, vol.~21, no.~10, p.~e0359959, 2026.
-subgeo_mtl_paper.tex	109	026	\bibitem{ton2026unipercepnet}
-subgeo_mtl_paper.tex	110	60	ta Technologies and Applications}, vol.~60, no.~2, pp.~367--391, 2026.
-subgeo_mtl_paper.tex	110	2	ologies and Applications}, vol.~60, no.~2, pp.~367--391, 2026.
-subgeo_mtl_paper.tex	110	367	and Applications}, vol.~60, no.~2, pp.~367--391, 2026.
-subgeo_mtl_paper.tex	110	-391	Applications}, vol.~60, no.~2, pp.~367--391, 2026.
-subgeo_mtl_paper.tex	110	2026	cations}, vol.~60, no.~2, pp.~367--391, 2026.
-subgeo_mtl_paper.tex	112	027	\bibitem{ton2027roadgraphformer}
-subgeo_mtl_paper.tex	113	204	,'' \emph{Applied Soft Computing}, vol.~204, p.~116499, 2027, doi:  .
-subgeo_mtl_paper.tex	113	116499	h{Applied Soft Computing}, vol.~204, p.~116499, 2027, doi:  .
-subgeo_mtl_paper.tex	113	2027	d Soft Computing}, vol.~204, p.~116499, 2027, doi:  .
-subgeo_mtl_paper.tex	115	022	\bibitem{xu2022rclane}
-subgeo_mtl_paper.tex	116	461	r Lane Detection,'' in \emph{ECCV}, pp.~461--477, 2022.
-subgeo_mtl_paper.tex	116	-477	ne Detection,'' in \emph{ECCV}, pp.~461--477, 2022.
-subgeo_mtl_paper.tex	116	2022	ection,'' in \emph{ECCV}, pp.~461--477, 2022.
-subgeo_mtl_paper.tex	118	025	\bibitem{che2025trilitenet}
-subgeo_mtl_paper.tex	119	13	Perception,'' \emph{IEEE Access}, vol.~13, pp.~50152--50166, 2025.
-subgeo_mtl_paper.tex	119	50152	ion,'' \emph{IEEE Access}, vol.~13, pp.~50152--50166, 2025.
-subgeo_mtl_paper.tex	119	-50166	\emph{IEEE Access}, vol.~13, pp.~50152--50166, 2025.
-subgeo_mtl_paper.tex	119	2025	EEE Access}, vol.~13, pp.~50152--50166, 2025.
-subgeo_mtl_paper.tex	121	020	\bibitem{yu2020bdd100k}
-subgeo_mtl_paper.tex	121	00	\bibitem{yu2020bdd100k}
-subgeo_mtl_paper.tex	122	00	Liu, V.~Madhavan, and T.~Darrell, ``BDD100K: A Diverse Driving Dataset f
-subgeo_mtl_paper.tex	122	2636	ltitask Learning,'' in \emph{CVPR}, pp.~2636--2645, 2020.
-subgeo_mtl_paper.tex	122	-2645	sk Learning,'' in \emph{CVPR}, pp.~2636--2645, 2020.
-subgeo_mtl_paper.tex	122	2020	ning,'' in \emph{CVPR}, pp.~2636--2645, 2020.
-subgeo_mtl_paper.tex	124	018	\bibitem{pan2018scnn}
-subgeo_mtl_paper.tex	125	7276	ne Understanding,'' in \emph{AAAI}, pp.~7276--7283, 2018.
-subgeo_mtl_paper.tex	125	-7283	derstanding,'' in \emph{AAAI}, pp.~7276--7283, 2018.
-subgeo_mtl_paper.tex	125	2018	ding,'' in \emph{AAAI}, pp.~7276--7283, 2018.
-subgeo_mtl_paper.tex	127	019	\bibitem{hou2019sad}
-subgeo_mtl_paper.tex	128	1013	ion Distillation,'' in \emph{ICCV}, pp.~1013--1021, 2019.
-subgeo_mtl_paper.tex	128	-1021	istillation,'' in \emph{ICCV}, pp.~1013--1021, 2019.
-subgeo_mtl_paper.tex	128	2019	tion,'' in \emph{ICCV}, pp.~1013--1021, 2019.
-subgeo_mtl_paper.tex	130	018	\bibitem{neven2018lanenet}
-subgeo_mtl_paper.tex	131	286	tion Approach,'' in \emph{IEEE IV}, pp.~286--291, 2018.
-subgeo_mtl_paper.tex	131	-291	Approach,'' in \emph{IEEE IV}, pp.~286--291, 2018.
-subgeo_mtl_paper.tex	131	2018	ach,'' in \emph{IEEE IV}, pp.~286--291, 2018.
-subgeo_mtl_paper.tex	133	021	\bibitem{zheng2021resa}
-subgeo_mtl_paper.tex	134	35	Lane Detection,'' in \emph{AAAI}, vol.~35, pp.~3547--3554, 2021.
-subgeo_mtl_paper.tex	134	3547	tection,'' in \emph{AAAI}, vol.~35, pp.~3547--3554, 2021.
-subgeo_mtl_paper.tex	134	-3554	on,'' in \emph{AAAI}, vol.~35, pp.~3547--3554, 2021.
-subgeo_mtl_paper.tex	134	2021	n \emph{AAAI}, vol.~35, pp.~3547--3554, 2021.
-subgeo_mtl_paper.tex	136	021	\bibitem{shit2021cldice}
-subgeo_mtl_paper.tex	137	16560	ure Segmentation,'' in \emph{CVPR}, pp.~16560--16569, 2021.
-subgeo_mtl_paper.tex	137	-16569	gmentation,'' in \emph{CVPR}, pp.~16560--16569, 2021.
-subgeo_mtl_paper.tex	137	2021	on,'' in \emph{CVPR}, pp.~16560--16569, 2021.
-subgeo_mtl_paper.tex	139	021	\bibitem{ko2021pinet}
-subgeo_mtl_paper.tex	140	23	EEE Trans. Intell. Transp. Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
-subgeo_mtl_paper.tex	140	7	s. Intell. Transp. Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
-subgeo_mtl_paper.tex	140	8949	ll. Transp. Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
-subgeo_mtl_paper.tex	140	-8958	ransp. Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
-subgeo_mtl_paper.tex	140	2022	Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
-subgeo_mtl_paper.tex	142	021	\bibitem{qu2021fololane}
-subgeo_mtl_paper.tex	143	14122	Up via Key Point,'' in \emph{CVPR}, pp.~14122--14130, 2021.
-subgeo_mtl_paper.tex	143	-14130	Key Point,'' in \emph{CVPR}, pp.~14122--14130, 2021.
-subgeo_mtl_paper.tex	143	2021	nt,'' in \emph{CVPR}, pp.~14122--14130, 2021.
-subgeo_mtl_paper.tex	145	021	\bibitem{abualsaud2021laneaf}
-subgeo_mtl_paper.tex	146	6	' \emph{IEEE Robot. Autom. Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
-subgeo_mtl_paper.tex	146	4	{IEEE Robot. Autom. Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
-subgeo_mtl_paper.tex	146	7477	obot. Autom. Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
-subgeo_mtl_paper.tex	146	-7484	Autom. Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
-subgeo_mtl_paper.tex	146	2021	Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
-subgeo_mtl_paper.tex	148	022	\bibitem{wang2022ganet}
-subgeo_mtl_paper.tex	149	1392	r Lane Detection,'' in \emph{CVPR}, pp.~1392--1401, 2022.
-subgeo_mtl_paper.tex	149	-1401	e Detection,'' in \emph{CVPR}, pp.~1392--1401, 2022.
-subgeo_mtl_paper.tex	149	2022	tion,'' in \emph{CVPR}, pp.~1392--1401, 2022.
-subgeo_mtl_paper.tex	151	019	\bibitem{zhou2019centernet}
-subgeo_mtl_paper.tex	152	1904.07850	as Points,'' \emph{arXiv preprint arXiv:1904.07850}, 2019.
-subgeo_mtl_paper.tex	152	2019	\emph{arXiv preprint arXiv:1904.07850}, 2019.
-subgeo_mtl_paper.tex	154	018	\bibitem{law2018cornernet}
-subgeo_mtl_paper.tex	155	734	Paired Keypoints,'' in \emph{ECCV}, pp.~734--750, 2018.
-subgeo_mtl_paper.tex	155	-750	ed Keypoints,'' in \emph{ECCV}, pp.~734--750, 2018.
-subgeo_mtl_paper.tex	155	2018	points,'' in \emph{ECCV}, pp.~734--750, 2018.
-subgeo_mtl_paper.tex	157	020	\bibitem{qin2020ufld}
-subgeo_mtl_paper.tex	158	276	p Lane Detection,'' in \emph{ECCV}, pp.~276--291, 2020.
-subgeo_mtl_paper.tex	158	-291	ne Detection,'' in \emph{ECCV}, pp.~276--291, 2020.
-subgeo_mtl_paper.tex	158	2020	ection,'' in \emph{ECCV}, pp.~276--291, 2020.
-subgeo_mtl_paper.tex	160	022	\bibitem{qin2022ufldv2}
-subgeo_mtl_paper.tex	161	46	ans. Pattern Anal. Mach. Intell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
-subgeo_mtl_paper.tex	161	5	tern Anal. Mach. Intell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
-subgeo_mtl_paper.tex	161	2555	al. Mach. Intell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
-subgeo_mtl_paper.tex	161	-2568	ach. Intell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
-subgeo_mtl_paper.tex	161	2024	tell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
-subgeo_mtl_paper.tex	163	021	\bibitem{tabelini2021polylanenet}
-subgeo_mtl_paper.tex	164	6150	omial Regression,'' in \emph{ICPR}, pp.~6150--6156, 2020.
-subgeo_mtl_paper.tex	164	-6156	Regression,'' in \emph{ICPR}, pp.~6150--6156, 2020.
-subgeo_mtl_paper.tex	164	2020	sion,'' in \emph{ICPR}, pp.~6150--6156, 2020.
-subgeo_mtl_paper.tex	166	021	\bibitem{liu2021lstr}
-subgeo_mtl_paper.tex	167	3694	ith Transformers,'' in \emph{WACV}, pp.~3694--3702, 2021.
-subgeo_mtl_paper.tex	167	-3702	ransformers,'' in \emph{WACV}, pp.~3694--3702, 2021.
-subgeo_mtl_paper.tex	167	2021	mers,'' in \emph{WACV}, pp.~3694--3702, 2021.
-subgeo_mtl_paper.tex	169	021	\bibitem{tabelini2021laneatt}
-subgeo_mtl_paper.tex	170	294	d Lane Detection,'' in \emph{CVPR}, pp.~294--302, 2021.
-subgeo_mtl_paper.tex	170	-302	ne Detection,'' in \emph{CVPR}, pp.~294--302, 2021.
-subgeo_mtl_paper.tex	170	2021	ection,'' in \emph{CVPR}, pp.~294--302, 2021.
-subgeo_mtl_paper.tex	172	022	\bibitem{zheng2022clrnet}
-subgeo_mtl_paper.tex	173	888	r Lane Detection,'' in \emph{CVPR}, pp.~888--897, 2022.
-subgeo_mtl_paper.tex	173	-897	ne Detection,'' in \emph{CVPR}, pp.~888--897, 2022.
-subgeo_mtl_paper.tex	173	2022	ection,'' in \emph{CVPR}, pp.~888--897, 2022.
-subgeo_mtl_paper.tex	175	021	\bibitem{liu2021condlanenet}
-subgeo_mtl_paper.tex	176	3773	onal Convolution,'' in \emph{ICCV}, pp.~3773--3782, 2021.
-subgeo_mtl_paper.tex	176	-3782	Convolution,'' in \emph{ICCV}, pp.~3773--3782, 2021.
-subgeo_mtl_paper.tex	176	2021	tion,'' in \emph{ICCV}, pp.~3773--3782, 2021.
-subgeo_mtl_paper.tex	178	022	\bibitem{feng2022bezierlanenet}
-subgeo_mtl_paper.tex	179	17041	a Curve Modeling,'' in \emph{CVPR}, pp.~17041--17049, 2022.
-subgeo_mtl_paper.tex	179	-17049	e Modeling,'' in \emph{CVPR}, pp.~17041--17049, 2022.
-subgeo_mtl_paper.tex	179	2022	ng,'' in \emph{CVPR}, pp.~17041--17049, 2022.
-subgeo_mtl_paper.tex	181	998	\bibitem{steger1998unbiased}
-subgeo_mtl_paper.tex	182	20	ans. Pattern Anal. Mach. Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
-subgeo_mtl_paper.tex	182	2	tern Anal. Mach. Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
-subgeo_mtl_paper.tex	182	113	al. Mach. Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
-subgeo_mtl_paper.tex	182	-125	Mach. Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
-subgeo_mtl_paper.tex	182	1998	Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
-subgeo_mtl_paper.tex	184	986	\bibitem{canny1986edge}
-subgeo_mtl_paper.tex	185	8	ans. Pattern Anal. Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
-subgeo_mtl_paper.tex	185	6	ttern Anal. Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
-subgeo_mtl_paper.tex	185	679	nal. Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
-subgeo_mtl_paper.tex	185	-698	Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
-subgeo_mtl_paper.tex	185	1986	Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
-subgeo_mtl_paper.tex	187	018	\bibitem{mehta2018espnet}
-subgeo_mtl_paper.tex	188	552	tic Segmentation,'' in \emph{ECCV}, pp.~552--568, 2018.
-subgeo_mtl_paper.tex	188	-568	Segmentation,'' in \emph{ECCV}, pp.~552--568, 2018.
-subgeo_mtl_paper.tex	188	2018	tation,'' in \emph{ECCV}, pp.~552--568, 2018.
-subgeo_mtl_paper.tex	190	019	\bibitem{mehta2019espnetv2}
-subgeo_mtl_paper.tex	191	9190	l Neural Network,'' in \emph{CVPR}, pp.~9190--9200, 2019.
-subgeo_mtl_paper.tex	191	-9200	ral Network,'' in \emph{CVPR}, pp.~9190--9200, 2019.
-subgeo_mtl_paper.tex	191	2019	work,'' in \emph{CVPR}, pp.~9190--9200, 2019.
-subgeo_mtl_paper.tex	193	018	\bibitem{liu2018panet}
-subgeo_mtl_paper.tex	194	8759	nce Segmentation,'' in \emph{CVPR}, pp.~8759--8768, 2018.
-subgeo_mtl_paper.tex	194	-8768	egmentation,'' in \emph{CVPR}, pp.~8759--8768, 2018.
-subgeo_mtl_paper.tex	194	2018	tion,'' in \emph{CVPR}, pp.~8759--8768, 2018.
-subgeo_mtl_paper.tex	196	997	\bibitem{caruana1997multitask}
-subgeo_mtl_paper.tex	197	28	arning,'' \emph{Machine Learning}, vol.~28, no.~1, pp.~41--75, 1997.
-subgeo_mtl_paper.tex	197	1	' \emph{Machine Learning}, vol.~28, no.~1, pp.~41--75, 1997.
-subgeo_mtl_paper.tex	197	41	{Machine Learning}, vol.~28, no.~1, pp.~41--75, 1997.
-subgeo_mtl_paper.tex	197	-75	chine Learning}, vol.~28, no.~1, pp.~41--75, 1997.
-subgeo_mtl_paper.tex	197	1997	Learning}, vol.~28, no.~1, pp.~41--75, 1997.
-subgeo_mtl_paper.tex	199	018	\bibitem{kendall2018uncertainty}
-subgeo_mtl_paper.tex	200	7482	ry and Semantics,'' in \emph{CVPR}, pp.~7482--7491, 2018.
-subgeo_mtl_paper.tex	200	-7491	d Semantics,'' in \emph{CVPR}, pp.~7482--7491, 2018.
-subgeo_mtl_paper.tex	200	2018	tics,'' in \emph{CVPR}, pp.~7482--7491, 2018.
-subgeo_mtl_paper.tex	202	020	\bibitem{yu2020pcgrad}
-subgeo_mtl_paper.tex	203	33	ask Learning,'' in \emph{NeurIPS}, vol.~33, pp.~5824--5836, 2020.
-subgeo_mtl_paper.tex	203	5824	ning,'' in \emph{NeurIPS}, vol.~33, pp.~5824--5836, 2020.
-subgeo_mtl_paper.tex	203	-5836	'' in \emph{NeurIPS}, vol.~33, pp.~5824--5836, 2020.
-subgeo_mtl_paper.tex	203	2020	emph{NeurIPS}, vol.~33, pp.~5824--5836, 2020.
-subgeo_mtl_paper.tex	205	017	\bibitem{lin2017focal}
-subgeo_mtl_paper.tex	206	2980	Object Detection,'' in \emph{ICCV}, pp.~2980--2988, 2017.
-subgeo_mtl_paper.tex	206	-2988	t Detection,'' in \emph{ICCV}, pp.~2980--2988, 2017.
-subgeo_mtl_paper.tex	206	2017	tion,'' in \emph{ICCV}, pp.~2980--2988, 2017.
-subgeo_mtl_paper.tex	208	017	\bibitem{salehi2017tversky}
-subgeo_mtl_paper.tex	209	3	s Function for Image Segmentation Using 3D Fully Convolutional Deep Net
-subgeo_mtl_paper.tex	209	379	al Deep Networks,'' in \emph{MLMI}, pp.~379--387, 2017.
-subgeo_mtl_paper.tex	209	-387	eep Networks,'' in \emph{MLMI}, pp.~379--387, 2017.
-subgeo_mtl_paper.tex	209	2017	tworks,'' in \emph{MLMI}, pp.~379--387, 2017.
-subgeo_mtl_paper.tex	211	019	\bibitem{batra2019orientation}
-subgeo_mtl_paper.tex	212	10385	and Segmentation,'' in \emph{CVPR}, pp.~10385--10393, 2019.
-subgeo_mtl_paper.tex	212	-10393	gmentation,'' in \emph{CVPR}, pp.~10385--10393, 2019.
-subgeo_mtl_paper.tex	212	2019	on,'' in \emph{CVPR}, pp.~10385--10393, 2019.
-subgeo_mtl_paper.tex	214	020	\bibitem{he2020sat2graph}
-subgeo_mtl_paper.tex	215	51	-Tensor Encoding,'' in \emph{ECCV}, pp.~51--67, 2020.
-subgeo_mtl_paper.tex	215	-67	nsor Encoding,'' in \emph{ECCV}, pp.~51--67, 2020.
-subgeo_mtl_paper.tex	215	2020	Encoding,'' in \emph{ECCV}, pp.~51--67, 2020.
-subgeo_mtl_paper.tex	217	018	\bibitem{nibali2018dsnt}
-subgeo_mtl_paper.tex	218	1801.07372	Networks,'' \emph{arXiv preprint arXiv:1801.07372}, 2018.
-subgeo_mtl_paper.tex	218	2018	\emph{arXiv preprint arXiv:1801.07372}, 2018.
-subgeo_mtl_paper.tex	220	020	\bibitem{yang2020csl}
-subgeo_mtl_paper.tex	221	677	lar Smooth Label,'' in \emph{ECCV}, pp.~677--694, 2020.
-subgeo_mtl_paper.tex	221	-694	Smooth Label,'' in \emph{ECCV}, pp.~677--694, 2020.
-subgeo_mtl_paper.tex	221	2020	Label,'' in \emph{ECCV}, pp.~677--694, 2020.
-subgeo_mtl_paper.tex	223	023	\bibitem{yu2023psc}
-subgeo_mtl_paper.tex	224	13354	Object Detection,'' in \emph{CVPR}, pp.~13354--13363, 2023.
-subgeo_mtl_paper.tex	224	-13363	Detection,'' in \emph{CVPR}, pp.~13354--13363, 2023.
-subgeo_mtl_paper.tex	224	2023	on,'' in \emph{CVPR}, pp.~13354--13363, 2023.
-subgeo_mtl_paper.tex	226	019	\bibitem{zhou2019continuity}
-subgeo_mtl_paper.tex	227	5745	Neural Networks,'' in \emph{CVPR}, pp.~5745--5753, 2019.
-subgeo_mtl_paper.tex	227	-5753	al Networks,'' in \emph{CVPR}, pp.~5745--5753, 2019.
-subgeo_mtl_paper.tex	227	2019	orks,'' in \emph{CVPR}, pp.~5745--5753, 2019.
-subgeo_mtl_paper.tex	229	022	\bibitem{li2022hdmapnet}
-subgeo_mtl_paper.tex	230	4628	uation Framework,'' in \emph{ICRA}, pp.~4628--4634, 2022.
-subgeo_mtl_paper.tex	230	-4634	n Framework,'' in \emph{ICRA}, pp.~4628--4634, 2022.
-subgeo_mtl_paper.tex	230	2022	work,'' in \emph{ICRA}, pp.~4628--4634, 2022.
-subgeo_mtl_paper.tex	232	023	\bibitem{liao2023maptr}
-subgeo_mtl_paper.tex	233	2023	HD Map Construction,'' in \emph{ICLR}, 2023.
-subgeo_mtl_paper.tex	235	023	\bibitem{li2023toponet}
-subgeo_mtl_paper.tex	236	2304.05277	ng Scenes,'' \emph{arXiv preprint arXiv:2304.05277}, 2023.
-subgeo_mtl_paper.tex	236	2023	\emph{arXiv preprint arXiv:2304.05277}, 2023.
-subgeo_mtl_paper.tex	238	023	\bibitem{wang2023openlanev2}
-subgeo_mtl_paper.tex	239	3	opology Reasoning Benchmark for Unified 3D HD Mapping,'' in \emph{NeurI
-subgeo_mtl_paper.tex	239	36	PS Datasets and Benchmarks Track}, vol.~36, pp.~18873--18884, 2023.
-subgeo_mtl_paper.tex	239	18873	ets and Benchmarks Track}, vol.~36, pp.~18873--18884, 2023.
-subgeo_mtl_paper.tex	239	-18884	d Benchmarks Track}, vol.~36, pp.~18873--18884, 2023.
-subgeo_mtl_paper.tex	239	2023	arks Track}, vol.~36, pp.~18873--18884, 2023.
-subgeo_mtl_paper.tex	241	024	\bibitem{honda2024clrernet}
-subgeo_mtl_paper.tex	242	1165	ion With LaneIoU,'' in \emph{WACV}, pp.~1165--1174, 2024.
-subgeo_mtl_paper.tex	242	-1174	ith LaneIoU,'' in \emph{WACV}, pp.~1165--1174, 2024.
-subgeo_mtl_paper.tex	242	2024	eIoU,'' in \emph{WACV}, pp.~1165--1174, 2024.
-subgeo_mtl_paper.tex	244	024	\bibitem{qi2024clrkdnet}
-subgeo_mtl_paper.tex	245	679	istillation,'' in \emph{IEEE ITSC}, pp.~679--686, 2024.
-subgeo_mtl_paper.tex	245	-686	llation,'' in \emph{IEEE ITSC}, pp.~679--686, 2024.
-subgeo_mtl_paper.tex	245	2024	n,'' in \emph{IEEE ITSC}, pp.~679--686, 2024.
-subgeo_mtl_paper.tex	247	025	\bibitem{wang2025polarrcnn}
-subgeo_mtl_paper.tex	248	26	EEE Trans. Intell. Transp. Syst.}, vol.~26, no.~9, pp.~13967--13979, 2025
-subgeo_mtl_paper.tex	248	9	s. Intell. Transp. Syst.}, vol.~26, no.~9, pp.~13967--13979, 2025.
-subgeo_mtl_paper.tex	248	13967	ll. Transp. Syst.}, vol.~26, no.~9, pp.~13967--13979, 2025.
-subgeo_mtl_paper.tex	248	-13979	ansp. Syst.}, vol.~26, no.~9, pp.~13967--13979, 2025.
-subgeo_mtl_paper.tex	248	2025	st.}, vol.~26, no.~9, pp.~13967--13979, 2025.
-subgeo_mtl_paper.tex	250	024	\bibitem{wang2024ayolom}
-subgeo_mtl_paper.tex	251	73	\emph{IEEE Trans. Veh. Technol.}, vol.~73, no.~9, pp.~12625--12637, 2024
-subgeo_mtl_paper.tex	251	9	EEE Trans. Veh. Technol.}, vol.~73, no.~9, pp.~12625--12637, 2024.
-subgeo_mtl_paper.tex	251	12625	ns. Veh. Technol.}, vol.~73, no.~9, pp.~12625--12637, 2024.
-subgeo_mtl_paper.tex	251	-12637	h. Technol.}, vol.~73, no.~9, pp.~12625--12637, 2024.
-subgeo_mtl_paper.tex	251	2024	ol.}, vol.~73, no.~9, pp.~12625--12637, 2024.
+subgeo_mtl_paper.tex	35	6	rozen checkpoint ($159.0\text{ FPS}$ FP16). Across the BDD100K locked t
+subgeo_mtl_paper.tex	35	00	159.0\text{ FPS}$ FP16). Across the BDD100K locked test set, \ModelName{
+subgeo_mtl_paper.tex	35	2	reached $63.93\%$ centerline Chamfer-F@2px and $59.09\%$ calibrated $8
+subgeo_mtl_paper.tex	35	8	Chamfer-F@2px and $59.09\%$ calibrated $8\text{ px}$ IoU, separated $43
+subgeo_mtl_paper.tex	35	2	parallel double markings under unified $2\text{ px}$ thickness, and tra
+subgeo_mtl_paper.tex	47	00	\caption{On a BDD100K scene with parallel double m
+subgeo_mtl_paper.tex	47	8	parallel double markings (a), released $8\text{ px}$ segmentation ( , b
+subgeo_mtl_paper.tex	47	2	e stripes into one band, and retrained $2\text{ px}$ segmentation ( , c
+subgeo_mtl_paper.tex	47	2.5	elName{} separates double lines at $w{=}2.5\text{ px}$ (left) and matches
+subgeo_mtl_paper.tex	47	8	$w{=}2.5\text{ px}$ (left) and matches $8\text{ px}$ mask thickness at
+subgeo_mtl_paper.tex	47	6.0	es $8\text{ px}$ mask thickness at $w{=}6.0\text{ px}$ (right).}
+subgeo_mtl_paper.tex	68	00	BDD100K is a publicly distributed au
+subgeo_mtl_paper.tex	68	00	JSON annotations for the $19{,}997$ BDD100K locked-test frames used in t
+subgeo_mtl_paper.tex	68	2018	this study originate from the archived 2018   release hosted on the offic
+subgeo_mtl_paper.tex	68	00	hosted on the official UC Berkeley BDD100K server ( ). Deduplication ma
+subgeo_mtl_paper.tex	75	99	\begin{thebibliography}{99}
+subgeo_mtl_paper.tex	77	022	\bibitem{wu2022yolop}
+subgeo_mtl_paper.tex	78	19	ph{Machine Intelligence Research}, vol.~19, pp.~550--562, 2022.
+subgeo_mtl_paper.tex	78	550	ne Intelligence Research}, vol.~19, pp.~550--562, 2022.
+subgeo_mtl_paper.tex	78	-562	ntelligence Research}, vol.~19, pp.~550--562, 2022.
+subgeo_mtl_paper.tex	78	2022	gence Research}, vol.~19, pp.~550--562, 2022.
+subgeo_mtl_paper.tex	80	022	\bibitem{han2022yolopv2}
+subgeo_mtl_paper.tex	81	2208.11434	erception,'' \emph{arXiv preprint arXiv:2208.11434}, 2022.
+subgeo_mtl_paper.tex	81	2022	\emph{arXiv preprint arXiv:2208.11434}, 2022.
+subgeo_mtl_paper.tex	83	022	\bibitem{vu2022hybridnets}
+subgeo_mtl_paper.tex	84	2203.09035	n Network,'' \emph{arXiv preprint arXiv:2203.09035}, 2022.
+subgeo_mtl_paper.tex	84	2022	\emph{arXiv preprint arXiv:2203.09035}, 2022.
+subgeo_mtl_paper.tex	86	024	\bibitem{zhan2024yolopx}
+subgeo_mtl_paper.tex	87	148	ion,'' \emph{Pattern Recognition}, vol.~148, p.~110152, 2024.
+subgeo_mtl_paper.tex	87	110152	emph{Pattern Recognition}, vol.~148, p.~110152, 2024.
+subgeo_mtl_paper.tex	87	2024	tern Recognition}, vol.~148, p.~110152, 2024.
+subgeo_mtl_paper.tex	89	023	\bibitem{che2023twinlitenet}
+subgeo_mtl_paper.tex	90	1	elf-Driving Cars,'' in \emph{MAPR}, pp.~1--6, 2023.
+subgeo_mtl_paper.tex	90	-6	f-Driving Cars,'' in \emph{MAPR}, pp.~1--6, 2023.
+subgeo_mtl_paper.tex	90	2023	iving Cars,'' in \emph{MAPR}, pp.~1--6, 2023.
+subgeo_mtl_paper.tex	92	024	\bibitem{che2024twinlitenetplus}
+subgeo_mtl_paper.tex	93	128	uters and Electrical Engineering}, vol.~128, p.~110694, 2025.
+subgeo_mtl_paper.tex	93	110694	d Electrical Engineering}, vol.~128, p.~110694, 2025.
+subgeo_mtl_paper.tex	93	2025	ical Engineering}, vol.~128, p.~110694, 2025.
+subgeo_mtl_paper.tex	95	026	\bibitem{do2026twinmixing}
+subgeo_mtl_paper.tex	96	30	,'' \emph{Results in Engineering}, vol.~30, p.~109982, 2026.
+subgeo_mtl_paper.tex	96	109982	ph{Results in Engineering}, vol.~30, p.~109982, 2026.
+subgeo_mtl_paper.tex	96	2026	ts in Engineering}, vol.~30, p.~109982, 2026.
+subgeo_mtl_paper.tex	98	026	\bibitem{ton2026hscmlane}
+subgeo_mtl_paper.tex	99	21	e Segmentation,'' \emph{PLOS ONE}, vol.~21, no.~10, p.~e0359959, 2026.
+subgeo_mtl_paper.tex	99	10	tation,'' \emph{PLOS ONE}, vol.~21, no.~10, p.~e0359959, 2026.
+subgeo_mtl_paper.tex	99	359959	\emph{PLOS ONE}, vol.~21, no.~10, p.~e0359959, 2026.
+subgeo_mtl_paper.tex	99	2026	LOS ONE}, vol.~21, no.~10, p.~e0359959, 2026.
+subgeo_mtl_paper.tex	101	026	\bibitem{ton2026unipercepnet}
+subgeo_mtl_paper.tex	102	60	ta Technologies and Applications}, vol.~60, no.~2, pp.~367--391, 2026.
+subgeo_mtl_paper.tex	102	2	ologies and Applications}, vol.~60, no.~2, pp.~367--391, 2026.
+subgeo_mtl_paper.tex	102	367	and Applications}, vol.~60, no.~2, pp.~367--391, 2026.
+subgeo_mtl_paper.tex	102	-391	Applications}, vol.~60, no.~2, pp.~367--391, 2026.
+subgeo_mtl_paper.tex	102	2026	cations}, vol.~60, no.~2, pp.~367--391, 2026.
+subgeo_mtl_paper.tex	104	027	\bibitem{ton2027roadgraphformer}
+subgeo_mtl_paper.tex	105	204	,'' \emph{Applied Soft Computing}, vol.~204, Art.~no.~116499, online 2026
+subgeo_mtl_paper.tex	105	116499	ied Soft Computing}, vol.~204, Art.~no.~116499, online 2026 (issue Jan.~2027)
+subgeo_mtl_paper.tex	105	2026	ing}, vol.~204, Art.~no.~116499, online 2026 (issue Jan.~2027), doi:  .
+subgeo_mtl_paper.tex	105	2027	rt.~no.~116499, online 2026 (issue Jan.~2027), doi:  .
+subgeo_mtl_paper.tex	107	022	\bibitem{xu2022rclane}
+subgeo_mtl_paper.tex	108	461	r Lane Detection,'' in \emph{ECCV}, pp.~461--477, 2022.
+subgeo_mtl_paper.tex	108	-477	ne Detection,'' in \emph{ECCV}, pp.~461--477, 2022.
+subgeo_mtl_paper.tex	108	2022	ection,'' in \emph{ECCV}, pp.~461--477, 2022.
+subgeo_mtl_paper.tex	110	025	\bibitem{che2025trilitenet}
+subgeo_mtl_paper.tex	111	13	Perception,'' \emph{IEEE Access}, vol.~13, pp.~50152--50166, 2025.
+subgeo_mtl_paper.tex	111	50152	ion,'' \emph{IEEE Access}, vol.~13, pp.~50152--50166, 2025.
+subgeo_mtl_paper.tex	111	-50166	\emph{IEEE Access}, vol.~13, pp.~50152--50166, 2025.
+subgeo_mtl_paper.tex	111	2025	EEE Access}, vol.~13, pp.~50152--50166, 2025.
+subgeo_mtl_paper.tex	113	020	\bibitem{yu2020bdd100k}
+subgeo_mtl_paper.tex	113	00	\bibitem{yu2020bdd100k}
+subgeo_mtl_paper.tex	114	00	Liu, V.~Madhavan, and T.~Darrell, ``BDD100K: A Diverse Driving Dataset f
+subgeo_mtl_paper.tex	114	2636	ltitask Learning,'' in \emph{CVPR}, pp.~2636--2645, 2020.
+subgeo_mtl_paper.tex	114	-2645	sk Learning,'' in \emph{CVPR}, pp.~2636--2645, 2020.
+subgeo_mtl_paper.tex	114	2020	ning,'' in \emph{CVPR}, pp.~2636--2645, 2020.
+subgeo_mtl_paper.tex	116	018	\bibitem{pan2018scnn}
+subgeo_mtl_paper.tex	117	7276	ne Understanding,'' in \emph{AAAI}, pp.~7276--7283, 2018.
+subgeo_mtl_paper.tex	117	-7283	derstanding,'' in \emph{AAAI}, pp.~7276--7283, 2018.
+subgeo_mtl_paper.tex	117	2018	ding,'' in \emph{AAAI}, pp.~7276--7283, 2018.
+subgeo_mtl_paper.tex	119	019	\bibitem{hou2019sad}
+subgeo_mtl_paper.tex	120	1013	ion Distillation,'' in \emph{ICCV}, pp.~1013--1021, 2019.
+subgeo_mtl_paper.tex	120	-1021	istillation,'' in \emph{ICCV}, pp.~1013--1021, 2019.
+subgeo_mtl_paper.tex	120	2019	tion,'' in \emph{ICCV}, pp.~1013--1021, 2019.
+subgeo_mtl_paper.tex	122	018	\bibitem{neven2018lanenet}
+subgeo_mtl_paper.tex	123	286	tion Approach,'' in \emph{IEEE IV}, pp.~286--291, 2018.
+subgeo_mtl_paper.tex	123	-291	Approach,'' in \emph{IEEE IV}, pp.~286--291, 2018.
+subgeo_mtl_paper.tex	123	2018	ach,'' in \emph{IEEE IV}, pp.~286--291, 2018.
+subgeo_mtl_paper.tex	125	021	\bibitem{zheng2021resa}
+subgeo_mtl_paper.tex	126	35	Lane Detection,'' in \emph{AAAI}, vol.~35, pp.~3547--3554, 2021.
+subgeo_mtl_paper.tex	126	3547	tection,'' in \emph{AAAI}, vol.~35, pp.~3547--3554, 2021.
+subgeo_mtl_paper.tex	126	-3554	on,'' in \emph{AAAI}, vol.~35, pp.~3547--3554, 2021.
+subgeo_mtl_paper.tex	126	2021	n \emph{AAAI}, vol.~35, pp.~3547--3554, 2021.
+subgeo_mtl_paper.tex	128	021	\bibitem{shit2021cldice}
+subgeo_mtl_paper.tex	129	16560	ure Segmentation,'' in \emph{CVPR}, pp.~16560--16569, 2021.
+subgeo_mtl_paper.tex	129	-16569	gmentation,'' in \emph{CVPR}, pp.~16560--16569, 2021.
+subgeo_mtl_paper.tex	129	2021	on,'' in \emph{CVPR}, pp.~16560--16569, 2021.
+subgeo_mtl_paper.tex	131	021	\bibitem{ko2021pinet}
+subgeo_mtl_paper.tex	132	23	EEE Trans. Intell. Transp. Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
+subgeo_mtl_paper.tex	132	7	s. Intell. Transp. Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
+subgeo_mtl_paper.tex	132	8949	ll. Transp. Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
+subgeo_mtl_paper.tex	132	-8958	ransp. Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
+subgeo_mtl_paper.tex	132	2022	Syst.}, vol.~23, no.~7, pp.~8949--8958, 2022.
+subgeo_mtl_paper.tex	134	021	\bibitem{qu2021fololane}
+subgeo_mtl_paper.tex	135	14122	Up via Key Point,'' in \emph{CVPR}, pp.~14122--14130, 2021.
+subgeo_mtl_paper.tex	135	-14130	Key Point,'' in \emph{CVPR}, pp.~14122--14130, 2021.
+subgeo_mtl_paper.tex	135	2021	nt,'' in \emph{CVPR}, pp.~14122--14130, 2021.
+subgeo_mtl_paper.tex	137	021	\bibitem{abualsaud2021laneaf}
+subgeo_mtl_paper.tex	138	6	' \emph{IEEE Robot. Autom. Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
+subgeo_mtl_paper.tex	138	4	{IEEE Robot. Autom. Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
+subgeo_mtl_paper.tex	138	7477	obot. Autom. Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
+subgeo_mtl_paper.tex	138	-7484	Autom. Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
+subgeo_mtl_paper.tex	138	2021	Lett.}, vol.~6, no.~4, pp.~7477--7484, 2021.
+subgeo_mtl_paper.tex	140	022	\bibitem{wang2022ganet}
+subgeo_mtl_paper.tex	141	1392	r Lane Detection,'' in \emph{CVPR}, pp.~1392--1401, 2022.
+subgeo_mtl_paper.tex	141	-1401	e Detection,'' in \emph{CVPR}, pp.~1392--1401, 2022.
+subgeo_mtl_paper.tex	141	2022	tion,'' in \emph{CVPR}, pp.~1392--1401, 2022.
+subgeo_mtl_paper.tex	143	019	\bibitem{zhou2019centernet}
+subgeo_mtl_paper.tex	144	1904.07850	as Points,'' \emph{arXiv preprint arXiv:1904.07850}, 2019.
+subgeo_mtl_paper.tex	144	2019	\emph{arXiv preprint arXiv:1904.07850}, 2019.
+subgeo_mtl_paper.tex	146	018	\bibitem{law2018cornernet}
+subgeo_mtl_paper.tex	147	734	Paired Keypoints,'' in \emph{ECCV}, pp.~734--750, 2018.
+subgeo_mtl_paper.tex	147	-750	ed Keypoints,'' in \emph{ECCV}, pp.~734--750, 2018.
+subgeo_mtl_paper.tex	147	2018	points,'' in \emph{ECCV}, pp.~734--750, 2018.
+subgeo_mtl_paper.tex	149	020	\bibitem{qin2020ufld}
+subgeo_mtl_paper.tex	150	276	p Lane Detection,'' in \emph{ECCV}, pp.~276--291, 2020.
+subgeo_mtl_paper.tex	150	-291	ne Detection,'' in \emph{ECCV}, pp.~276--291, 2020.
+subgeo_mtl_paper.tex	150	2020	ection,'' in \emph{ECCV}, pp.~276--291, 2020.
+subgeo_mtl_paper.tex	152	022	\bibitem{qin2022ufldv2}
+subgeo_mtl_paper.tex	153	46	ans. Pattern Anal. Mach. Intell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
+subgeo_mtl_paper.tex	153	5	tern Anal. Mach. Intell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
+subgeo_mtl_paper.tex	153	2555	al. Mach. Intell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
+subgeo_mtl_paper.tex	153	-2568	ach. Intell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
+subgeo_mtl_paper.tex	153	2024	tell.}, vol.~46, no.~5, pp.~2555--2568, 2024.
+subgeo_mtl_paper.tex	155	021	\bibitem{tabelini2021polylanenet}
+subgeo_mtl_paper.tex	156	6150	omial Regression,'' in \emph{ICPR}, pp.~6150--6156, 2020.
+subgeo_mtl_paper.tex	156	-6156	Regression,'' in \emph{ICPR}, pp.~6150--6156, 2020.
+subgeo_mtl_paper.tex	156	2020	sion,'' in \emph{ICPR}, pp.~6150--6156, 2020.
+subgeo_mtl_paper.tex	158	021	\bibitem{liu2021lstr}
+subgeo_mtl_paper.tex	159	3694	ith Transformers,'' in \emph{WACV}, pp.~3694--3702, 2021.
+subgeo_mtl_paper.tex	159	-3702	ransformers,'' in \emph{WACV}, pp.~3694--3702, 2021.
+subgeo_mtl_paper.tex	159	2021	mers,'' in \emph{WACV}, pp.~3694--3702, 2021.
+subgeo_mtl_paper.tex	161	021	\bibitem{tabelini2021laneatt}
+subgeo_mtl_paper.tex	162	294	d Lane Detection,'' in \emph{CVPR}, pp.~294--302, 2021.
+subgeo_mtl_paper.tex	162	-302	ne Detection,'' in \emph{CVPR}, pp.~294--302, 2021.
+subgeo_mtl_paper.tex	162	2021	ection,'' in \emph{CVPR}, pp.~294--302, 2021.
+subgeo_mtl_paper.tex	164	022	\bibitem{zheng2022clrnet}
+subgeo_mtl_paper.tex	165	888	r Lane Detection,'' in \emph{CVPR}, pp.~888--897, 2022.
+subgeo_mtl_paper.tex	165	-897	ne Detection,'' in \emph{CVPR}, pp.~888--897, 2022.
+subgeo_mtl_paper.tex	165	2022	ection,'' in \emph{CVPR}, pp.~888--897, 2022.
+subgeo_mtl_paper.tex	167	021	\bibitem{liu2021condlanenet}
+subgeo_mtl_paper.tex	168	3773	onal Convolution,'' in \emph{ICCV}, pp.~3773--3782, 2021.
+subgeo_mtl_paper.tex	168	-3782	Convolution,'' in \emph{ICCV}, pp.~3773--3782, 2021.
+subgeo_mtl_paper.tex	168	2021	tion,'' in \emph{ICCV}, pp.~3773--3782, 2021.
+subgeo_mtl_paper.tex	170	022	\bibitem{feng2022bezierlanenet}
+subgeo_mtl_paper.tex	171	17041	a Curve Modeling,'' in \emph{CVPR}, pp.~17041--17049, 2022.
+subgeo_mtl_paper.tex	171	-17049	e Modeling,'' in \emph{CVPR}, pp.~17041--17049, 2022.
+subgeo_mtl_paper.tex	171	2022	ng,'' in \emph{CVPR}, pp.~17041--17049, 2022.
+subgeo_mtl_paper.tex	173	998	\bibitem{steger1998unbiased}
+subgeo_mtl_paper.tex	174	20	ans. Pattern Anal. Mach. Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
+subgeo_mtl_paper.tex	174	2	tern Anal. Mach. Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
+subgeo_mtl_paper.tex	174	113	al. Mach. Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
+subgeo_mtl_paper.tex	174	-125	Mach. Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
+subgeo_mtl_paper.tex	174	1998	Intell.}, vol.~20, no.~2, pp.~113--125, 1998.
+subgeo_mtl_paper.tex	176	986	\bibitem{canny1986edge}
+subgeo_mtl_paper.tex	177	8	ans. Pattern Anal. Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
+subgeo_mtl_paper.tex	177	6	ttern Anal. Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
+subgeo_mtl_paper.tex	177	679	nal. Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
+subgeo_mtl_paper.tex	177	-698	Mach. Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
+subgeo_mtl_paper.tex	177	1986	Intell.}, vol.~8, no.~6, pp.~679--698, 1986.
+subgeo_mtl_paper.tex	179	018	\bibitem{mehta2018espnet}
+subgeo_mtl_paper.tex	180	552	tic Segmentation,'' in \emph{ECCV}, pp.~552--568, 2018.
+subgeo_mtl_paper.tex	180	-568	Segmentation,'' in \emph{ECCV}, pp.~552--568, 2018.
+subgeo_mtl_paper.tex	180	2018	tation,'' in \emph{ECCV}, pp.~552--568, 2018.
+subgeo_mtl_paper.tex	182	019	\bibitem{mehta2019espnetv2}
+subgeo_mtl_paper.tex	183	9190	l Neural Network,'' in \emph{CVPR}, pp.~9190--9200, 2019.
+subgeo_mtl_paper.tex	183	-9200	ral Network,'' in \emph{CVPR}, pp.~9190--9200, 2019.
+subgeo_mtl_paper.tex	183	2019	work,'' in \emph{CVPR}, pp.~9190--9200, 2019.
+subgeo_mtl_paper.tex	185	018	\bibitem{liu2018panet}
+subgeo_mtl_paper.tex	186	8759	nce Segmentation,'' in \emph{CVPR}, pp.~8759--8768, 2018.
+subgeo_mtl_paper.tex	186	-8768	egmentation,'' in \emph{CVPR}, pp.~8759--8768, 2018.
+subgeo_mtl_paper.tex	186	2018	tion,'' in \emph{CVPR}, pp.~8759--8768, 2018.
+subgeo_mtl_paper.tex	188	997	\bibitem{caruana1997multitask}
+subgeo_mtl_paper.tex	189	28	arning,'' \emph{Machine Learning}, vol.~28, no.~1, pp.~41--75, 1997.
+subgeo_mtl_paper.tex	189	1	' \emph{Machine Learning}, vol.~28, no.~1, pp.~41--75, 1997.
+subgeo_mtl_paper.tex	189	41	{Machine Learning}, vol.~28, no.~1, pp.~41--75, 1997.
+subgeo_mtl_paper.tex	189	-75	chine Learning}, vol.~28, no.~1, pp.~41--75, 1997.
+subgeo_mtl_paper.tex	189	1997	Learning}, vol.~28, no.~1, pp.~41--75, 1997.
+subgeo_mtl_paper.tex	191	018	\bibitem{kendall2018uncertainty}
+subgeo_mtl_paper.tex	192	7482	ry and Semantics,'' in \emph{CVPR}, pp.~7482--7491, 2018.
+subgeo_mtl_paper.tex	192	-7491	d Semantics,'' in \emph{CVPR}, pp.~7482--7491, 2018.
+subgeo_mtl_paper.tex	192	2018	tics,'' in \emph{CVPR}, pp.~7482--7491, 2018.
+subgeo_mtl_paper.tex	194	020	\bibitem{yu2020pcgrad}
+subgeo_mtl_paper.tex	195	33	ask Learning,'' in \emph{NeurIPS}, vol.~33, pp.~5824--5836, 2020.
+subgeo_mtl_paper.tex	195	5824	ning,'' in \emph{NeurIPS}, vol.~33, pp.~5824--5836, 2020.
+subgeo_mtl_paper.tex	195	-5836	'' in \emph{NeurIPS}, vol.~33, pp.~5824--5836, 2020.
+subgeo_mtl_paper.tex	195	2020	emph{NeurIPS}, vol.~33, pp.~5824--5836, 2020.
+subgeo_mtl_paper.tex	197	017	\bibitem{lin2017focal}
+subgeo_mtl_paper.tex	198	2980	Object Detection,'' in \emph{ICCV}, pp.~2980--2988, 2017.
+subgeo_mtl_paper.tex	198	-2988	t Detection,'' in \emph{ICCV}, pp.~2980--2988, 2017.
+subgeo_mtl_paper.tex	198	2017	tion,'' in \emph{ICCV}, pp.~2980--2988, 2017.
+subgeo_mtl_paper.tex	200	017	\bibitem{salehi2017tversky}
+subgeo_mtl_paper.tex	201	3	s Function for Image Segmentation Using 3D Fully Convolutional Deep Net
+subgeo_mtl_paper.tex	201	379	al Deep Networks,'' in \emph{MLMI}, pp.~379--387, 2017.
+subgeo_mtl_paper.tex	201	-387	eep Networks,'' in \emph{MLMI}, pp.~379--387, 2017.
+subgeo_mtl_paper.tex	201	2017	tworks,'' in \emph{MLMI}, pp.~379--387, 2017.
+subgeo_mtl_paper.tex	203	019	\bibitem{batra2019orientation}
+subgeo_mtl_paper.tex	204	10385	and Segmentation,'' in \emph{CVPR}, pp.~10385--10393, 2019.
+subgeo_mtl_paper.tex	204	-10393	gmentation,'' in \emph{CVPR}, pp.~10385--10393, 2019.
+subgeo_mtl_paper.tex	204	2019	on,'' in \emph{CVPR}, pp.~10385--10393, 2019.
+subgeo_mtl_paper.tex	206	020	\bibitem{he2020sat2graph}
+subgeo_mtl_paper.tex	207	51	-Tensor Encoding,'' in \emph{ECCV}, pp.~51--67, 2020.
+subgeo_mtl_paper.tex	207	-67	nsor Encoding,'' in \emph{ECCV}, pp.~51--67, 2020.
+subgeo_mtl_paper.tex	207	2020	Encoding,'' in \emph{ECCV}, pp.~51--67, 2020.
+subgeo_mtl_paper.tex	209	018	\bibitem{nibali2018dsnt}
+subgeo_mtl_paper.tex	210	1801.07372	Networks,'' \emph{arXiv preprint arXiv:1801.07372}, 2018.
+subgeo_mtl_paper.tex	210	2018	\emph{arXiv preprint arXiv:1801.07372}, 2018.
+subgeo_mtl_paper.tex	212	020	\bibitem{yang2020csl}
+subgeo_mtl_paper.tex	213	677	lar Smooth Label,'' in \emph{ECCV}, pp.~677--694, 2020.
+subgeo_mtl_paper.tex	213	-694	Smooth Label,'' in \emph{ECCV}, pp.~677--694, 2020.
+subgeo_mtl_paper.tex	213	2020	Label,'' in \emph{ECCV}, pp.~677--694, 2020.
+subgeo_mtl_paper.tex	215	023	\bibitem{yu2023psc}
+subgeo_mtl_paper.tex	216	13354	Object Detection,'' in \emph{CVPR}, pp.~13354--13363, 2023.
+subgeo_mtl_paper.tex	216	-13363	Detection,'' in \emph{CVPR}, pp.~13354--13363, 2023.
+subgeo_mtl_paper.tex	216	2023	on,'' in \emph{CVPR}, pp.~13354--13363, 2023.
+subgeo_mtl_paper.tex	218	019	\bibitem{zhou2019continuity}
+subgeo_mtl_paper.tex	219	5745	Neural Networks,'' in \emph{CVPR}, pp.~5745--5753, 2019.
+subgeo_mtl_paper.tex	219	-5753	al Networks,'' in \emph{CVPR}, pp.~5745--5753, 2019.
+subgeo_mtl_paper.tex	219	2019	orks,'' in \emph{CVPR}, pp.~5745--5753, 2019.
+subgeo_mtl_paper.tex	221	022	\bibitem{li2022hdmapnet}
+subgeo_mtl_paper.tex	222	4628	uation Framework,'' in \emph{ICRA}, pp.~4628--4634, 2022.
+subgeo_mtl_paper.tex	222	-4634	n Framework,'' in \emph{ICRA}, pp.~4628--4634, 2022.
+subgeo_mtl_paper.tex	222	2022	work,'' in \emph{ICRA}, pp.~4628--4634, 2022.
+subgeo_mtl_paper.tex	224	023	\bibitem{liao2023maptr}
+subgeo_mtl_paper.tex	225	2023	HD Map Construction,'' in \emph{ICLR}, 2023.
+subgeo_mtl_paper.tex	227	023	\bibitem{li2023toponet}
+subgeo_mtl_paper.tex	228	2304.05277	ng Scenes,'' \emph{arXiv preprint arXiv:2304.05277}, 2023.
+subgeo_mtl_paper.tex	228	2023	\emph{arXiv preprint arXiv:2304.05277}, 2023.
+subgeo_mtl_paper.tex	230	023	\bibitem{wang2023openlanev2}
+subgeo_mtl_paper.tex	231	3	opology Reasoning Benchmark for Unified 3D HD Mapping,'' in \emph{NeurI
+subgeo_mtl_paper.tex	231	36	PS Datasets and Benchmarks Track}, vol.~36, pp.~18873--18884, 2023.
+subgeo_mtl_paper.tex	231	18873	ets and Benchmarks Track}, vol.~36, pp.~18873--18884, 2023.
+subgeo_mtl_paper.tex	231	-18884	d Benchmarks Track}, vol.~36, pp.~18873--18884, 2023.
+subgeo_mtl_paper.tex	231	2023	arks Track}, vol.~36, pp.~18873--18884, 2023.
+subgeo_mtl_paper.tex	233	024	\bibitem{honda2024clrernet}
+subgeo_mtl_paper.tex	234	1165	ion With LaneIoU,'' in \emph{WACV}, pp.~1165--1174, 2024.
+subgeo_mtl_paper.tex	234	-1174	ith LaneIoU,'' in \emph{WACV}, pp.~1165--1174, 2024.
+subgeo_mtl_paper.tex	234	2024	eIoU,'' in \emph{WACV}, pp.~1165--1174, 2024.
+subgeo_mtl_paper.tex	236	024	\bibitem{qi2024clrkdnet}
+subgeo_mtl_paper.tex	237	679	istillation,'' in \emph{IEEE ITSC}, pp.~679--686, 2024.
+subgeo_mtl_paper.tex	237	-686	llation,'' in \emph{IEEE ITSC}, pp.~679--686, 2024.
+subgeo_mtl_paper.tex	237	2024	n,'' in \emph{IEEE ITSC}, pp.~679--686, 2024.
+subgeo_mtl_paper.tex	239	025	\bibitem{wang2025polarrcnn}
+subgeo_mtl_paper.tex	240	26	EEE Trans. Intell. Transp. Syst.}, vol.~26, no.~9, pp.~13967--13979, 2025
+subgeo_mtl_paper.tex	240	9	s. Intell. Transp. Syst.}, vol.~26, no.~9, pp.~13967--13979, 2025.
+subgeo_mtl_paper.tex	240	13967	ll. Transp. Syst.}, vol.~26, no.~9, pp.~13967--13979, 2025.
+subgeo_mtl_paper.tex	240	-13979	ansp. Syst.}, vol.~26, no.~9, pp.~13967--13979, 2025.
+subgeo_mtl_paper.tex	240	2025	st.}, vol.~26, no.~9, pp.~13967--13979, 2025.
+subgeo_mtl_paper.tex	242	024	\bibitem{wang2024ayolom}
+subgeo_mtl_paper.tex	243	73	\emph{IEEE Trans. Veh. Technol.}, vol.~73, no.~9, pp.~12625--12637, 2024
+subgeo_mtl_paper.tex	243	9	EEE Trans. Veh. Technol.}, vol.~73, no.~9, pp.~12625--12637, 2024.
+subgeo_mtl_paper.tex	243	12625	ns. Veh. Technol.}, vol.~73, no.~9, pp.~12625--12637, 2024.
+subgeo_mtl_paper.tex	243	-12637	h. Technol.}, vol.~73, no.~9, pp.~12625--12637, 2024.
+subgeo_mtl_paper.tex	243	2024	ol.}, vol.~73, no.~9, pp.~12625--12637, 2024.
 section1_2_intro_related.tex	5	5	can handle multiple road tasks. Below $5\text{M}$ parameters, however,
 section1_2_intro_related.tex	7	2	compact lane heads. First, pixel-wise $2\text{ px}$ overlap metrics de
 section1_2_intro_related.tex	7	8	e width and decoder resolution: public $8\text{ px}$ checkpoints smear
@@ -290,9 +280,9 @@ section1_2_intro_related.tex	16	8	er-F@2px, calibrated $2\text{ px}$ and $8\text
 section1_2_intro_related.tex	20	2	t a single checkpoint serve both thin ($2\text{ px}$) and thick ($8\tex
 section1_2_intro_related.tex	20	8	e both thin ($2\text{ px}$) and thick ($8\text{ px}$) protocols at infe
 section1_2_intro_related.tex	21	00	alidation:} On the $19{,}997$-frame BDD100K locked test set with validat
-section1_2_intro_related.tex	21	2	networks and pixel baselines across IoU@2px, IoU@8px, Chamfer-F@2px, an
-section1_2_intro_related.tex	21	8	and pixel baselines across IoU@2px, IoU@8px, Chamfer-F@2px, and skeleto
-section1_2_intro_related.tex	21	2	ines across IoU@2px, IoU@8px, Chamfer-F@2px, and skeleton-normalized do
+section1_2_intro_related.tex	21	2	ks and pixel baselines across Chamfer-F@2px, IoU@8px, skeleton-normaliz
+section1_2_intro_related.tex	21	8	xel baselines across Chamfer-F@2px, IoU@8px, skeleton-normalized double
+section1_2_intro_related.tex	21	2	malized double-line separation, and IoU@2px (Tables~ ,  ,  ,  ,  ), and
 section1_2_intro_related.tex	22	3	n locked test (Table~ ), while matched $3$-epoch and $8$-epoch trunk co
 section1_2_intro_related.tex	22	8	(Table~ ), while matched $3$-epoch and $8$-epoch trunk comparisons sepa
 section1_2_intro_related.tex	29	00	g networks shared an encoder across BDD100K~  detection, drivable-area s
@@ -493,16 +483,24 @@ section4_experiments.tex	65	2	{ GFLOPs}$) raised calibrated Chamfer-F@2px by $+2
 section4_experiments.tex	65	8	xt{ GFLOPs}$) and raised calibrated IoU@8px by $+10.01$ points over Twi
 section4_experiments.tex	65	2	adGraphFormer ($189.27\text{ GFLOPs}$, $2$-task $8\text{ px}$-trained w
 section4_experiments.tex	65	8	rmer ($189.27\text{ GFLOPs}$, $2$-task $8\text{ px}$-trained without de
-section4_experiments.tex	65	2	detection) reached $44.14\%$ Chamfer-F@2px and $53.49\%$ calibrated Io
-section4_experiments.tex	65	8	mfer-F@2px and $53.49\%$ calibrated IoU@8px on locked test ($+19.79$ Ch
-section4_experiments.tex	65	2	@8px on locked test ($+19.79$ Chamfer-F@2px and $+5.60$ IoU@8px in favo
-section4_experiments.tex	65	8	($+19.79$ Chamfer-F@2px and $+5.60$ IoU@8px in favor of \ModelName{} at
-section4_experiments.tex	65	10	{\times}$ fewer parameters). Published $10\text{k}$-val detectors ($7.9\
-section4_experiments.tex	65	7.9	Published $10\text{k}$-val detectors ($7.9\text{M}$--$38.9\text{M}$) rep
-section4_experiments.tex	65	38.9	text{k}$-val detectors ($7.9\text{M}$--$38.9\text{M}$) report multi-class
-section4_experiments.tex	65	50	report multi-class vehicle $\text{AP}_{50}$ ($76.5\%$--$83.4\%$) and sin
-section4_experiments.tex	65	76.5	multi-class vehicle $\text{AP}_{50}$ ($76.5\%$--$83.4\%$) and single-widt
-section4_experiments.tex	65	83.4	ss vehicle $\text{AP}_{50}$ ($76.5\%$--$83.4\%$) and single-width val lane
+section4_experiments.tex	65	2	detection) reached $44.14\%$ Chamfer-F@2px and $46.84\%$ default / $53
+section4_experiments.tex	65	8	4\%$ default / $53.49\%$ calibrated IoU@8px on the $19{,}997$-frame loc
+section4_experiments.tex	65	2	rame locked test ($25.95\%$ default at $2\text{ px}$); this differs fro
+section4_experiments.tex	65	34.5	s from its original literature report ($34.5\%$ on BDD100K $10\text{k}$-va
+section4_experiments.tex	65	00	inal literature report ($34.5\%$ on BDD100K $10\text{k}$-val) due to ful
+section4_experiments.tex	65	10	literature report ($34.5\%$ on BDD100K $10\text{k}$-val) due to full-$10
+section4_experiments.tex	65	100	BDD100K $10\text{k}$-val) due to full-$100\text{k}$ training ($69{,}978$
+section4_experiments.tex	65	8	s), locked-test split differences, and $8\text{ px}$ threshold calibrat
+section4_experiments.tex	65	2	d RoadGraphFormer by $+19.79$ Chamfer-F@2px points and $+5.60$ calibrat
+section4_experiments.tex	65	8	F@2px points and $+5.60$ calibrated IoU@8px points at $13{\times}$ fewe
+section4_experiments.tex	65	10	3{\times}$ fewer parameters. Published $10\text{k}$-val three-task detec
+section4_experiments.tex	65	7.9	$10\text{k}$-val three-task detectors ($7.9\text{M}$--$38.9\text{M}$) rep
+section4_experiments.tex	65	38.9	l three-task detectors ($7.9\text{M}$--$38.9\text{M}$) report multi-class
+section4_experiments.tex	65	50	report multi-class vehicle $\text{AP}_{50}$ ($76.5\%$--$83.4\%$) rather
+section4_experiments.tex	65	76.5	multi-class vehicle $\text{AP}_{50}$ ($76.5\%$--$83.4\%$) rather than sin
+section4_experiments.tex	65	83.4	ss vehicle $\text{AP}_{50}$ ($76.5\%$--$83.4\%$) rather than single-class
+section4_experiments.tex	65	5	her than single-class COCO $\text{AP}@[.5:.95]$ alongside single-width
+section4_experiments.tex	65	95	than single-class COCO $\text{AP}@[.5:.95]$ alongside single-width val
 section4_experiments.tex	69	00	\caption{Main benchmark on BDD100K locked test ($19{,}997$ fram
 section4_experiments.tex	69	2	ed}: identical deduplicated splits and $2\text{ px}$ supervision. \text
 section4_experiments.tex	69	8	\textbf{Public Lightweight}: released $8\text{ px}$ checkpoints re-eva
@@ -786,9 +784,15 @@ section5_discussion.tex	5	76.5	utperformed matched pixel baselines in $76.5\%$--
 section5_discussion.tex	5	98.7	d matched pixel baselines in $76.5\%$--$98.7\%$ of sessions under Holm-cor
 section5_discussion.tex	5	10	, boot}} < 0.01$, $p_{\text{Holm, }t} < 10^{-16}$).
 section5_discussion.tex	5	-16	ot}} < 0.01$, $p_{\text{Holm, }t} < 10^{-16}$).
-section5_discussion.tex	7	8	.45$) thresholds stable throughout the $8$-epoch schedule, whereas Foca
-section5_discussion.tex	7	0.9	ule, whereas Focal + Tversky ($\alpha{=}0.9, \beta{=}0.1$) classification
-section5_discussion.tex	7	0.1	Focal + Tversky ($\alpha{=}0.9, \beta{=}0.1$) classification compressed f
+section5_discussion.tex	7	3	ains over the pixel-tuned baseline ( , $3\text{ ep}$: $+14.76\text{ pp}
+section5_discussion.tex	7	+14.76	ixel-tuned baseline ( , $3\text{ ep}$: $+14.76\text{ pp}$ frame-mean IoU@8px
+section5_discussion.tex	7	8	ep}$: $+14.76\text{ pp}$ frame-mean IoU@8px, $+8.19\text{ pp}$ Chamfer-
+section5_discussion.tex	7	+8.19	$+14.76\text{ pp}$ frame-mean IoU@8px, $+8.19\text{ pp}$ Chamfer-F@2px, $+1
+section5_discussion.tex	7	2	an IoU@8px, $+8.19\text{ pp}$ Chamfer-F@2px, $+15.94\text{ pp}$ double-
+section5_discussion.tex	7	+15.94	@8px, $+8.19\text{ pp}$ Chamfer-F@2px, $+15.94\text{ pp}$ double-line separa
+section5_discussion.tex	7	8	=}0.45$) thresholds invariant over the $8$-epoch schedule so one frozen
+section5_discussion.tex	7	2	n checkpoint transfers cleanly between $2\text{ px}$ and $8\text{ px}$
+section5_discussion.tex	7	8	fers cleanly between $2\text{ px}$ and $8\text{ px}$ evaluation protoco
 section5_discussion.tex	7	2	erving lateral separation under common $2\text{ px}$ skeletonized thick
 section5_discussion.tex	7	6.0	s rendering the same checkpoint at $w{=}6.0\text{ px}$ merges edge duplic
 section5_discussion.tex	7	8	ile preserving twice the separation of $8\text{ px}$ baselines ($24.23\
@@ -1002,9 +1006,13 @@ section6_appendix.tex	126	8	hree-seed \ModelName{}-8ep and matched $8$-epoch and
 section6_appendix.tex	126	3	elName{}-8ep and matched $8$-epoch and $3$-epoch pixel baselines. To ac
 section6_appendix.tex	126	8	1.66$ frames/clip), we resampled whole $8$-hex driving sessions ($2{,}0
 section6_appendix.tex	126	2000	ampled whole $8$-hex driving sessions ($2{,}000$ bootstrap replicates; $11{,}
-section6_appendix.tex	126	18	Holm-Bonferroni correction across the $18$-hypothesis comparison family
-section6_appendix.tex	126	12	$-hypothesis comparison family (plus a $12$-hypothesis family for standa
-section6_appendix.tex	126	-8	every metric and baseline, \ModelName{}-8ep led at $p_{\text{Holm, boot
+section6_appendix.tex	126	18	-Bonferroni correction across the full $18$-hypothesis family ($3$ basel
+section6_appendix.tex	126	3	cross the full $18$-hypothesis family ($3$ baselines $\times$ $6$ metri
+section6_appendix.tex	126	6	othesis family ($3$ baselines $\times$ $6$ metrics, which also includes
+section6_appendix.tex	126	4	metrics, which also includes Chamfer-F@4px and Chamfer-F@8px omitted f
+section6_appendix.tex	126	8	so includes Chamfer-F@4px and Chamfer-F@8px omitted from Table~  for br
+section6_appendix.tex	126	18	from Table~  for brevity). Across all $18$ hypotheses, \ModelName{}-8ep
+section6_appendix.tex	126	-8	Across all $18$ hypotheses, \ModelName{}-8ep led at $p_{\text{Holm, boot
 section6_appendix.tex	126	2000	$p_{\text{Holm, boot}} < 0.01$ (at the $2{,}000$-resample resolution floor $1
 section6_appendix.tex	126	1	he $2{,}000$-resample resolution floor $1/2001$) and $p_{\text{Holm, }t
 section6_appendix.tex	126	2001	$2{,}000$-resample resolution floor $1/2001$) and $p_{\text{Holm, }t} < 1
@@ -1020,13 +1028,20 @@ section6_appendix.tex	136	95	Stage & Mean (ms) & $P_{50}$ (ms) & $P_{95}$ (ms) &
 section6_appendix.tex	143	2	Geometric Lane Head Convs ($s{=}2$) & 1.666 & 1.661 & 1.841 & 1
 section6_appendix.tex	151	00	paired statistical significance on BDD100K locked test ($19{,}054$ lane
 section6_appendix.tex	151	2000	$ sessions for double-line separation; $2{,}000$ cluster bootstraps with reso
-section6_appendix.tex	151	1	uster bootstraps with resolution floor $1/2001$, Holm-Bonferroni correc
-section6_appendix.tex	151	2001	ter bootstraps with resolution floor $1/2001$, Holm-Bonferroni corrected a
-section6_appendix.tex	151	18	, Holm-Bonferroni corrected across the $18$-test family; $p_{\text{Holm,
-section6_appendix.tex	151	10	$18$-test family; $p_{\text{Holm, }t} < 10^{-16}$ and $p_{\text{Holm, Wi
-section6_appendix.tex	151	-16	-test family; $p_{\text{Holm, }t} < 10^{-16}$ and $p_{\text{Holm, Wilcoxon
-section6_appendix.tex	151	10	{-16}$ and $p_{\text{Holm, Wilcoxon}} < 10^{-16}$ on all rows). Per-fram
-section6_appendix.tex	151	-16	}$ and $p_{\text{Holm, Wilcoxon}} < 10^{-16}$ on all rows). Per-frame unwe
+section6_appendix.tex	151	1	uster bootstraps with resolution floor $1/2001$). Table displays $12$ p
+section6_appendix.tex	151	2001	ter bootstraps with resolution floor $1/2001$). Table displays $12$ primar
+section6_appendix.tex	151	12	lution floor $1/2001$). Table displays $12$ primary rows across $4$ key
+section6_appendix.tex	151	4	able displays $12$ primary rows across $4$ key metrics from the full $1
+section6_appendix.tex	151	18	s across $4$ key metrics from the full $18$-test Holm-Bonferroni family
+section6_appendix.tex	151	3	full $18$-test Holm-Bonferroni family ($3$ baselines $\times$ $6$ metri
+section6_appendix.tex	151	6	ferroni family ($3$ baselines $\times$ $6$ metrics, also including Cham
+section6_appendix.tex	151	4	$ $6$ metrics, also including Chamfer-F@4px and @8px where \ModelName{}
+section6_appendix.tex	151	8	rics, also including Chamfer-F@4px and @8px where \ModelName{} also lea
+section6_appendix.tex	151	10	, boot}} < 0.01$; $p_{\text{Holm, }t} < 10^{-16}$ and $p_{\text{Holm, Wi
+section6_appendix.tex	151	-16	ot}} < 0.01$; $p_{\text{Holm, }t} < 10^{-16}$ and $p_{\text{Holm, Wilcoxon
+section6_appendix.tex	151	10	{-16}$ and $p_{\text{Holm, Wilcoxon}} < 10^{-16}$ on all $18$ tests). Pe
+section6_appendix.tex	151	-16	}$ and $p_{\text{Holm, Wilcoxon}} < 10^{-16}$ on all $18$ tests). Per-fram
+section6_appendix.tex	151	18	xt{Holm, Wilcoxon}} < 10^{-16}$ on all $18$ tests). Per-frame unweighted
 section6_appendix.tex	151	3	997$ frames in Table~  ($31.04\%$);   ($3$ ep) uses its pixel-tuned sch
 section6_appendix.tex	151	10	its pixel-tuned schedule ($\text{lr}{=}10^{-4}$, no EMA).}
 section6_appendix.tex	151	-4	pixel-tuned schedule ($\text{lr}{=}10^{-4}$, no EMA).}
