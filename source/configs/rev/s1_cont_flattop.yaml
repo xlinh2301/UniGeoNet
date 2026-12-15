@@ -1,0 +1,10 @@
+# Issue 2 Target Ablation 1: Continuous Flat-Top Gaussian (zero discontinuity at d=0.5)
+_base_: ../sublane_s1_sublane.yaml
+name: s1_cont_flattop
+dataset:
+  train:
+    params:
+      sublane: {stride: 2, sigma_cells: 1.0, reg_radius_cells: 2.0, pos_radius_cells: 0.5, smooth_flattop: true}
+train:
+  output_dir: ../runs/rev_mech/S1_cont_flattop
+  results_csv: ../runs/rev_mech/results.csv

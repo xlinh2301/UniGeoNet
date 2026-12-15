@@ -1,0 +1,21 @@
+# Issue 2 Target Ablation 2: Pure Unclamped Continuous Gaussian (pos_radius_cells=0.0, focal-weighted soft BCE)
+_base_: ../sublane_s1_sublane.yaml
+name: s1_pure_gaussian
+dataset:
+  train:
+    params:
+      sublane: {stride: 2, sigma_cells: 1.0, reg_radius_cells: 2.0, pos_radius_cells: 0.0, smooth_flattop: false}
+loss:
+  tasks:
+    lane:
+      type: SubLaneLoss
+      params:
+        heat_weight: 1.0
+        offset_weight: 1.0
+        dir_weight: 0.5
+        stride: 2
+        crop_tb: [12, 12]
+        heat_mode: soft_bce
+train:
+  output_dir: ../runs/rev_mech/S1_pure_gaussian
+  results_csv: ../runs/rev_mech/results.csv

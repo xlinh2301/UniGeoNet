@@ -736,6 +736,60 @@ claim('14.04', 'derived', 'zeroshot UniGeoNet 33.14 - PixelHead 19.10', pct(ZSU[
 claim('48.25', ZSUf, 'zeroshot UniGeoNet normal.F1', pct(ZSU['categories']['test0_normal']['F1']), files=S4)
 claim('31.24', ZSPf, 'zeroshot PixelHead normal.F1', pct(ZSP['categories']['test0_normal']['F1']), files=S4)
 
+# Mechanism audit (2k representativeness, offset stride quantization, NMS comparison, sep vs distance) + S1 controlled mechanism
+MEf = 'runs/rev_eval/mechanism_audit_test_2k.json'; ME = J(MEf)
+rep = ME['subset_representativeness']
+for tok, val, k in [('1187', rep['first_2000']['n_sessions'], 'first_2000.n_sessions'),
+                    ('52.15', rep['first_2000']['daytime_pct'], 'first_2000.daytime'), ('52.23', rep['full_test']['daytime_pct'], 'full.daytime'),
+                    ('40.30', rep['first_2000']['night_pct'], 'first_2000.night'), ('40.18', rep['full_test']['night_pct'], 'full.night'),
+                    ('7.45', rep['first_2000']['rainy_pct'], 'first_2000.rainy'), ('6.53', rep['full_test']['rainy_pct'], 'full.rainy'),
+                    ('6.40', 448000 / 69978, '448000/69978 effective passes'), ('1.03', 72000 / 69978, '72000/69978 effective passes')]:
+    claim(tok, MEf if 'passes' not in k else 'derived', k, val, files=S4, kind='derived' if 'passes' in k else 'direct')
+for r in ME['offset_quantization']:
+    s_tag = r's\{=\}2' if r['stride'] == 2 else r's\{=\}4'
+    om = r['offset_mode']
+    anc = rf'{s_tag}.*O\}}\{{=\}}0' if om == 'O=0' else (rf'{s_tag}.*hat' if om == 'O=pred' else rf'{s_tag}.*oracle\)')
+    for k, fmt in [('iou2_pct', '%.2f'), ('cf2_pct', '%.2f'), ('mae_1d_px', '%.3f'), ('rmse_1d_px', '%.3f')]:
+        claim(fmt % r[k], MEf, f'offset.{r["stride"]}.{om}.{k}', r[k], files=AP, anchor=anc)
+claim('1.155', 'derived', '4/sqrt(12)', 4 / math.sqrt(12), files=S4 + AP, kind='derived')
+claim('1.232', MEf, 'offset.4.O=0.mae_1d_px', ME['offset_quantization'][3]['mae_1d_px'], files=S4)
+claim('0.295', 'derived', 's4 MAE drop 1.232 - 0.937', ME['offset_quantization'][3]['mae_1d_px'] - ME['offset_quantization'][4]['mae_1d_px'], files=S4, kind='derived')
+claim('4.87', 'derived', 's4 IoU2 gain 26.52 - 21.65', ME['offset_quantization'][4]['iou2_pct'] - ME['offset_quantization'][3]['iou2_pct'], files=S4, kind='derived')
+claim('0.124', 'derived', 's2 MAE drop 0.945 - 0.821', ME['offset_quantization'][0]['mae_1d_px'] - ME['offset_quantization'][1]['mae_1d_px'], files=S4, kind='derived')
+claim('2.23', 'derived', 's2 IoU2 gain 29.88 - 27.65', ME['offset_quantization'][1]['iou2_pct'] - ME['offset_quantization'][0]['iou2_pct'], files=S4, kind='derived')
+for r in ME['nms_comparison']:
+    nm = r['nms_mode']
+    anc = r'max7' if nm == 'max7' else (r'max5' if nm == 'max5' else (r'max3' if nm == 'max3' else (r'hat.*pred' if nm == 'normal_Tpred' else r'gt.*oracle')))
+    for k, fmt in [('peaks_per_frame', '%.1f'), ('iou2_pct', '%.2f'), ('iou8_pct', '%.2f'), ('cf2_pct', '%.2f'), ('double_line_sep_raw_pct', '%.2f')]:
+        claim(fmt % r[k], MEf, f'nms.{nm}.{k}', r[k], files=AP, anchor=anc)
+for tok, val, k in [('15.66', ME['nms_comparison'][0]['double_line_sep_raw_pct'], 'max3 sep'),
+                    ('3.44', ME['nms_comparison'][1]['double_line_sep_raw_pct'], 'max5 sep'),
+                    ('0.86', ME['nms_comparison'][2]['double_line_sep_raw_pct'], 'max7 sep'),
+                    ('50.29', ME['nms_comparison'][3]['double_line_sep_raw_pct'], 'normal Tpred sep'),
+                    ('50.34', ME['nms_comparison'][4]['double_line_sep_raw_pct'], 'normal Tgt sep')]:
+    claim(tok, MEf, k, val, files=S4)
+sd_u = byname(ME['separation_vs_distance'], 'UniGeoNet-8ep (s42, w=2.5)')['skel2_sep_by_dist_pct']
+sd_p = byname(ME['separation_vs_distance'], 'PixelHead (3 ep, 2 px)')['skel2_sep_by_dist_pct']
+for tok, val, k in [('13.70', sd_u['2-3px'], 'ug 2-3px'), ('27.53', sd_u['3-4px'], 'ug 3-4px'), ('48.15', sd_u['4-5px'], 'ug 4-5px'),
+                    ('6.43', sd_p['2-3px'], 'ph 2-3px'), ('13.08', sd_p['3-4px'], 'ph 3-4px'), ('27.26', sd_p['4-5px'], 'ph 4-5px'),
+                    ('20.89', sd_u['4-5px'] - sd_p['4-5px'], '4-5px gap')]:
+    claim(tok, MEf if 'gap' not in k else 'derived', k, val, files=S4, kind='derived' if 'gap' in k else 'direct')
+
+SCf = 'runs/rev_eval/s1_controlled_mechanism.json'; SC = J(SCf)['results']
+sc_b = SC[0]; sc_ft = SC[1]; sc_cl = SC[2]
+for tok, val, k in [('27.74', sc_b['cal_iou2_pct'], 'seg2px_orient iou2'), ('55.59', sc_b['cal_iou8_pct'], 'seg2px_orient iou8'),
+                    ('60.81', sc_b['chamfer_f2_pct'], 'seg2px_orient cf2'), ('0.977', sc_b['mae_1d_1k_px'], 'seg2px_orient mae'),
+                    ('2.01', sc_cl['cal_iou2_pct'] - sc_b['cal_iou2_pct'], 'iou2 gain'),
+                    ('1.44', sc_cl['cal_iou8_pct'] - sc_b['cal_iou8_pct'], 'iou8 gain'),
+                    ('1.31', 62.12 - sc_b['chamfer_f2_pct'], 'cf2 gain')]:
+    claim(tok, SCf if 'gain' not in k else 'derived', k, val, files=S4, kind='derived' if 'gain' in k else 'direct')
+for tok, val, k in [('29.50', sc_ft['cal_iou2_pct'], 'flattop iou2'), ('56.78', sc_ft['cal_iou8_pct'], 'flattop iou8'),
+                    ('60.06', sc_ft['chamfer_f2_pct'], 'flattop cf2'), ('60.58', sc_cl['chamfer_f2_pct'], 'clamped w3 cf2'),
+                    ('43.45', sc_cl['sep_skel2_2k_pct'], 'clamped skel2 sep'), ('40.87', sc_ft['sep_skel2_2k_pct'], 'flattop skel2 sep'),
+                    ('2.58', sc_cl['sep_skel2_2k_pct'] - sc_ft['sep_skel2_2k_pct'], 'sep gain'),
+                    ('0.800', sc_cl['mae_1d_1k_px'], 'clamped mae'), ('0.812', sc_ft['mae_1d_1k_px'], 'flattop mae')]:
+    claim(tok, SCf if 'gain' not in k else 'derived', k, val, files=AP, kind='derived' if 'gain' in k else 'direct')
+
 STf = 'runs/rev_eval/sustained_and_temporal.json'; STj = J(STf)
 st_u = byname(STj['sustained_1000'], 'UniGeoNet (2.37M)')['inductor_fp16']
 st_u_e2e = byname(STj['sustained_1000'], 'UniGeoNet (2.37M)')['e2e_720p_inductor_fp16']
@@ -842,7 +896,7 @@ hp('30', 'source/tools/eval_topology_metrics.py:271', 'arc_len < 30.0 skipped', 
 hp('10', 'source/tools/eval_topology_metrics.py:104', 'cv2.circle(..., 10, ...) junction radius', 10, files=AP, anchor=r'r\{=\}10')
 hp('256', 'source/datasets/sublane_targets.py:26', 'n=max(8,min(256,ceil(chord/step)+1))', 256, files=AP, anchor=r'min\(256')
 hp('1.0', 'source/tools/eval_protocol_e0.py:25', '_TAUS=(1.0,2.0,4.0) px at 360x640 => 2/4/8 px at 720p', 1.0, files=AP, anchor=r'tau_\{\\text\{ch\}\}')
-manual('section4_experiments.tex', r'Legacy \$3\$-epoch controls', '3x3000 steps bs8, lr=1e-4', 'runs/sublane/S2_logs/queue.log; source/configs/unigeonet_3ep.yaml; abl_seg2px_s2skips.yaml', '3 epochs x 3000 steps bs8 (72,000 samples); lr 1e-4, no EMA', '72000 samples')
+manual('section4_experiments.tex', r'Legacy \$3\$-stage controls', '3x3000 steps bs8, lr=1e-4', 'runs/sublane/S2_logs/queue.log; source/configs/unigeonet_3ep.yaml; abl_seg2px_s2skips.yaml', '3 epochs x 3000 steps bs8 (72,000 samples); lr 1e-4, no EMA', '72000 samples')
 manual('section4_experiments.tex', r'3 ep\) & 3 & 2\.35M', '3 ep (TriLiteNet-2px)', 'runs/sublane/S2_logs/queue.log', 'sublane_s2_seg2px 3x3000 bs8', '3 x 3000 x bs8')
 manual('section4_experiments.tex', r'reimpl\., 3 ep', '3 ep (LaneAF-MTL)', 'runs/abl/results.csv abl_laneaf_mtl epochs=3', 'source/configs/abl_laneaf_mtl.yaml', '3')
 

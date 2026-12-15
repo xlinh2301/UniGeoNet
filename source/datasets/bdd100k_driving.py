@@ -349,6 +349,7 @@ class BDD100KDrivingDataset(BaseMultiTaskDataset):
                         sigma_cells=float(self.sublane.get("sigma_cells", 1.0)),
                         reg_radius_cells=float(self.sublane.get("reg_radius_cells", 2.0)),
                         pos_radius_cells=float(self.sublane.get("pos_radius_cells", 0.5)),
+                        smooth_flattop=bool(self.sublane.get("smooth_flattop", False)),
                     )
                     lane_d.update({k: torch.from_numpy(v) for k, v in tg.items()})
                 lane_t = lane_d  # type: ignore[assignment]

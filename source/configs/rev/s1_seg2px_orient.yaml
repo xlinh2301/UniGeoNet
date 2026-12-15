@@ -1,0 +1,17 @@
+# Controlled Phase 1 Model B: Binary 2px Occupancy Mask + Orientation T (no offset, identical S1 trunk/skips/steps)
+_base_: ../sublane_s1_sublane.yaml
+name: s1_seg2px_orient
+loss:
+  tasks:
+    lane:
+      type: SubLaneLoss
+      params:
+        heat_weight: 1.0
+        offset_weight: 0.0
+        dir_weight: 0.5
+        stride: 2
+        crop_tb: [12, 12]
+        heat_mode: binary_bce_dice
+train:
+  output_dir: ../runs/rev_mech/S1_seg2px_orient
+  results_csv: ../runs/rev_mech/results.csv

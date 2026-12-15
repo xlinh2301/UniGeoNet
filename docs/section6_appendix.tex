@@ -12,7 +12,7 @@ BDD100K lane annotations store mixed piecewise-linear vertices (\texttt{"L"}) an
 removing the $0.5\text{ px}$ origin offset, with horizontal flips applying $x' \gets W - x'$.
 
 \subsection{Voronoi Continuity, 1D Quantization Floor, and Rasterizer Alignment}
-Following Eqs.~\eqref{eq:target_conf}--\eqref{eq:target_off_tan} in Section~\ref{sec:geo_repr} ($\sigma{=}1.0$, $r_{\text{reg}}{=}2.0$ grid cells), clamping $C{=}1$ over $d{\le}0.5$ yields a smooth falloff from $1.0$ at $d{=}0.5^-$ to $\exp(-0.125/\sigma^2) = 0.8825$ at $d{=}0.5^+$ (cutoff $0.0111 \to 0$ at $3\sigma$). Metric projection $\Pi_{\mathcal{B}}(\mathbf{c}) = \arg\min_{\mathbf{p}\in\mathcal{B}}\|\mathbf{p}-\mathbf{c}\|_2$ is unique outside equidistant Voronoi medial axes $\mathcal{M}$ (Lebesgue measure zero in $\mathbb{R}^2$). Across $n{=}1{,}000$ validation frames, predicted 2D offset root-mean-square error (RMSE) rose by $+0.052\text{ px}$ near junctions and close parallel lines relative to isolated lanes ($1.098\text{ px}$ vs.\ $1.046\text{ px}$).
+Following Eqs.~\eqref{eq:target_conf}--\eqref{eq:target_off_tan} in Section~\ref{sec:geo_repr} ($\sigma{=}1.0$, $r_{\text{reg}}{=}2.0$ grid cells), clamping $C{=}1$ over $d{\le}0.5$ yields a step from $1.0$ at $d{=}0.5^-$ to $\exp(-0.125/\sigma^2) = 0.8825$ at $d{=}0.5^+$ (cutoff $0.0111 \to 0$ at $3\sigma$). This design serves two mathematical roles: (i)~in CenterNet penalty-reduced focal loss, exact curve-to-center incidence ($d{=}0$) has Lebesgue measure zero on continuous polylines, so clamping over the half-cell radius $d{\le}0.5$ guarantees at least one positive anchor ($C{=}1$) per traversed grid cell without sub-grid phase ripple; and (ii)~retaining unshifted $\exp(-d^2/2\sigma^2)$ outside $d{>}0.5$ preserves a narrower ridge support than a continuous shifted flat-top $\exp(-\max(0, d{-}0.5)^2/2\sigma^2)$, which widens every ridge by $0.5\text{ cells}$ ($1.0\text{ px}$) per side. Controlled $S_1$ ablation on locked test ($19{,}997$ frames, matched val-calibrated $w{=}3.0$) confirms our clamped target outperforms the continuous shifted flat-top across every metric: $29.75\%$ vs.\ $29.50\%$ IoU@2px, $57.03\%$ vs.\ $56.78\%$ IoU@8px, $60.58\%$ vs.\ $60.06\%$ Chamfer-F@2px, $43.45\%$ vs.\ $40.87\%$ \texttt{skel2} double-line separation ($+2.58\text{ pp}$), and $0.800\text{ px}$ vs.\ $0.812\text{ px}$ 1D normal MAE. Metric projection $\Pi_{\mathcal{B}}(\mathbf{c}) = \arg\min_{\mathbf{p}\in\mathcal{B}}\|\mathbf{p}-\mathbf{c}\|_2$ is unique outside equidistant Voronoi medial axes $\mathcal{M}$ (Lebesgue measure zero in $\mathbb{R}^2$). Across $n{=}1{,}000$ validation frames, predicted 2D offset root-mean-square error (RMSE) rose by $+0.052\text{ px}$ near junctions and close parallel lines relative to isolated lanes ($1.098\text{ px}$ vs.\ $1.046\text{ px}$).
 
 An ideal stride-$s$ binary classifier has a uniform 1D quantization RMSE floor of $s/\sqrt{12} = 0.577\text{ px}$ at $s{=}2$. To keep sub-pixel claims precise, we distinguish three distinct quantities: (i)~\emph{sub-pixel coordinate representation}, where continuous Voronoi offsets $\hat{\mathbf{O}}$ encode fractional coordinates within each stride-2 cell; (ii)~\emph{continuous 1D localization accuracy}, where auditing $|(\hat{\mathbf{c}}-\mathbf{p}_{\text{near}})\cdot\mathbf{n}|$ over $408{,}627$ predicted ridge peaks on $n{=}1{,}000$ validation frames yielded sub-pixel mean error ($0.796\text{ px}$ 1D MAE; $0.838\text{ px}$ RMSE within the $2\text{ px}$ band), while full-$4\text{ px}$-band RMSE reached $1.037\text{ px}$ due to rare outlier tails; and (iii)~\emph{rasterized-mask alignment}, where optional compensation $\hat{\mathbf{c}} = (\mathbf{c}_g + \hat{\mathbf{O}})\cdot s + \boldsymbol{\delta}_r$ with $\boldsymbol{\delta}_r = (0.25, 0.25)\text{ px}$ aligns predictions to OpenCV nearest-downsampled ground truth (setting $\boldsymbol{\delta}_r{=}(0,0)$ lowers validation IoU@2px from $31.23\%$ to $30.55\%$).
 
@@ -105,6 +105,38 @@ LaneAF-MTL & HAF+VAF linking & 21.12 & 40.05 & 8.39 & 57.39 & 32.89 & -- \\
 \end{tabular}}
 \vspace{1pt}
 {\scriptsize $^\star$Evaluated only on sparse $74{,}982$ isolated \texttt{max3} peaks ($17.23\%$ recall vs.\ $383\text{k}$--$409\text{k}$ ridge peaks on Normal-direction NMS).}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Mechanism-driven causal audit on BDD100K locked test ($n{=}1{,}000$ frames, $S_1$ trunk). Top: offset stride-quantization recovery ($\mathbf{O}{=}0$ vs.\ predicted $\hat{\mathbf{O}}$ vs.\ oracle $\mathbf{O}_{\text{gt}}$) across strides $s \in \{2, 4\}$ (theoretical 1D quantization RMSE $s/\sqrt{12} = 0.577\text{ / }1.155\text{ px}$). Bottom: isotropic max-pooling (\texttt{max3/5/7}) versus Normal-direction NMS with predicted $\hat{\mathbf{T}}$ and oracle ground-truth tangent $\mathbf{T}_{\text{gt}}$.}
+\label{tab:app_mechanism}
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textit{Part A: Stride Quantization Recovery via Continuous Offset $\mathbf{O}$ (Normal-dir.\ NMS, $w{=}2.5$)}} \\
+Model / Stride & Offset Mode & IoU@2px (\%) & Chamfer-F@2px (\%) & 1D Normal MAE (px) & 1D Normal RMSE (px) \\
+\midrule
+$S_1$ ($s{=}2$, floor $0.577\text{ px}$) & $\mathbf{O}{=}0$ (grid center) & 27.65 & 59.54 & 0.945 & 1.199 \\
+$S_1$ ($s{=}2$, floor $0.577\text{ px}$) & $\mathbf{O}{=}\hat{\mathbf{O}}$ (predicted) & \textbf{29.88} & \textbf{62.65} & \textbf{0.821} & \textbf{1.077} \\
+$S_1$ ($s{=}2$, oracle bound) & $\mathbf{O}{=}\mathbf{O}_{\text{gt}}$ (oracle) & 44.72 & 79.64 & 0.000 & 0.002 \\
+\midrule
+$S_1$ ($s{=}4$, floor $1.155\text{ px}$) & $\mathbf{O}{=}0$ (grid center) & 21.65 & 51.35 & 1.232 & 1.512 \\
+$S_1$ ($s{=}4$, floor $1.155\text{ px}$) & $\mathbf{O}{=}\hat{\mathbf{O}}$ (predicted) & \textbf{26.52} & \textbf{55.93} & \textbf{0.937} & \textbf{1.207} \\
+$S_1$ ($s{=}4$, oracle bound) & $\mathbf{O}{=}\mathbf{O}_{\text{gt}}$ (oracle) & 43.55 & 78.20 & 0.000 & 0.001 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Part B: Isotropic Pooling vs.\ Normal-Direction NMS ($S_1$ $s{=}2$, identical $\{C, \mathbf{O}\}$)}} \\
+Suppression Operator & Peaks / Frame & IoU@2px (\%) & IoU@8px (\%) & Chamfer-F@2px (\%) & Double-Line Sep.\ (\%) \\
+\midrule
+Isotropic \texttt{max7} ($7{\times}7$) & 90.0 & 7.47 & 18.15 & 17.02 & 0.86 \\
+Isotropic \texttt{max5} ($5{\times}5$) & 122.1 & 11.04 & 26.87 & 24.65 & 3.44 \\
+Isotropic \texttt{max3} ($3{\times}3$) & 253.2 & 17.97 & 41.69 & 39.47 & 15.66 \\
+\textbf{Normal-dir.\ NMS ($\hat{\mathbf{T}}$ pred.)} & \textbf{935.9} & \textbf{29.88} & \textbf{57.92} & \textbf{62.65} & \textbf{50.29} \\
+Normal-dir.\ NMS ($\mathbf{T}_{\text{gt}}$ oracle) & 932.9 & 29.83 & 57.83 & 62.62 & 50.34 \\
+\bottomrule
+\end{tabular}}
 \end{table}
 
 \begin{figure}[!t]

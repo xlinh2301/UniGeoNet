@@ -122,6 +122,7 @@ def build_sublane_targets(
     sigma_cells: float = 1.0,
     reg_radius_cells: float = 2.0,
     pos_radius_cells: float = 0.5,
+    smooth_flattop: bool = False,
 ) -> dict[str, np.ndarray]:
     """Dense SubLane targets on the stride grid.
 
@@ -159,8 +160,14 @@ def build_sublane_targets(
     t = tan[nn[ok]]
     flat = np.flatnonzero(ok)
 
-    hv = np.exp(-(d ** 2) / (2.0 * sigma_cells ** 2))
-    hv[d <= pos_radius_cells] = 1.0
+    if smooth_flattop:
+        d_eff = np.maximum(0.0, d - pos_radius_cells)
+        hv = np.exp(-(d_eff ** 2) / (2.0 * sigma_cells ** 2))
+        hv[d <= pos_radius_cells] = 1.0
+    else:
+        hv = np.exp(-(d ** 2) / (2.0 * sigma_cells ** 2))
+        if pos_radius_cells > 0.0:
+            hv[d <= pos_radius_cells] = 1.0
     heat.reshape(1, -1)[0, flat] = hv.astype(np.float32)
 
     reg = d <= reg_radius_cells
