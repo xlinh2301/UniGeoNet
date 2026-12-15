@@ -33,23 +33,23 @@ Prior lane detectors fall into three output families (Table~\ref{tab:repr_taxono
 
 \begin{table}[!t]
 \centering
-\caption{Methodological comparison against pure segmentation, orientation-guided segmentation, keypoint/affinity, relay, classical ridge, and parametric/anchor lane detectors.}
+\caption{Mathematical and methodological comparison against pure segmentation, orientation-guided segmentation, keypoint/affinity, relay, classical ridge, and parametric/anchor lane detectors, highlighting the properties each prior family cannot satisfy.}
 \label{tab:repr_taxonomy}
 \footnotesize
-\setlength{\tabcolsep}{3.8pt}
+\setlength{\tabcolsep}{3.4pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-Method / Representation & Confidence & Offset & Orientation & Direct Vector Sup. & Parallel-Line Sep. & Width-Flexible \\
+Method / Representation & Mathematical Output / Decode & Direct Vector Sup. & Sub-Pixel Coord. & Parallel-Line Sep. & Width-Flexible & Key Limitation vs.\ \ModelName{} \\
 \midrule
-Pixel seg.\ \textit{(TriLiteNet~\cite{che2025trilitenet}, SCNN~\cite{pan2018scnn})} & Binary / prob.\ mask & -- & -- & No (fixed raster) & Limited (merges at $8\text{ px}$) & No \\
-Orientation-guided seg.\ \textit{(Batra~\cite{batra2019orientation}, HDMapNet~\cite{li2022hdmapnet})} & Binary / prob.\ mask & -- & Angle bins / vector dir. & No (raster mask + dir.) & Limited (thick mask) & No \\
-PINet~\cite{ko2021pinet} & Keypoint heatmap & Partial (grid quant.) & Instance embedding & No (point radius) & Limited & Limited \\
-LaneAF~\cite{abualsaud2021laneaf} & Foreground heatmap & Partial (HAF/VAF) & Binary affinity & No (mask + AF) & Yes (seq.\ linking) & Limited \\
-RCLane~\cite{xu2022rclane} & Root heatmap & -- & Directional chain & No (chain mask) & Limited & Limited \\
-Steger Ridge~\cite{steger1998unbiased} & Intensity response & Sub-pixel (Hessian) & Image gradient & No (unsupervised) & Yes (thin lines) & Heuristic \\
-Parametric / anchor \textit{(UFLD, CLRNet)} & Slot / IoU cls. & Curve / anchor & Implicit curve slope & Curve / anchor & Ego lanes only & Yes (analytic) \\
-\textbf{\ModelName{} (Proposed)} & \textbf{Continuous $C$} & \textbf{Continuous $\mathbf{O}$} & \textbf{Axial tangent $\mathbf{T}$} & \textbf{Yes ($\Delta s{=}0.25\text{ px}$)} & \textbf{Yes (Normal NMS)} & \textbf{Yes (1 ckpt)} \\
+Pixel seg.\ \textit{(TriLiteNet~\cite{che2025trilitenet}, SCNN~\cite{pan2018scnn})} & $M \in [0,1]^{H\times W}$; $\mathbb{I}[M \ge \tau]$ & No (fixed raster) & No & Limited (merges $8\text{ px}$) & No & Locked to training stroke width \\
+Orientation-guided seg.\ \textit{(Batra~\cite{batra2019orientation}, HDMapNet~\cite{li2022hdmapnet})} & $\{M, \theta\}$; raster + angle bins & No (raster + dir.) & No & Limited (thick mask) & No & Occupancy plateaus fuse close lines \\
+PINet~\cite{ko2021pinet} & $\{H, \mathbf{O}_{\text{kp}}, \mathbf{E}\}$; cluster & No (point radius) & Partial (grid) & Limited & Limited & Sequential clustering; single-task \\
+LaneAF~\cite{abualsaud2021laneaf} & $\{M, \text{HAF}, \text{VAF}\}$; row link & No (mask + AF) & Partial (AF) & Yes (seq.\ CPU) & Limited & Sequential row linking; thin-line drop \\
+RCLane~\cite{xu2022rclane} & $\{R, \Delta\mathbf{p}\}$; relay chain & No (chain mask) & No & Limited & Limited & Sequential chain; ego-lane focus \\
+Steger Ridge~\cite{steger1998unbiased} & $\nabla^2 I$; Hessian zero-cross & No (unsupervised) & Yes (Hessian) & Yes (thin lines) & Heuristic & Breaks under glare/shadows \\
+Parametric / anchor \textit{(UFLD, CLRNet)} & $\{p_k, \mathbf{x}_k\}$; line/curve slot & Curve / anchor & Analytic & Ego lanes only & Yes (analytic) & Misses urban forks/crosswalks \\
+\textbf{\ModelName{} (Proposed)} & \textbf{$\{C, \mathbf{O}, \mathbf{T}\} \to \text{Normal-NMS} \to M_w$} & \textbf{Yes ($\Delta s{=}0.25\text{ px}$)} & \textbf{Yes (Voronoi $\mathbf{O}$)} & \textbf{Yes (GPU $0.894\text{ ms}$)} & \textbf{Yes (1 ckpt)} & \textbf{Coupled field + parallel decode} \\
 \bottomrule
 \end{tabular}}
 \end{table}

@@ -472,8 +472,7 @@ for anc, nm in [(r'^Pixel Seg-2px', 'S1-Seg2px'), (r'^Confidence \+ Tangent', 'S
     claim('%.2f' % pct(m['full']['chamfer_cal']['2px']), S1Tf, f'[{nm}] full.chamfer_cal.2px', pct(m['full']['chamfer_cal']['2px']), files=S4, anchor=anc)
 claim('0.931', AUDf, '[3] ridge_1d_mean_net_px (S1 NoOffset, thr .55, val n=1000)', AUD[3]['ridge_1d_mean_net_px'], files=S4 + ['section6_appendix.tex'])
 claim('0.803', AUDf, '[4] ridge_1d_mean_net_px (S1 Full, thr .55, val n=1000)', AUD[4]['ridge_1d_mean_net_px'], files=S4 + ['section6_appendix.tex'])
-claim('15.28', 'derived', '27.88 - 12.60', pct(s1l('S1-NoOff')['full']['cal2']) - S1U[0]['test_tuned2'], kind='derived')
-claim('20.48', 'derived', '55.61 - 35.13', pct(s1l('S1-NoOff')['full']['cal8']) - S1U[0]['test_tuned8'], kind='derived')
+# (S1 deltas updated to Full {C,O,T} max3 -> Normal-dir NMS: +10.78 / +14.74 / +20.85)
 claim('27.88', S1Tf, '[S1-NoOff] full.cal2', pct(s1l('S1-NoOff')['full']['cal2']), files=S4)
 claim('12.60', S1Uf, '[0] test_tuned2', S1U[0]['test_tuned2'], files=S4)
 claim('29.75', S1Tf, '[S1-Full] full.cal2', pct(s1l('S1-Full')['full']['cal2']))
@@ -705,15 +704,37 @@ for anc, pfx, vf, tf in [(r'^TriLiteNet-2px-8ep \(3-seed, ext', 'TriLiteNet-2px-
         claim('%.2f' % mean(xs), vf if grp is vs else tf, f'mean {split}.{key}', mean(xs), files=AP, anchor=anc)
     cf = [pct(m['full']['chamfer_cal']['2px']) for m in vs]; claim('%.2f' % mean(cf), vf, 'mean full.cf2', mean(cf), files=AP, anchor=anc)
 
-# Protocol sensitivity (Zhang/Lee & LINE_8/LINE_AA) + sustained 1000-frame + CULane temporal consistency
+# Protocol sensitivity (Zhang/Lee & LINE_8/LINE_AA across t=1,2,4,8) + sustained 1000-frame + CULane temporal + S1 max3 + Zero-shot CULane
 PSf = 'runs/rev_eval/protocol_sensitivity_test_2k.json'; PSj = J(PSf)['results']
 for anc, mname in [(r'^TriLiteNet-Base \(8 px\)', 'TriLiteNet-Base (8 px)'), (r'^RoadGraphFormer \(8 px\)', 'RoadGraphFormer (8 px)'),
-                   (r'^PixelHead \(3 ep\)', 'PixelHead (3 ep)'), (r'^\\textbf\{\\ModelName\{\}-8ep \(s42', 'UniGeoNet-8ep (s42, w=2.5)')]:
+                   (r'^PixelHead \(3 ep\)', 'PixelHead (3 ep)'), (r'^\\textbf\{\\ModelName\{\}-8ep \(s42, \$w\{=\}2\.5', 'UniGeoNet-8ep (s42, w=2.5)'),
+                   (r'^\\textbf\{\\ModelName\{\}-8ep \(s42, \$w\{=\}6\.0', 'UniGeoNet-8ep (s42, w=6.0)')]:
     ps = byname(PSj, mname)
     for k in ['cf_zhang_t1.0', 'cf_zhang_t2.0', 'cf_zhang_t4.0', 'cf_lee_t1.0', 'cf_lee_t2.0', 'cf_lee_t4.0']:
         claim('%.2f' % ps['chamfer_f_pct'][k], PSf, f'{mname}.{k}', ps['chamfer_f_pct'][k], files=AP, anchor=anc)
-    for k in ['iou_line8_t1', 'iou_lineaa_t1']:
+    for k in ['iou_line8_t1', 'iou_lineaa_t1', 'iou_line8_t2', 'iou_lineaa_t2', 'iou_line8_t4', 'iou_lineaa_t4', 'iou_line8_t8', 'iou_lineaa_t8']:
         claim('%.2f' % ps['iou_pct'][k], PSf, f'{mname}.{k}', ps['iou_pct'][k], files=AP, anchor=anc)
+
+S1M3f = 'runs/rev_eval/s1_full_max3_test.json'; S1M3 = J(S1M3f)
+claim('18.97', S1M3f, 'iou2_pct', S1M3['iou2_pct'], files=S4)
+claim('42.29', S1M3f, 'iou8_pct', S1M3['iou8_pct'], files=S4)
+claim('41.27', S1M3f, 'chamfer_f_pct.2px', S1M3['chamfer_f_pct']['2px'], files=S4)
+claim('10.78', 'derived', 'S1 Full normal 29.75 - max3 18.97', 29.75 - S1M3['iou2_pct'], files=S4, kind='derived')
+claim('14.74', 'derived', 'S1 Full normal 57.03 - max3 42.29', 57.03 - S1M3['iou8_pct'], files=S4, kind='derived')
+claim('20.85', 'derived', 'S1 Full normal 62.12 - max3 41.27', 62.12 - S1M3['chamfer_f_pct']['2px'], files=S4, kind='derived')
+
+ZSUf = 'runs/rev_eval/zeroshot_culane_test_unigeo.json'; ZSU = J(ZSUf)['culane']['results']['0.35']
+ZSPf = 'runs/rev_eval/zeroshot_culane_test_pixelhead.json'; ZSP = J(ZSPf)['culane']['results']['0.45']
+for anc, zobj, zf in [(r'^PixelHead \(BDD100K-only, zero-shot\)', ZSP, ZSPf),
+                      (r'^\\textbf\{\\ModelName\{\}-8ep \(BDD100K-only, zero-shot\)', ZSU, ZSUf)]:
+    claim('%.2f' % pct(zobj['all']['F1']), zf, 'all.F1', pct(zobj['all']['F1']), files=AP, anchor=anc)
+    for ck in ['test0_normal', 'test1_crowd', 'test2_hlight', 'test3_shadow', 'test4_noline', 'test5_arrow', 'test6_curve', 'test8_night']:
+        claim('%.2f' % pct(zobj['categories'][ck]['F1']), zf, f'{ck}.F1', pct(zobj['categories'][ck]['F1']), files=AP, anchor=anc)
+claim('33.14', ZSUf, 'zeroshot UniGeoNet all.F1', pct(ZSU['all']['F1']), files=S4 + ['section5_discussion.tex'])
+claim('19.10', ZSPf, 'zeroshot PixelHead all.F1', pct(ZSP['all']['F1']), files=S4 + ['section5_discussion.tex'])
+claim('14.04', 'derived', 'zeroshot UniGeoNet 33.14 - PixelHead 19.10', pct(ZSU['all']['F1']) - pct(ZSP['all']['F1']), files=S4 + ['section5_discussion.tex'], kind='derived')
+claim('48.25', ZSUf, 'zeroshot UniGeoNet normal.F1', pct(ZSU['categories']['test0_normal']['F1']), files=S4)
+claim('31.24', ZSPf, 'zeroshot PixelHead normal.F1', pct(ZSP['categories']['test0_normal']['F1']), files=S4)
 
 STf = 'runs/rev_eval/sustained_and_temporal.json'; STj = J(STf)
 st_u = byname(STj['sustained_1000'], 'UniGeoNet (2.37M)')['inductor_fp16']
@@ -723,6 +744,7 @@ for tok, val, k in [('4.596', st_u['mean_ms'], 'mean_ms'), ('0.077', st_u['std_m
                     ('4.575', st_u['p50_ms'], 'p50_ms'), ('4.713', st_u['p95_ms'], 'p95_ms'), ('4.871', st_u['p99_ms'], 'p99_ms'),
                     ('217.6', st_u['fps'], 'fps'), ('4.584', st_u['first_200_mean_ms'], 'first_200'), ('4.572', st_u['last_200_mean_ms'], 'last_200'),
                     ('11.651', st_u_e2e['mean_ms'], 'e2e_mean_ms'), ('85.8', st_u_e2e['fps'], 'e2e_fps'),
+                    ('7.055', STj['preprocess_1000']['mean_ms'], 'preprocess_1000.mean_ms'),
                     ('5.392', st_t['mean_ms'], 'tl_mean_ms'), ('0.156', st_t['std_ms'], 'tl_std_ms'), ('185.4', st_t['fps'], 'tl_fps')]:
     claim(tok, STf, f'sustained_1000.{k}', val, files=S4 + ['section5_discussion.tex'])
 for mname, f_tok, fg_tok in [('UniGeoNet-Dual (s42)', '56.27', '1.34'), ('PixelHead-Dual (CoTrain)', '42.54', '11.84'), ('TriLiteNet-2px-CoTrain', '57.49', '0.58')]:

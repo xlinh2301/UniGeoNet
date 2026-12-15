@@ -14,7 +14,7 @@ removing the $0.5\text{ px}$ origin offset, with horizontal flips applying $x' \
 \subsection{Voronoi Continuity, 1D Quantization Floor, and Rasterizer Alignment}
 Following Eqs.~\eqref{eq:target_conf}--\eqref{eq:target_off_tan} in Section~\ref{sec:geo_repr} ($\sigma{=}1.0$, $r_{\text{reg}}{=}2.0$ grid cells), clamping $C{=}1$ over $d{\le}0.5$ yields a smooth falloff from $1.0$ at $d{=}0.5^-$ to $\exp(-0.125/\sigma^2) = 0.8825$ at $d{=}0.5^+$ (cutoff $0.0111 \to 0$ at $3\sigma$). Metric projection $\Pi_{\mathcal{B}}(\mathbf{c}) = \arg\min_{\mathbf{p}\in\mathcal{B}}\|\mathbf{p}-\mathbf{c}\|_2$ is unique outside equidistant Voronoi medial axes $\mathcal{M}$ (Lebesgue measure zero in $\mathbb{R}^2$). Across $n{=}1{,}000$ validation frames, predicted 2D offset root-mean-square error (RMSE) rose by $+0.052\text{ px}$ near junctions and close parallel lines relative to isolated lanes ($1.098\text{ px}$ vs.\ $1.046\text{ px}$).
 
-An ideal stride-$s$ binary classifier has a uniform 1D quantization RMSE floor of $s/\sqrt{12} = 0.577\text{ px}$ at $s{=}2$. Auditing $|(\hat{\mathbf{c}}-\mathbf{p}_{\text{near}})\cdot\mathbf{n}|$ over $408{,}627$ predicted ridge peaks on $n{=}1{,}000$ validation frames yielded $1.037\text{ px}$ 1D RMSE across the $4\text{ px}$ band ($0.838\text{ px}$ within $2\text{ px}$). Optional rasterizer compensation $\hat{\mathbf{c}} = (\mathbf{c}_g + \hat{\mathbf{O}})\cdot s + \boldsymbol{\delta}_r$ with $\boldsymbol{\delta}_r = (0.25, 0.25)\text{ px}$ aligns predictions to OpenCV nearest-downsampled ground truth (setting $\boldsymbol{\delta}_r{=}(0,0)$ yields $0.796\text{ px}$ continuous 1D ridge MAE and lowers validation IoU@2px from $31.23\%$ to $30.55\%$).
+An ideal stride-$s$ binary classifier has a uniform 1D quantization RMSE floor of $s/\sqrt{12} = 0.577\text{ px}$ at $s{=}2$. To keep sub-pixel claims precise, we distinguish three distinct quantities: (i)~\emph{sub-pixel coordinate representation}, where continuous Voronoi offsets $\hat{\mathbf{O}}$ encode fractional coordinates within each stride-2 cell; (ii)~\emph{continuous 1D localization accuracy}, where auditing $|(\hat{\mathbf{c}}-\mathbf{p}_{\text{near}})\cdot\mathbf{n}|$ over $408{,}627$ predicted ridge peaks on $n{=}1{,}000$ validation frames yielded sub-pixel mean error ($0.796\text{ px}$ 1D MAE; $0.838\text{ px}$ RMSE within the $2\text{ px}$ band), while full-$4\text{ px}$-band RMSE reached $1.037\text{ px}$ due to rare outlier tails; and (iii)~\emph{rasterized-mask alignment}, where optional compensation $\hat{\mathbf{c}} = (\mathbf{c}_g + \hat{\mathbf{O}})\cdot s + \boldsymbol{\delta}_r$ with $\boldsymbol{\delta}_r = (0.25, 0.25)\text{ px}$ aligns predictions to OpenCV nearest-downsampled ground truth (setting $\boldsymbol{\delta}_r{=}(0,0)$ lowers validation IoU@2px from $31.23\%$ to $30.55\%$).
 
 \subsection{Formal Metric Definitions}
 \label{app:metrics}
@@ -56,19 +56,20 @@ PixelHead-8ep (3-seed, ext $\ge .05$) & 28.12$\pm$.19 / 37.01$\pm$.32 & 28.22 / 
 
 \begin{table}[!t]
 \centering
-\caption{Protocol sensitivity audit on the first $2{,}000$ BDD100K locked-test frames comparing skeletonizers (Zhang vs.\ Lee across Chamfer tolerances $2/4/8\text{ px}$ at $720\text{p}$) and $2\text{ px}$ target rasterization (\texttt{LINE\_8} vs.\ anti-aliased \texttt{LINE\_AA} at $t{=}1$ on $360{\times}640$). Rankings are $100\%$ invariant across all columns.}
+\caption{Protocol sensitivity audit on the first $2{,}000$ BDD100K locked-test frames comparing skeletonizers (Zhang vs.\ Lee across Chamfer tolerances $2/4/8\text{ px}$ at $720\text{p}$) and multi-thickness vector rasterization (\texttt{LINE\_8} / anti-aliased \texttt{LINE\_AA} at strokes $t \in \{1, 2, 4, 8\}\text{ px}$ on $360{\times}640 \equiv 2, 4, 8, 16\text{ px}$ at $720\text{p}$). One frozen \ModelName{} checkpoint leads every thickness ($w{=}2.5$ at $t{=}1$; $w{=}6.0$ at $t \in \{2, 4, 8\}$) with $100\%$ skeletonizer ranking invariance.}
 \label{tab:app_sensitivity}
 \footnotesize
-\setlength{\tabcolsep}{4.5pt}
+\setlength{\tabcolsep}{3.5pt}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-Model & Zhang CF @ $2/4/8\text{ px}$ (\%) & Lee CF @ $2/4/8\text{ px}$ (\%) & IoU (\texttt{LINE\_8}, $t{=}1$) & IoU (\texttt{LINE\_AA}, $t{=}1$) \\
+Model & Zhang CF @ $2/4/8\text{ px}$ & Lee CF @ $2/4/8\text{ px}$ & $t{=}1$ (\texttt{L8}/\texttt{AA}) & $t{=}2$ (\texttt{L8}/\texttt{AA}) & $t{=}4$ (\texttt{L8}/\texttt{AA}) & $t{=}8$ (\texttt{L8}/\texttt{AA}) \\
 \midrule
-TriLiteNet-Base (8 px) & 36.55 / 54.54 / 75.16 & 36.30 / 54.29 / 74.90 & 15.36 & 18.99 \\
-RoadGraphFormer (8 px) & 44.96 / 63.69 / 80.14 & 44.60 / 63.23 / 79.66 & 17.42 & 22.07 \\
-PixelHead (3 ep) & 56.16 / 73.14 / 83.68 & 55.20 / 72.49 / 83.40 & 20.16 & 24.87 \\
-\textbf{\ModelName{}-8ep (s42, $w{=}2.5$)} & \textbf{64.35 / 78.92 / 86.59} & \textbf{63.49 / 78.61 / 86.56} & \textbf{21.72} & \textbf{26.61} \\
+TriLiteNet-Base (8 px) & 36.55 / 54.54 / 75.16 & 36.30 / 54.29 / 74.90 & 15.36 / 18.99 & 35.31 / 36.83 & 40.98 / 41.04 & 34.80 / 33.58 \\
+RoadGraphFormer (8 px) & 44.96 / 63.69 / 80.14 & 44.60 / 63.23 / 79.66 & 17.42 / 22.07 & 41.87 / 43.28 & 45.93 / 45.95 & 35.43 / 33.92 \\
+PixelHead (3 ep) & 56.16 / 73.14 / 83.68 & 55.20 / 72.49 / 83.40 & 20.16 / 24.87 & 40.72 / 41.17 & 38.96 / 37.75 & 27.15 / 25.98 \\
+\textbf{\ModelName{}-8ep (s42, $w{=}2.5$)} & \textbf{64.35 / 78.92 / 86.59} & \textbf{63.49 / 78.61 / 86.56} & \textbf{21.72 / 26.61} & 40.11 / 40.04 & 35.65 / 34.11 & 23.91 / 22.87 \\
+\textbf{\ModelName{}-8ep (s42, $w{=}6.0$)} & 52.00 / 70.80 / \textbf{87.43} & 52.93 / 71.87 / \textbf{87.54} & 14.87 / 19.24 & \textbf{43.18 / 46.11} & \textbf{57.66 / 59.67} & \textbf{55.53 / 53.86} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -113,7 +114,7 @@ LaneAF-MTL & HAF+VAF linking & 21.12 & 40.05 & 8.39 & 57.39 & 32.89 & -- \\
     \label{fig:gradcam}
 \end{figure}
 
-Table~\ref{tab:app_culane_cat} details CULane Test F1 across the $8$ non-empty categories (the 9th category, \texttt{Cross}, contains zero ground-truth lanes) alongside single-task specialist references ($71.60\%$--$81.49\%$ F1). Multi-task \ModelName{}-Dual ($69.64\%$) trails single-task \ModelName{}-1T ($72.71\%$) by $3.07$ F1 points because trunk capacity is shared with vehicle detection, drivable-area segmentation, and all-marking BDD100K lanes.
+Table~\ref{tab:app_culane_cat} details CULane Test F1 across the $8$ non-empty categories (the 9th category, \texttt{Cross}, contains zero ground-truth lanes) alongside single-task literature specialists ($71.60\%$--$81.49\%$ F1). We do not claim CULane state-of-the-art over full-resolution anchor-based specialists ($74.4\%$--$81.49\%$ F1); rather, \ModelName{}'s advantage is lightweight multi-task perception ($0.76\text{M}$--$2.38\text{M}$ parameters) and width-flexible geometry, while multi-task \ModelName{}-Dual ($69.64\%$) trails single-task \ModelName{}-1T ($72.71\%$) by $3.07$ F1 points because trunk capacity is shared with vehicle detection, drivable-area segmentation, and all-marking BDD100K lanes.
 
 \begin{table}[!t]
 \centering
@@ -126,6 +127,11 @@ Table~\ref{tab:app_culane_cat} details CULane Test F1 across the $8$ non-empty c
 \toprule
 Model (CULane Test) & Test F1 & Normal & Crowd & Hlight & Shadow & NoLine & Arrow & Curve & Night \\
 \midrule
+\multicolumn{10}{@{}l}{\textit{Zero-Shot BDD100K $\to$ CULane Transfer (No CULane Training; All-Marking vs.\ Ego-Lane Taxonomy)}} \\
+PixelHead (BDD100K-only, zero-shot) & 19.10 & 31.24 & 11.81 & 10.42 & 14.30 & 9.25 & 22.77 & 26.02 & 10.69 \\
+\textbf{\ModelName{}-8ep (BDD100K-only, zero-shot)} & \textbf{33.14} & \textbf{48.25} & \textbf{20.91} & \textbf{25.19} & \textbf{39.41} & \textbf{20.49} & \textbf{37.66} & \textbf{38.56} & \textbf{26.43} \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Multi-Dataset Co-Training and Cross-Dataset Fine-Tuning (384$\times$640 Crop-Letterbox)}} \\
 TriLiteNet-2px-CoTrain (Strong) & 41.15 & 56.93 & 34.69 & 27.35 & 24.42 & 20.01 & 46.44 & 42.77 & 35.20 \\
 PixelHead-Dual (Strong+Emb, abl.) & 35.72 & 51.72 & 27.99 & 21.28 & 22.38 & 17.37 & 40.48 & 39.17 & 28.69 \\
 \textbf{\ModelName{}-Dual (3T, 2.38M, 3 seeds)} & 69.64\tiny$\pm$0.16 & 85.62\tiny$\pm$0.06 & 67.09\tiny$\pm$0.27 & 55.84\tiny$\pm$0.91 & 64.66\tiny$\pm$1.79 & 44.01\tiny$\pm$0.20 & 75.39\tiny$\pm$0.58 & \textbf{65.63}\tiny$\pm$0.63 & 65.07\tiny$\pm$0.22 \\
