@@ -81,28 +81,8 @@ source/tools/prepare_coco_2017.py
 source/tools/resume_all.sh
 source/texput.log
 
-# Ignore exploratory docs & intermediate LaTeX artifacts
-docs/*.aux
-docs/*.log
-docs/*.out
-docs/*.spl
-docs/hypothesis_search.md
-docs/proposal_*
-docs/report_*
-docs/paper_method_*
-docs/preview_*
-docs/subgeo_paper_page-*.png
-docs/triloop_*
-docs/run_q1_*
-docs/figures/*.aux
-docs/figures/*.log
-docs/figures/fig_subgeo_arch.*
-docs/figures/fig_sublane_arch.*
-docs/figures/fig_sublane_field.*
-docs/figures/fig_width_invariance.*
-docs/figures/fig_cross_benchmark.*
-docs/figures/fig_culane_ablation_err.*
-docs/figures/fig_width_adaptability.*
+# Keep paper LaTeX/PDF/figures/provenance local only (source-only GitHub release)
+docs/
 
 # Keep core lane/driving manifests; omit COCO CSVs
 manifests/coco_*
