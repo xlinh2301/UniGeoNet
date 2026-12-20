@@ -84,5 +84,10 @@ source/texput.log
 # Keep paper LaTeX/PDF/figures/provenance local only (source-only GitHub release)
 docs/
 
+# Include only the compact proposal checkpoints in pretrained/
+!pretrained/
+!pretrained/*.pt
+!pretrained/SHA256SUMS.txt
+
 # Keep core lane/driving manifests; omit COCO CSVs
 manifests/coco_*
