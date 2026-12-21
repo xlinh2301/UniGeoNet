@@ -6,6 +6,8 @@
   <a href="#data--locked-splits"><img alt="BDD100K Split" src="https://img.shields.io/badge/BDD100K-SHA--256%20Locked%20Split-2ea44f"></a>
 </p>
 
+![UniGeoNet overall multi-task architecture](assets/architecture.png)
+
 UniGeoNet is a compact 2.372M-parameter (16.42 GFLOPs at 384×640) three-task driving perception network for vehicle detection, drivable-area segmentation, and continuous geometric lane reconstruction. Built on a shared DepthwiseESP encoder with decoupled PCAA and SPP-PAN necks, it replaces fixed-width binary lane masks with a 56.9k-parameter stride-2 Geometric Lane Head predicting centerline confidence *C*, Voronoi sub-pixel offsets **O**, and 180°-periodic axial tangents **T** = (cos 2θ, sin 2θ) directly from `float64` vector curves. At inference, GPU Normal-direction NMS and tangent-segment rendering reconstruct multiple stroke widths (e.g., *w* = 2.5 px and *w* = 6.0 px, corresponding to 5 and 12 px at 720p) from one trained checkpoint (0.894 ms GPU decode + render; 6.29 ms / 159.0 FPS TorchInductor FP16).
 
 This repository contains the training, evaluation, topology, and runtime-benchmarking code, SHA-256 locked split manifests (`manifests/`), and verified UniGeoNet proposal checkpoints (`pretrained/`). Raw datasets are not distributed, and LaTeX/PDF manuscript files are intentionally omitted to keep the release source-only.
@@ -108,6 +110,7 @@ PYTHONPATH=. python tools/eval_peer_review_fast.py --help
 ├── LICENSE                # Apache License 2.0
 ├── CITATION.bib           # BibTeX entry
 ├── requirements.txt       # Python dependencies
+├── assets/                # Architecture overview figure for README
 ├── manifests/             # SHA-256 locked BDD100K & TuSimple split manifests
 ├── pretrained/            # 8 verified UniGeoNet proposal checkpoints + SHA256SUMS.txt
 └── source/
