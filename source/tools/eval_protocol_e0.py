@@ -166,11 +166,12 @@ def _eval_model(
             else:
                 logits = out["logits"].float()
                 prob = logits.softmax(1)[:, 1:2] if logits.shape[1] == 2 else torch.sigmoid(logits)
+                prob_c = prob[..., 12:-12, :]  # crop letterbox pad BEFORE dilation to prevent border bleed
                 for thr, d in set(cands_2) | set(cands_8):
-                    pb = (prob >= thr).float()
+                    pb = (prob_c >= thr).float()
                     if d > 0:
                         pb = F.max_pool2d(pb, 2 * d + 1, 1, d)
-                    pb = pb.bool()[..., 12:-12, :]
+                    pb = pb.bool()
                     if (thr, d) in acc2_cal:
                         a = acc2_cal[(thr, d)]
                         a[0] += int((pb & gt2).sum()); a[1] += int((pb & ~gt2).sum()); a[2] += int((~pb & gt2).sum())
@@ -245,11 +246,12 @@ def _eval_model(
             else:
                 logits = out["logits"].float()
                 prob = logits.softmax(1)[:, 1:2] if logits.shape[1] == 2 else torch.sigmoid(logits)
+                prob_c = prob[..., 12:-12, :]  # crop letterbox pad BEFORE dilation to prevent border bleed
                 def _mk(cfg_td):
-                    pb = (prob >= cfg_td[0]).float()
+                    pb = (prob_c >= cfg_td[0]).float()
                     if cfg_td[1] > 0:
                         pb = F.max_pool2d(pb, 2 * cfg_td[1] + 1, 1, cfg_td[1])
-                    return pb.bool()[..., 12:-12, :]
+                    return pb.bool()
                 p_def2, p_def8, p_cal2, p_cal8 = _mk(def2), _mk(def8), _mk(best2), _mk(best8)
 
             # GPU vectorized IoU split accumulation
